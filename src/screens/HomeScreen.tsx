@@ -44,7 +44,8 @@ function purchasesLeftLabel(remaining: number): string {
 }
 
 export function HomeScreen() {
-  const { openCoffee, openProfile, goToMap, setActiveTab } = useAppNav()
+  const { openCoffee, openProfile, goToMap, goToFamily, setActiveTab } =
+    useAppNav()
   const { coffeeStamps, coffeeRequired, readyCoupon } = useAppState()
   const { isAuthenticated, profile, loginWithSberId } = useAuth()
 
@@ -63,7 +64,9 @@ export function HomeScreen() {
   const remaining = readyCoupon
     ? 0
     : Math.max(0, coffeeRequired - coffeeStamps)
-  const remainingCopy = purchasesLeftLabel(remaining)
+  const remainingCopy = readyCoupon
+    ? 'Купон готов — откройте «Бодрый день»'
+    : purchasesLeftLabel(remaining)
 
   const moreBonuses: HomeBonus[] = [
     {
@@ -84,11 +87,11 @@ export function HomeScreen() {
     },
     {
       id: 'family-museum',
-      title: 'Значок «Вместе в музей»',
+      title: 'Вместе в музей',
       partner: museum?.title ?? 'Музей истории Якутии',
-      meta: museum?.district ?? 'Центр',
+      meta: 'Семейное задание · Алина и Нелли',
       icon: 'family',
-      onOpen: () => goToMap(PLACE_MUSEUM_ID),
+      onOpen: () => goToFamily({ focusQuest: true }),
     },
     {
       id: 'family-dessert',
@@ -105,7 +108,7 @@ export function HomeScreen() {
       <SberIdLoginScreen
         onLogin={async () => {
           await loginWithSberId()
-          openProfile()
+          // После входа остаёмся на «Главной», где видны «Бодрый день» и задания.
         }}
       />
     )
@@ -177,7 +180,7 @@ export function HomeScreen() {
           <PartnerCard
             title={place?.title ?? 'Бодрый день'}
             offer={COFFEE_PROGRAM.ruleLabel}
-            meta={place?.district ?? 'Якутск'}
+            meta={`${place?.district ?? 'Якутск'} · подходящий кофе улыбкой`}
             onClick={() => openCoffee({ placeId: COFFEE_PROGRAM.placeId })}
             trailing={
               <span className="home-screen__bonus-icon" aria-hidden="true">
@@ -191,7 +194,13 @@ export function HomeScreen() {
             max={coffeeRequired}
             label={`Кофе: ${coffeeStamps} из ${coffeeRequired}. ${remainingCopy}`}
           >
-            <p className="home-screen__progress-note">{remainingCopy}</p>
+            <p
+              className={`home-screen__progress-note${readyCoupon ? ' is-ready' : ''}`}
+            >
+              {readyCoupon
+                ? `Купон готов · ${coffeeStamps} из ${coffeeRequired}`
+                : `${coffeeStamps} из ${coffeeRequired} · ${remainingCopy}`}
+            </p>
           </ProgressIndicator>
         </div>
 

@@ -1,137 +1,148 @@
 /**
- * Демо-геопозиция Нелли: sharing, stale, late revoke.
- * Запуск: node scripts/verify-family-location.mjs
+ * Геопозиция семьи — реальные familyLocation + save/load + abort refresh.
  */
 
 import assert from 'node:assert/strict'
+import { installTestEnv, resetTestStorage } from './lib/test-env.mjs'
 
-const STALE_THRESHOLD_MS = 15 * 60 * 1000
-const STORAGE_KEY = 'ulybka-family-location-v1'
+installTestEnv()
 
-function createInitial() {
-  return {
-    version: 1,
-    sharingEnabled: false,
-    snapshot: null,
-    unavailable: false,
+import { STORAGE_KEY as PROGRESS_KEY } from '../src/data/catalog.ts'
+import { NELLI_ID } from '../src/data/family.ts'
+import {
+  FAMILY_LOCATION_STORAGE_KEY,
+  STALE_THRESHOLD_MS,
+  createDemoSnapshot,
+  createInitialFamilyLocation,
+  createStaleDemoSnapshot,
+  getPhoneLocationViewState,
+  simulateDemoPhoneRefresh,
+} from '../src/state/familyLocation.ts'
+import {
+  loadFamilyLocation,
+  saveFamilyLocation,
+} from '../src/state/familyLocationStorage.ts'
+
+export async function run() {
+  resetTestStorage()
+
+  const results = []
+  const check = (name, cond) => {
+    assert.ok(cond, name)
+    results.push(name)
   }
-}
 
-function createDemoSnapshot(overrides = {}) {
-  return {
-    participantId: 'participant-member',
-    longitude: 129.7302,
-    latitude: 62.0314,
-    accuracyM: 45,
-    capturedAt: new Date().toISOString(),
-    nearbyPlaceId: 'place-museum-history',
-    ...overrides,
+  const freshSave = createInitialFamilyLocation()
+  check('initial version is 2', freshSave.version === 2)
+
+  const hidden = { ...freshSave, sharingEnabled: false }
+  check(
+    'sharing off → hidden',
+    getPhoneLocationViewState(hidden, Date.now(), NELLI_ID) === 'hidden',
+  )
+
+  const withFresh = {
+    ...freshSave,
+    sharingEnabled: true,
+    snapshots: {
+      ...freshSave.snapshots,
+      [NELLI_ID]: createDemoSnapshot({
+        participantId: NELLI_ID,
+        capturedAt: new Date(Date.now() - 2 * 60 * 1000).toISOString(),
+      }),
+    },
+    unavailableById: {},
   }
-}
+  check(
+    'fresh snapshot view',
+    getPhoneLocationViewState(withFresh, Date.now(), NELLI_ID) === 'fresh',
+  )
 
-function getFreshness(snapshot, now = Date.now()) {
-  const age = now - new Date(snapshot.capturedAt).getTime()
-  return age >= STALE_THRESHOLD_MS ? 'stale' : 'fresh'
-}
+  const stale = {
+    ...withFresh,
+    snapshots: {
+      ...withFresh.snapshots,
+      [NELLI_ID]: createStaleDemoSnapshot(
+        STALE_THRESHOLD_MS + 60_000,
+        NELLI_ID,
+      ),
+    },
+  }
+  check(
+    'stale snapshot view',
+    getPhoneLocationViewState(stale, Date.now(), NELLI_ID) === 'stale',
+  )
 
-function getViewState(state, now = Date.now()) {
-  if (!state.sharingEnabled) return 'hidden'
-  if (state.unavailable) return 'unavailable'
-  if (!state.snapshot) return 'unavailable'
-  return getFreshness(state.snapshot, now)
-}
-
-// Новые сохранения: sharing off
-const freshSave = createInitial()
-assert.equal(freshSave.sharingEnabled, false)
-assert.equal(getViewState(freshSave), 'hidden')
-
-// Включение доступа
-let state = {
-  ...freshSave,
-  sharingEnabled: true,
-  snapshot: createDemoSnapshot({
-    capturedAt: new Date(Date.now() - 2 * 60 * 1000).toISOString(),
-  }),
-}
-assert.equal(getViewState(state), 'fresh')
-
-// Устаревший снимок
-const stale = {
-  ...state,
-  snapshot: createDemoSnapshot({
-    capturedAt: new Date(Date.now() - STALE_THRESHOLD_MS - 60_000).toISOString(),
-  }),
-}
-assert.equal(getViewState(stale), 'stale')
-
-// Недоступна
-assert.equal(
-  getViewState({ ...state, unavailable: true, snapshot: null }),
-  'unavailable',
-)
-
-// Отзыв доступа скрывает даже при живом снимке
-assert.equal(
-  getViewState({ ...state, sharingEnabled: false }),
-  'hidden',
-)
-
-// Поздний refresh после revoke не должен применяться
-let sharingEnabled = true
-let applied = false
-async function fakeRefresh(signal) {
-  await new Promise((r) => setTimeout(r, 30))
-  if (signal.aborted || !sharingEnabled) return null
-  applied = true
-  return createDemoSnapshot()
-}
-
-const controller = new AbortController()
-const pending = fakeRefresh(controller.signal)
-sharingEnabled = false
-controller.abort()
-const result = await pending
-assert.equal(result, null)
-assert.equal(applied, false)
-
-// Ключ хранилища отдельный от прогресса
-assert.equal(STORAGE_KEY, 'ulybka-family-location-v1')
-assert.notEqual(STORAGE_KEY, 'ulybka-family-progress-v1')
-
-// Симулятор с AbortSignal (зеркало simulateDemoPhoneRefresh)
-function simulate(signal, delayMs = 40) {
-  return new Promise((resolve, reject) => {
-    if (signal.aborted) {
-      reject(new Error('aborted'))
-      return
-    }
-    const timer = setTimeout(() => resolve(createDemoSnapshot()), delayMs)
-    signal.addEventListener(
-      'abort',
-      () => {
-        clearTimeout(timer)
-        reject(new Error('aborted'))
+  check(
+    'unavailable view',
+    getPhoneLocationViewState(
+      {
+        ...withFresh,
+        unavailableById: { [NELLI_ID]: true },
       },
-      { once: true },
-    )
-  })
+      Date.now(),
+      NELLI_ID,
+    ) === 'unavailable',
+  )
+
+  check(
+    'revoke hides live snapshot',
+    getPhoneLocationViewState(
+      { ...withFresh, sharingEnabled: false },
+      Date.now(),
+      NELLI_ID,
+    ) === 'hidden',
+  )
+
+  check(
+    'location key ≠ progress key',
+    FAMILY_LOCATION_STORAGE_KEY !== PROGRESS_KEY,
+  )
+
+  let sharingEnabled = true
+  let applied = false
+  const controller = new AbortController()
+  const pending = simulateDemoPhoneRefresh(NELLI_ID, controller.signal, 40)
+    .then((snap) => {
+      if (!sharingEnabled) return
+      applied = true
+      return snap
+    })
+    .catch(() => null)
+  sharingEnabled = false
+  controller.abort()
+  const result = await pending
+  check('late revoke does not apply refresh', result === null && applied === false)
+
+  saveFamilyLocation(withFresh)
+  const loaded = loadFamilyLocation()
+  check('storage reload sharing on', loaded.sharingEnabled === true)
+  check(
+    'storage reload has Nelli snapshot',
+    !!loaded.snapshots[NELLI_ID],
+  )
+  check(
+    'storage reload view fresh-or-stale',
+    ['fresh', 'stale'].includes(
+      getPhoneLocationViewState(loaded, Date.now(), NELLI_ID),
+    ),
+  )
+
+  console.log(`verify-family-location: ${results.length} checks passed`)
+  return results.length
 }
 
-let sharing = true
-let appliedSnap = null
-const c2 = new AbortController()
-const p2 = simulate(c2.signal, 80)
-  .then((snap) => {
-    if (!sharing) return
-    appliedSnap = snap
-  })
-  .catch(() => {})
-sharing = false
-c2.abort()
-await p2
-assert.equal(appliedSnap, null)
+const isDirect =
+  process.argv[1] &&
+  import.meta.url.endsWith(
+    process.argv[1].replaceAll('\\', '/').split('/').pop(),
+  )
 
-console.log(
-  'verify-family-location: sharing off/on, stale, unavailable, late-revoke — ok',
-)
+if (isDirect) {
+  run()
+    .then(() => process.exit(0))
+    .catch((error) => {
+      console.error(error)
+      process.exit(1)
+    })
+}

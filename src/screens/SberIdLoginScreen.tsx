@@ -34,6 +34,9 @@ export function SberIdLoginScreen({ onLogin }: SberIdLoginScreenProps) {
 
       <div className="sber-login__copy">
         <p className="sber-login__brand">{APP_NAME}</p>
+        <p className="sber-login__demo" role="note">
+          Демонстрационный вход
+        </p>
         <h1 id="sber-login-title" className="sber-login__title">
           Войдите через Сбер ID
         </h1>
@@ -66,7 +69,8 @@ export function SberIdLoginScreen({ onLogin }: SberIdLoginScreenProps) {
       </div>
 
       <p className="sber-login__note">
-        Безопасный вход. Данные профиля подтянутся из Сбер ID
+        В этом MVP вход имитируется: профиль подставляется без реального окна
+        Сбер ID.
       </p>
     </section>
   )

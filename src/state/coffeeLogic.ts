@@ -2,6 +2,8 @@ import {
   BADGE_FIRST_SIP_ID,
   COFFEE_PROGRAM,
   PLACE_BAKERY_ID,
+  PLACE_CAFE_ID,
+  PLACE_MUSEUM_ID,
 } from '../data/catalog'
 import {
   createInitialDistrictProgress,
@@ -35,24 +37,22 @@ export function createEmptyCycle(): CoffeeCycle {
   }
 }
 
-/** Fresh install: mid-cycle progress for the loyalty dashboard (4 of 6). */
-const INITIAL_HOME_STAMPS = 4
-
+/** Новый профиль: 0 из 6. Демо 4/6 включается только явно. */
 export function createInitialCoffeeState(): CoffeeState {
-  const cycle = createEmptyCycle()
-  const stampEventIds: string[] = []
-  for (let i = 1; i <= INITIAL_HOME_STAMPS; i += 1) {
-    stampEventIds.push(`seed-stamp-${cycle.id}-${i}`)
-  }
-  cycle.stamps = INITIAL_HOME_STAMPS
-  cycle.stampEventIds = stampEventIds
   return {
-    cycle,
+    cycle: createEmptyCycle(),
     coupons: [],
     demoPresetApplied: false,
     mainCycleSnapshot: null,
   }
 }
+
+/** Точки симулятора оплаты на экране «Мой кофе». */
+export const SIMULATOR_PLACES = [
+  { id: PLACE_BAKERY_ID, label: 'Бодрый день (подходит)' },
+  { id: PLACE_CAFE_ID, label: 'Кафе «Северная улыбка» (другой партнёр)' },
+  { id: PLACE_MUSEUM_ID, label: 'Музей (другой партнёр)' },
+] as const
 
 export function createInitialProgress(): AppProgress {
   return {
@@ -85,11 +85,6 @@ function getActiveCoupon(state: AppProgress): CoffeeCoupon | null {
   return state.coffee.coupons.find((coupon) => coupon.id === id) ?? null
 }
 
-function clearDemoFlags(state: AppProgress): void {
-  state.coffee.demoPresetApplied = false
-  state.coffee.mainCycleSnapshot = null
-}
-
 /**
  * Выдаёт «Первый глоток» один раз при первой подходящей покупке
  * (или в пресете). Возвращает true, если значок только что открыт.
@@ -114,11 +109,14 @@ export function getCoffeeProgressLabel(state: AppProgress): string {
   const { stamps } = state.coffee.cycle
   const required = COFFEE_PROGRAM.stampsRequired
   const active = getActiveCoupon(state)
+  if (state.coffee.demoPresetApplied) {
+    if (active?.status === 'ready') {
+      return `Демонстрационный прогресс · купон готов · ${stamps} из ${required}`
+    }
+    return `Демонстрационный прогресс · ${stamps} из ${required}`
+  }
   if (active?.status === 'ready') {
     return `Купон готов · ${stamps} из ${required}`
-  }
-  if (state.coffee.demoPresetApplied && stamps === DEMO_PRESET_STAMPS) {
-    return `Пресет · ${stamps} из ${required}`
   }
   return `${stamps} из ${required}`
 }
@@ -210,7 +208,7 @@ export function applyCoffeePayment(
 
   state.coffee.cycle.stamps += 1
   state.coffee.cycle.stampEventIds.push(event.eventId)
-  clearDemoFlags(state)
+  // Демо-режим и снимок основного цикла сохраняем до явного выхода.
 
   const unlockedFirstSip = unlockFirstSipIfNeeded(
     state,
@@ -323,18 +321,19 @@ export function applyCoffeeRedemption(
   coupon.redeemEventId = event.eventId
 
   // Новый цикл с нуля; история купонов и значки сохраняются в том же обновлении.
+  // Снимок основного прогресса в демо-режиме не трогаем — выход вернёт его.
   state.coffee.cycle = createEmptyCycle()
-  clearDemoFlags(state)
 
   return {
     state,
     changed: true,
-    message: 'Купон погашен. Новый цикл: 0 из 6.',
+    message:
+      'Купон погашен и сохранён в истории. Новый цикл начат: 0 из 6.',
   }
 }
 
 /**
- * Отдельный помеченный пресет «4 из 6».
+ * Явный демо-режим «4 из 6».
  * Сохраняет основной цикл в снимок и не трогает купоны / музейный прогресс.
  * Включает пример значка «Первый глоток», если его ещё нет.
  */
@@ -347,7 +346,7 @@ export function applyDemoPreset4of6(input: AppProgress): CoffeeMutationResult {
     return {
       state: input,
       changed: false,
-      message: 'Сначала погасите активный купон, затем примените пресет.',
+      message: 'Сначала погасите активный купон, затем запустите демо.',
     }
   }
 
@@ -383,12 +382,12 @@ export function applyDemoPreset4of6(input: AppProgress): CoffeeMutationResult {
   return {
     state,
     changed: true,
-    message: `Пресет · ${DEMO_PRESET_STAMPS} из ${required}.${badgeNote}`,
+    message: `Демонстрационный прогресс · ${DEMO_PRESET_STAMPS} из ${required}.${badgeNote}`,
   }
 }
 
 /**
- * Возвращает основной цикл из снимка, не затрагивая купоны и значки.
+ * Выход из демо: основной цикл из снимка, купоны и значки не трогаем.
  */
 export function clearDemoPreset4of6(input: AppProgress): CoffeeMutationResult {
   const state = cloneProgress(input)
@@ -397,7 +396,7 @@ export function clearDemoPreset4of6(input: AppProgress): CoffeeMutationResult {
     return {
       state: input,
       changed: false,
-      message: 'Пресет не активен.',
+      message: 'Демонстрационный прогресс не активен.',
     }
   }
 

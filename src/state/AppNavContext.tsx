@@ -84,10 +84,10 @@ export function AppNavProvider({ children }: { children: ReactNode }) {
       setCoffeeOrigin(null)
       setCitySelectorOpen(false)
 
+      // Уход с квеста на карту запоминает возврат; pending не сбрасываем
+      // при смене вкладки — его забирает goToFamily / явные open*.
       if (tab === 'map' && overlay === 'family' && familyPanel === 'quest') {
         setPendingFamilyPanel('quest')
-      } else if (tab !== 'map') {
-        setPendingFamilyPanel(null)
       }
 
       setFamilyPanel(null)
@@ -101,6 +101,7 @@ export function AppNavProvider({ children }: { children: ReactNode }) {
     (opts?: OpenCoffeeOptions) => {
       setCitySelectorOpen(false)
       setFamilyPanel(null)
+      setPendingFamilyPanel(null)
       const originTab: TabId =
         activeTab === 'map' ||
         activeTab === 'collection' ||

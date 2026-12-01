@@ -254,5 +254,6 @@ export function getPlaceDetailAction(
   place: Place,
 ): 'coffee' | 'family' | 'offer' {
   if (place.programIds.includes('coffee-stamps')) return 'coffee'
+  if (place.programIds.includes('family-museum-quest')) return 'family'
   return 'offer'
 }

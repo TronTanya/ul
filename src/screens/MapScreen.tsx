@@ -31,7 +31,7 @@ const DEMO_ORIGIN = {
 }
 
 export function MapScreen() {
-  const { openCoffee, mapFocusNonce } = useAppNav()
+  const { openCoffee, goToFamily, mapFocusNonce } = useAppNav()
   const initial = getMapSession()
   const geoAbortRef = useRef<AbortController | null>(null)
 
@@ -256,7 +256,13 @@ export function MapScreen() {
   const handleDetails = (place: Place) => {
     const action = getPlaceDetailAction(place)
     if (action === 'coffee') {
+      // Просмотр / переход в программу — без смены чужих отметок на карте.
       openCoffee({ placeId: place.id })
+      return
+    }
+    if (action === 'family') {
+      // Возврат в тот же квест; выбор участников живёт в session-модуле.
+      goToFamily({ focusQuest: true })
     }
   }
 
@@ -411,6 +417,11 @@ export function MapScreen() {
               getPlaceDetailAction(selectedPlace) === 'offer'
                 ? undefined
                 : handleDetails
+            }
+            detailsLabel={
+              getPlaceDetailAction(selectedPlace) === 'family'
+                ? 'К заданию'
+                : 'Подробнее'
             }
           />
         ) : null}

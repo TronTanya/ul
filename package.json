@@ -8,7 +8,11 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "verify": "node scripts/verify-acceptance.mjs",
+    "verify": "node --import ./scripts/register-ts.mjs --experimental-strip-types scripts/verify.mjs",
+    "verify:coffee": "node --import ./scripts/register-ts.mjs --experimental-strip-types scripts/verify-coffee.mjs",
+    "verify:quest": "node --import ./scripts/register-ts.mjs --experimental-strip-types scripts/verify-quest.mjs",
+    "verify:collection": "node --import ./scripts/register-ts.mjs --experimental-strip-types scripts/verify-collection.mjs",
+    "verify:map": "node --import ./scripts/register-ts.mjs --experimental-strip-types scripts/verify-map-list.mjs && node scripts/verify-map-links.mjs",
     "cap:sync": "npm run build && npx cap sync",
     "cap:ios": "npx cap open ios",
     "cap:android": "npx cap open android"

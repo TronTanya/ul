@@ -10,6 +10,7 @@ import { Icon } from '../icons'
 import { goBackInApp } from '../navigation/goBack'
 import { useAppNav } from '../state/AppNavContext'
 import { useAppState } from '../state/AppStateProvider'
+import { SIMULATOR_PLACES } from '../state/coffeeLogic'
 import {
   getFavoritePlaceIds,
   isPlaceFavorite,
@@ -27,6 +28,27 @@ function useFavorites() {
   )
 }
 
+/** Разные подписи статусов для оплаты / отметки / купона / погашения. */
+function statusCaption(message: string | null): string | null {
+  if (!message) return null
+  if (message.startsWith('Купон погашен')) return 'Погашение'
+  if (message.startsWith('Купон готов')) return 'Купон выдан'
+  if (message.startsWith('Отметка начислена')) return 'Отметка'
+  if (
+    message.startsWith('Оплата') ||
+    message.includes('отклонен') ||
+    message.includes('отменен') ||
+    message.includes('не подходит') ||
+    message.includes('Другой партнёр')
+  ) {
+    return 'Демо-оплата'
+  }
+  if (message.includes('Демонстрационный') || message.includes('демо')) {
+    return 'Демо-прогресс'
+  }
+  return 'Статус'
+}
+
 export function CoffeeScreen() {
   const { closeOverlay, setActiveTab } = useAppNav()
   const {
@@ -36,8 +58,13 @@ export function CoffeeScreen() {
     readyCoupon,
     couponHistory,
     lastMessage,
+    simulatePurchase,
     redeemReadyCoupon,
+    applyDemoPreset,
+    clearDemoPreset,
+    resetProgress,
     hasFirstSipBadge,
+    demoPresetApplied,
   } = useAppState()
 
   useFavorites()
@@ -48,7 +75,10 @@ export function CoffeeScreen() {
   const firstSip = getBadgeById(BADGE_FIRST_SIP_ID)
   const hasFirstSip = hasFirstSipBadge
 
-  const [termsOpen, setTermsOpen] = useState(false)
+  const [termsOpen, setTermsOpen] = useState(true)
+  const [simPlaceId, setSimPlaceId] = useState(COFFEE_PROGRAM.placeId)
+  const [eligibleItem, setEligibleItem] = useState(true)
+  const [fixedEventId, setFixedEventId] = useState('')
   const [fixedRedeemEventId, setFixedRedeemEventId] = useState('')
   const [showCashierCode, setShowCashierCode] = useState(false)
 
@@ -56,6 +86,7 @@ export function CoffeeScreen() {
     () => couponHistory.filter((coupon) => coupon.status === 'redeemed'),
     [couponHistory],
   )
+  const statusLabel = statusCaption(lastMessage)
 
   useEffect(() => {
     const token = 'ulybka-coffee'
@@ -70,6 +101,15 @@ export function CoffeeScreen() {
   useEffect(() => {
     if (!readyCoupon) setShowCashierCode(false)
   }, [readyCoupon])
+
+  const runPayment = (outcome: PaymentOutcome) => {
+    simulatePurchase({
+      placeId: simPlaceId,
+      outcome,
+      eligibleItem,
+      eventId: fixedEventId.trim() || undefined,
+    })
+  }
 
   const runRedemption = (outcome: PaymentOutcome) => {
     redeemReadyCoupon({
@@ -86,6 +126,11 @@ export function CoffeeScreen() {
       return
     }
     setTermsOpen(true)
+  }
+
+  const scrollToPaySim = () => {
+    const el = document.getElementById('coffee-pay-sim')
+    el?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
   }
 
   return (
@@ -144,10 +189,7 @@ export function CoffeeScreen() {
 
       <article className="coffee-screen__panel">
         <h2 className="coffee-screen__rule">{COFFEE_PROGRAM.ruleLabel}</h2>
-        <p
-          className="coffee-screen__count"
-          aria-live="polite"
-        >
+        <p className="coffee-screen__count" aria-live="polite">
           {coffeeStamps} из {coffeeRequired}
         </p>
         <StampTrack
@@ -156,6 +198,16 @@ export function CoffeeScreen() {
           label={`Прогресс отметок: ${coffeeStamps} из ${coffeeRequired}`}
         />
         <p className="coffee-screen__preset">{coffeeLabel}</p>
+        {demoPresetApplied ? (
+          <p
+            className="coffee-screen__demo-banner"
+            role="status"
+            aria-live="polite"
+          >
+            Демонстрационный прогресс. Основной счётчик сохранён и вернётся при
+            выходе из демо.
+          </p>
+        ) : null}
 
         {readyCoupon ? (
           <div className="coffee-screen__coupon" role="status">
@@ -243,6 +295,13 @@ export function CoffeeScreen() {
             Одна отметка — за одну уникальную подходящую оплату улыбкой у этого
             партнёра.
           </p>
+          <button
+            type="button"
+            className="coffee-screen__btn"
+            onClick={scrollToPaySim}
+          >
+            Попробовать демо-оплату
+          </button>
         </article>
       ) : null}
 
@@ -280,9 +339,123 @@ export function CoffeeScreen() {
         </span>
       </button>
 
+      <article
+        className="coffee-screen__panel coffee-screen__simulator"
+        id="coffee-pay-sim"
+      >
+        <div className="coffee-screen__sim-head">
+          <h2 className="coffee-screen__rule">Симулятор покупки</h2>
+        </div>
+        <p className="coffee-screen__hint">
+          Имитирует платёж без камеры, биометрии и списания. Отказ, отмена,
+          другой партнёр, неподходящий товар и повтор того же ID отметку не
+          дают.
+        </p>
+
+        <label className="coffee-screen__field">
+          <span>Партнёр</span>
+          <select
+            value={simPlaceId}
+            onChange={(event) => setSimPlaceId(event.target.value)}
+          >
+            {SIMULATOR_PLACES.map((item) => (
+              <option key={item.id} value={item.id}>
+                {item.label}
+              </option>
+            ))}
+          </select>
+        </label>
+
+        <label className="coffee-screen__check">
+          <input
+            type="checkbox"
+            checked={eligibleItem}
+            onChange={(event) => setEligibleItem(event.target.checked)}
+          />
+          <span>Подходящий кофе для отметок</span>
+        </label>
+
+        <label className="coffee-screen__field">
+          <span>ID события (пусто = новый)</span>
+          <input
+            type="text"
+            value={fixedEventId}
+            onChange={(event) => setFixedEventId(event.target.value)}
+            placeholder="pay-1"
+            autoComplete="off"
+          />
+        </label>
+
+        <div className="coffee-screen__actions">
+          <button
+            type="button"
+            className="coffee-screen__btn"
+            onClick={() => runPayment('approved')}
+          >
+            Подтвердить оплату
+          </button>
+          <button
+            type="button"
+            className="coffee-screen__btn coffee-screen__btn--danger"
+            onClick={() => runPayment('declined')}
+          >
+            Отказать
+          </button>
+          <button
+            type="button"
+            className="coffee-screen__btn coffee-screen__btn--ghost"
+            onClick={() => runPayment('canceled')}
+          >
+            Отменить
+          </button>
+        </div>
+
+        <div
+          className="coffee-screen__demo-scenario"
+          aria-label="Демонстрационный режим"
+        >
+          <p className="coffee-screen__demo-label">
+            {demoPresetApplied ? 'Демо-режим включён' : 'Стартовый прогресс · 4 из 6'}
+          </p>
+          <p className="coffee-screen__demo-hint">
+            Явный демонстрационный прогресс для защиты. Основной цикл
+            сохраняется при входе и возвращается при выходе.
+          </p>
+          <div className="coffee-screen__actions">
+            {demoPresetApplied ? (
+              <button
+                type="button"
+                className="coffee-screen__btn coffee-screen__btn--secondary"
+                onClick={() => clearDemoPreset()}
+              >
+                Выйти из демо
+              </button>
+            ) : (
+              <button
+                type="button"
+                className="coffee-screen__btn coffee-screen__btn--secondary"
+                onClick={() => applyDemoPreset()}
+              >
+                Демо · 4 из 6
+              </button>
+            )}
+            <button
+              type="button"
+              className="coffee-screen__btn coffee-screen__btn--ghost"
+              onClick={() => {
+                resetProgress()
+                setShowCashierCode(false)
+              }}
+            >
+              Сбросить прогресс
+            </button>
+          </div>
+        </div>
+      </article>
+
       {lastMessage ? (
         <p className="coffee-screen__status" role="status" aria-live="polite">
-          {lastMessage}
+          <strong>{statusLabel}.</strong> {lastMessage}
         </p>
       ) : null}
 

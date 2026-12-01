@@ -1,113 +1,115 @@
 /**
- * Проверка list-flow вкладки «Карта» без ключа 2ГИС.
- * Запуск: node scripts/verify-map-list.mjs
+ * Список мест на карте — реальный каталог и фильтры.
  */
 
 import assert from 'node:assert/strict'
+import { installTestEnv } from './lib/test-env.mjs'
 
-const PLACE_CAFE = 'place-cafe-ulybka'
-const PLACE_BAKERY = 'place-bakery-bodry'
-const PLACE_MUSEUM = 'place-museum-history'
+installTestEnv()
 
-const MAP_FILTERS = [
-  { id: 'all', label: 'Все' },
-  { id: 'coffee', label: 'Кофе' },
-  { id: 'culture', label: 'Культура' },
-]
+import {
+  MAP_FILTERS,
+  PLACE_BAKERY_ID,
+  PLACE_CAFE_ID,
+  PLACE_MUSEUM_ID,
+  PLACES,
+  getPlaceById,
+  getPlaceDetailAction,
+  getPlacesByCategory,
+  placeMatchesFilter,
+} from '../src/data/catalog.ts'
 
-const PLACES = [
-  {
-    id: PLACE_CAFE,
-    category: 'cafe',
-    title: 'Кафе «Северная улыбка»',
-    district: 'Центр',
-    address: 'ул. Ленина, 1, Якутск',
-    longitude: 129.7326,
-    latitude: 62.0278,
-    photoSrc: '/places/cafe.svg',
-    offerLabel: '7-й кофе в подарок',
-    programIds: ['coffee-stamps'],
-    isDemo: true,
-  },
-  {
-    id: PLACE_BAKERY,
-    category: 'bakery',
-    title: 'Бодрый день',
-    district: 'Квартал труда',
-    address: 'ул. Труда, 1а, Якутск',
-    longitude: 129.7279,
-    latitude: 62.0351,
-    photoSrc: '/places/bakery.svg',
-    offerLabel: '−10%',
-    programIds: ['discount-10'],
-    isDemo: true,
-  },
-  {
-    id: PLACE_MUSEUM,
-    category: 'museum',
-    title: 'Музей истории Якутии',
-    district: 'Центр',
-    address: 'пр. Ленина, 5/2, Якутск',
-    longitude: 129.7358,
-    latitude: 62.0271,
-    photoSrc: '/places/museum.svg',
-    offerLabel: 'Значок',
-    programIds: ['family-museum-quest'],
-    isDemo: true,
-  },
-]
-
-function matches(place, filter) {
-  if (filter === 'all') return true
-  if (filter === 'coffee') {
-    return place.category === 'cafe' || place.category === 'bakery'
+export async function run() {
+  const results = []
+  const check = (name, cond) => {
+    assert.ok(cond, name)
+    results.push(name)
   }
-  return place.category === 'museum'
+
+  check(
+    'filters include all/coffee/food/shops',
+    MAP_FILTERS.map((f) => f.id).join(',') === 'all,coffee,food,shops',
+  )
+  check(
+    'filter labels are Russian',
+    MAP_FILTERS.map((f) => f.label).join(',') === 'Все,Кофе,Еда,Магазины',
+  )
+
+  const all = getPlacesByCategory('all')
+  check('all filter returns catalog places', all.length === PLACES.length)
+  check(
+    'every place has photo and offer',
+    all.every((p) => p.photoSrc && p.offerLabel),
+  )
+
+  const coffee = getPlacesByCategory('coffee')
+  check(
+    'coffee filter is bakery partner',
+    coffee.map((p) => p.id).join(',') === PLACE_BAKERY_ID,
+  )
+
+  const food = getPlacesByCategory('food')
+  check('food filter includes cafe', food.some((p) => p.id === PLACE_CAFE_ID))
+
+  const museum = getPlaceById(PLACE_MUSEUM_ID)
+  check('museum in catalog', !!museum)
+  check(
+    'museum visible in all filter',
+    all.some((p) => p.id === PLACE_MUSEUM_ID),
+  )
+  check(
+    'museum not in coffee filter',
+    !coffee.some((p) => p.id === PLACE_MUSEUM_ID),
+  )
+  check(
+    'museum detail action is family',
+    getPlaceDetailAction(museum) === 'family',
+  )
+
+  const bakery = getPlaceById(PLACE_BAKERY_ID)
+  check('bakery title', bakery?.title === 'Бодрый день')
+  check('bakery district', bakery?.district === 'Квартал труда')
+  check(
+    'bakery detail action is coffee',
+    getPlaceDetailAction(bakery) === 'coffee',
+  )
+  check(
+    'cafe detail for discount place',
+    getPlaceDetailAction(getPlaceById(PLACE_CAFE_ID)) === 'offer',
+  )
+
+  check(
+    'shop filter excludes bakery',
+    !placeMatchesFilter(bakery, 'shops'),
+  )
+
+  for (const place of PLACES) {
+    check(
+      `${place.id}: lng/lat order`,
+      place.longitude > place.latitude,
+    )
+  }
+
+  // Резервный список без ключа — те же ID, что фокус квеста
+  const fallbackIds = getPlacesByCategory('all').map((p) => p.id)
+  check('fallback list contains museum', fallbackIds.includes(PLACE_MUSEUM_ID))
+  check('fallback list contains bakery', fallbackIds.includes(PLACE_BAKERY_ID))
+
+  console.log(`verify-map-list: ${results.length} checks passed`)
+  return results.length
 }
 
-function byFilter(filter) {
-  return PLACES.filter((p) => matches(p, filter))
+const isDirect =
+  process.argv[1] &&
+  import.meta.url.endsWith(
+    process.argv[1].replaceAll('\\', '/').split('/').pop(),
+  )
+
+if (isDirect) {
+  run()
+    .then(() => process.exit(0))
+    .catch((error) => {
+      console.error(error)
+      process.exit(1)
+    })
 }
-
-function detailAction(place) {
-  if (place.programIds.includes('coffee-stamps')) return 'coffee'
-  if (place.programIds.includes('family-museum-quest')) return 'family'
-  return 'offer'
-}
-
-assert.deepEqual(
-  MAP_FILTERS.map((f) => f.label),
-  ['Все', 'Кофе', 'Культура'],
-)
-
-assert.equal(byFilter('all').length, 3)
-assert.ok(byFilter('all').every((p) => p.isDemo && p.photoSrc && p.offerLabel))
-
-assert.deepEqual(
-  byFilter('coffee')
-    .map((p) => p.id)
-    .sort(),
-  [PLACE_BAKERY, PLACE_CAFE].sort(),
-)
-assert.deepEqual(
-  byFilter('culture').map((p) => p.id),
-  [PLACE_MUSEUM],
-)
-
-const bakery = PLACES.find((p) => p.id === PLACE_BAKERY)
-assert.equal(bakery.title, 'Бодрый день')
-assert.equal(bakery.district, 'Квартал труда')
-assert.equal(bakery.address, 'ул. Труда, 1а, Якутск')
-assert.equal(bakery.offerLabel, '−10%')
-assert.equal(detailAction(bakery), 'offer')
-assert.equal(detailAction(PLACES.find((p) => p.id === PLACE_CAFE)), 'coffee')
-assert.equal(detailAction(PLACES.find((p) => p.id === PLACE_MUSEUM)), 'family')
-
-// Фильтр «Культура» исключает пекарню — панель должна закрыться.
-assert.equal(matches(bakery, 'culture'), false)
-
-for (const place of PLACES) {
-  assert.ok(place.longitude > place.latitude, `${place.id}: lng/lat`)
-}
-
-console.log('verify-map-list: filters, demo catalog, detail actions — ok')

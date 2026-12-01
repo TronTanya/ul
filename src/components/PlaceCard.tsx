@@ -8,6 +8,8 @@ type PlaceCardProps = {
   onClose: () => void
   onRoute: (place: Place) => void
   onDetails?: (place: Place) => void
+  /** Подпись вторичной кнопки (по умолчанию «Подробнее»). */
+  detailsLabel?: string
 }
 
 export function PlaceCard({
@@ -16,6 +18,7 @@ export function PlaceCard({
   onClose,
   onRoute,
   onDetails,
+  detailsLabel = 'Подробнее',
 }: PlaceCardProps) {
   return (
     <aside
@@ -69,7 +72,7 @@ export function PlaceCard({
               fullWidth
               onClick={() => onDetails(place)}
             >
-              Подробнее
+              {detailsLabel}
             </Button>
           ) : null}
         </div>

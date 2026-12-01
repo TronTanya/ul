@@ -1,137 +1,129 @@
 /**
- * Демо-покупки Нелли: доступ, empty vs disabled, независимость от geo.
- * Запуск: node scripts/verify-family-purchases.mjs
+ * Покупки семьи — реальные familyPurchases + save/load.
  */
 
 import assert from 'node:assert/strict'
+import { installTestEnv, resetTestStorage } from './lib/test-env.mjs'
 
-const PURCHASE_KEY = 'ulybka-family-purchases-v1'
-const LOCATION_KEY = 'ulybka-family-location-v1'
-const PROGRESS_KEY = 'ulybka-family-progress-v1'
-const NELLI_ID = 'participant-member'
+installTestEnv()
 
-const DEMO_PURCHASE = {
-  id: 'purchase-demo-bodry-1',
-  participantId: NELLI_ID,
-  placeId: 'place-bakery-bodry',
-  placeTitle: 'Бодрый день',
-  amountKopecks: 21000,
-  paidAt: '2026-03-12T14:32:00+09:00',
-  status: 'approved',
-}
+import { NELLI_ID } from '../src/data/family.ts'
+import { STORAGE_KEY as PROGRESS_KEY } from '../src/data/catalog.ts'
+import {
+  FAMILY_PURCHASE_STORAGE_KEY,
+  createChildPurchaseSeed,
+  createInitialFamilyPurchases,
+  getLatestApprovedPurchase,
+  getPurchaseViewState,
+} from '../src/state/familyPurchases.ts'
+import {
+  loadFamilyPurchases,
+  saveFamilyPurchases,
+} from '../src/state/familyPurchaseStorage.ts'
+import { FAMILY_LOCATION_STORAGE_KEY } from '../src/state/familyLocation.ts'
+import { createInitialProgress } from '../src/state/coffeeLogic.ts'
 
-function createInitial() {
-  return {
-    version: 1,
-    selectedParticipantId: NELLI_ID,
+export async function run() {
+  resetTestStorage()
+
+  const results = []
+  const check = (name, cond) => {
+    assert.ok(cond, name)
+    results.push(name)
+  }
+
+  const initial = createInitialFamilyPurchases()
+  check('initial selected is Nelli', initial.selectedParticipantId === NELLI_ID)
+  check('initial version is 2', initial.version === 2)
+
+  const disabled = {
+    ...initial,
     purchaseAccessEnabled: false,
     history: [],
   }
-}
+  check('disabled access view', getPurchaseViewState(disabled) === 'disabled')
+  check('disabled ≠ empty', getPurchaseViewState(disabled) !== 'empty')
 
-function getLatestApproved(history, participantId) {
-  return history
-    .filter(
-      (item) =>
-        item.participantId === participantId && item.status === 'approved',
-    )
-    .slice()
-    .sort(
-      (a, b) => new Date(b.paidAt).getTime() - new Date(a.paidAt).getTime(),
-    )[0] ?? null
-}
+  const emptyOn = {
+    ...initial,
+    purchaseAccessEnabled: true,
+    history: [],
+  }
+  check('empty history with access', getPurchaseViewState(emptyOn) === 'empty')
+  check('empty ≠ disabled', getPurchaseViewState(emptyOn) !== 'disabled')
 
-function getPurchaseViewState(state) {
-  if (!state.purchaseAccessEnabled) return 'disabled'
-  const latest = getLatestApproved(state.history, state.selectedParticipantId)
-  return latest ? 'ready' : 'empty'
-}
+  const seed = createChildPurchaseSeed(NELLI_ID)
+  const ready = {
+    ...initial,
+    purchaseAccessEnabled: true,
+    history: [seed],
+  }
+  check('ready view with purchase', getPurchaseViewState(ready) === 'ready')
+  check(
+    'latest purchase id matches',
+    getLatestApprovedPurchase(ready.history, NELLI_ID)?.participantId ===
+      NELLI_ID,
+  )
 
-// Новые сохранения: доступ выключен, история пуста
-const initial = createInitial()
-assert.equal(initial.purchaseAccessEnabled, false)
-assert.equal(getPurchaseViewState(initial), 'disabled')
-assert.notEqual(getPurchaseViewState(initial), 'empty')
+  check(
+    'disabled hides ready history',
+    getPurchaseViewState({ ...ready, purchaseAccessEnabled: false }) ===
+      'disabled',
+  )
 
-// Включённый доступ + пустая история ≠ disabled
-const emptyOn = {
-  ...initial,
-  purchaseAccessEnabled: true,
-  history: [],
-}
-assert.equal(getPurchaseViewState(emptyOn), 'empty')
-assert.notEqual(getPurchaseViewState(emptyOn), 'disabled')
+  check(
+    'other participant purchase is empty for Nelli',
+    getPurchaseViewState({
+      ...ready,
+      history: [
+        {
+          ...seed,
+          id: 'other',
+          participantId: 'participant-other',
+        },
+      ],
+    }) === 'empty',
+  )
 
-// Готовая запись
-const ready = {
-  ...initial,
-  purchaseAccessEnabled: true,
-  history: [DEMO_PURCHASE],
-}
-assert.equal(getPurchaseViewState(ready), 'ready')
-assert.equal(
-  getLatestApproved(ready.history, NELLI_ID)?.id,
-  DEMO_PURCHASE.id,
-)
+  check(
+    'purchase key is independent from location',
+    FAMILY_PURCHASE_STORAGE_KEY !== FAMILY_LOCATION_STORAGE_KEY,
+  )
+  check(
+    'purchase key is independent from progress',
+    FAMILY_PURCHASE_STORAGE_KEY !== PROGRESS_KEY,
+  )
 
-// Выключенный доступ скрывает даже при наличии истории
-assert.equal(
-  getPurchaseViewState({
-    ...ready,
-    purchaseAccessEnabled: false,
-  }),
-  'disabled',
-)
-
-// Покупка другого участника не показывается выбранному
-assert.equal(
-  getPurchaseViewState({
-    ...ready,
-    history: [
-      {
-        ...DEMO_PURCHASE,
-        id: 'other',
-        participantId: 'participant-other',
-      },
-    ],
-  }),
-  'empty',
-)
-
-// Ключи независимы
-assert.equal(PURCHASE_KEY, 'ulybka-family-purchases-v1')
-assert.notEqual(PURCHASE_KEY, LOCATION_KEY)
-assert.notEqual(PURCHASE_KEY, PROGRESS_KEY)
-
-// Просмотр покупки / геопозиции не трогает progress (изоляция)
-function viewPurchaseDoesNotMutateProgress(progress) {
+  const progress = createInitialProgress()
+  progress.coffee.cycle.stamps = 2
   const before = JSON.stringify(progress)
-  // UI-only path: no coffee/quest calls
   void getPurchaseViewState(ready)
-  assert.equal(JSON.stringify(progress), before)
-  return progress
+  check(
+    'purchase view does not mutate progress',
+    JSON.stringify(progress) === before,
+  )
+
+  saveFamilyPurchases(ready)
+  const loaded = loadFamilyPurchases()
+  check('storage reload access enabled', loaded.purchaseAccessEnabled === true)
+  check('storage reload history length', loaded.history.length === 1)
+  check('storage reload view ready', getPurchaseViewState(loaded) === 'ready')
+
+  console.log(`verify-family-purchases: ${results.length} checks passed`)
+  return results.length
 }
 
-const progress = {
-  version: 1,
-  coffee: {
-    cycle: { stamps: 2, stampEventIds: ['a', 'b'], activeCouponId: null },
-    coupons: [],
-  },
-  quest: { status: 'in_progress', startedAt: '2026-01-01T10:00:00Z' },
-  badges: [],
+const isDirect =
+  process.argv[1] &&
+  import.meta.url.endsWith(
+    process.argv[1].replaceAll('\\', '/').split('/').pop(),
+  )
+
+if (isDirect) {
+  run()
+    .then(() => process.exit(0))
+    .catch((error) => {
+      console.error(error)
+      process.exit(1)
+    })
 }
-viewPurchaseDoesNotMutateProgress(progress)
-assert.equal(progress.coffee.cycle.stamps, 2)
-assert.equal(progress.badges.length, 0)
-assert.equal(progress.quest.status, 'in_progress')
-
-// Persist round-trip настроек + истории
-const persisted = JSON.parse(JSON.stringify(ready))
-assert.equal(persisted.purchaseAccessEnabled, true)
-assert.equal(persisted.history.length, 1)
-assert.equal(getPurchaseViewState(persisted), 'ready')
-
-console.log(
-  'verify-family-purchases: disabled≠empty, ready, isolation, persist — ok',
-)

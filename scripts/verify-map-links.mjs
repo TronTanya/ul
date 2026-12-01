@@ -1,6 +1,5 @@
 /**
- * Связи Главная → Карта → программы; фокус маркера; награды не от карты.
- * Запуск: node scripts/verify-map-links.mjs
+ * Связи квеста «Вместе в музей» ↔ карта ↔ награды (проверка исходников).
  */
 
 import assert from 'node:assert/strict'
@@ -15,61 +14,92 @@ const PLACE_CAFE = 'place-cafe-ulybka'
 const PLACE_BAKERY = 'place-bakery-bodry'
 const PLACE_MUSEUM = 'place-museum-history'
 
-const home = read('src/screens/HomeScreen.tsx')
-const map = read('src/screens/MapScreen.tsx')
-const family = read('src/screens/FamilyScreen.tsx')
-const catalog = read('src/data/catalog.ts')
-const teaser = read('src/components/MapTeaserCard.tsx')
-const nav = read('src/state/AppNavContext.tsx')
+export async function run() {
+  const home = read('src/screens/HomeScreen.tsx')
+  const map = read('src/screens/MapScreen.tsx')
+  const family = read('src/screens/FamilyScreen.tsx')
+  const quest = read('src/screens/family/MuseumQuestDetail.tsx')
+  const catalog = read('src/data/catalog.ts')
+  const teaser = read('src/components/MapTeaserCard.tsx')
+  const nav = read('src/state/AppNavContext.tsx')
+  const selection = read('src/state/questVisitSelection.ts')
+  const placeCard = read('src/components/PlaceCard.tsx')
 
-assert.match(home, /goToMap/)
-assert.match(teaser, /Открыть карту/)
-assert.match(family, /goToMap\(PLACE_MUSEUM_ID\)/)
-assert.match(family, /Открыть музей на карте/)
-assert.match(nav, /requestMapFocus/)
-assert.match(nav, /mapFocusNonce/)
-assert.match(map, /mapFocusNonce/)
-assert.match(map, /openCoffee\(\)/)
-assert.match(map, /goToFamily\(\)/)
-assert.match(map, /setEmphasizeTerms\(true\)/)
-assert.match(map, /прогресс \/ награды не меняются|не трогает отметки|не меняет прогресс/)
+  assert.match(home, /goToMap/)
+  assert.match(teaser, /Открыть карту/)
 
-assert.match(catalog, new RegExp(PLACE_CAFE))
-assert.match(catalog, new RegExp(PLACE_BAKERY))
-assert.match(catalog, new RegExp(PLACE_MUSEUM))
-assert.match(catalog, /getPlaceDetailAction/)
-assert.match(catalog, /coffee-stamps/)
-assert.match(catalog, /family-museum-quest/)
-assert.match(catalog, /discount-10/)
+  assert.match(family, /openFamilyPanel\('quest'\)/)
+  assert.match(family, /Открыть задание/)
+  assert.match(
+    quest,
+    /goToMap\(FAMILY_QUEST\.placeId,\s*\{\s*returnToQuest:\s*true\s*\}\)/,
+  )
+  assert.match(quest, /Показать на карте/)
+  assert.match(quest, /Выберите Алину и Нелли/)
+  assert.match(quest, /completeMuseumQuestVisit/)
+  assert.match(quest, /setActiveTab\('collection'\)/)
 
-assert.match(map, /Нет мест в этой категории/)
-assert.match(map, /Показать все/)
-assert.match(map, /popstate|Escape/)
+  assert.ok(
+    catalog.includes(`placeId: PLACE_MUSEUM_ID`) ||
+      catalog.includes(`placeId: '${PLACE_MUSEUM}'`),
+    'FAMILY_QUEST must point at museum place',
+  )
+  assert.match(catalog, /family-museum-quest/)
+  assert.match(catalog, /family-museum-quest'\)\) return 'family'/)
 
-// Каталог: маршруты «Подробнее»
-function detailAction(programIds) {
-  if (programIds.includes('coffee-stamps')) return 'coffee'
-  if (programIds.includes('family-museum-quest')) return 'family'
-  return 'offer'
+  assert.match(nav, /requestMapFocus/)
+  assert.match(nav, /mapFocusNonce/)
+  assert.match(nav, /returnToQuest/)
+  assert.match(nav, /pendingFamilyPanel/)
+  assert.match(nav, /focusQuest/)
+  assert.match(map, /mapFocusNonce/)
+  assert.match(map, /goToFamily\(\{\s*focusQuest:\s*true\s*\}\)/)
+  assert.match(map, /openCoffee\(\{\s*placeId:/)
+  assert.match(map, /К заданию/)
+  assert.match(placeCard, /detailsLabel/)
+
+  assert.match(selection, /переживает уход на «Карту»/)
+  assert.match(selection, /toggleQuestMember/)
+  assert.match(selection, /bothQuestMembersSelected/)
+
+  assert.match(catalog, new RegExp(PLACE_CAFE))
+  assert.match(catalog, new RegExp(PLACE_BAKERY))
+  assert.match(catalog, new RegExp(PLACE_MUSEUM))
+  assert.match(catalog, /getPlaceDetailAction/)
+  assert.match(catalog, /coffee-stamps/)
+  assert.match(catalog, /discount-10/)
+
+  assert.match(map, /map-stage__fallback-list/)
+  assert.match(map, /Карта недоступна/)
+  assert.match(map, /Поиск партнёров/)
+  assert.match(map, /popstate|Escape/)
+
+  function detailAction(programIds) {
+    if (programIds.includes('coffee-stamps')) return 'coffee'
+    if (programIds.includes('family-museum-quest')) return 'family'
+    return 'offer'
+  }
+  assert.equal(detailAction(['coffee-stamps']), 'coffee')
+  assert.equal(detailAction(['family-museum-quest']), 'family')
+  assert.equal(detailAction(['discount-10']), 'offer')
+
+  console.log(
+    'verify-map-links: quest↔map return, museum focus, fallback list — ok',
+  )
+  return 1
 }
-assert.equal(detailAction(['coffee-stamps']), 'coffee')
-assert.equal(detailAction(['family-museum-quest']), 'family')
-assert.equal(detailAction(['discount-10']), 'offer')
 
-// Пустой фильтр: логика «нет мест»
-const places = [
-  { id: PLACE_CAFE, category: 'cafe' },
-  { id: PLACE_BAKERY, category: 'bakery' },
-  { id: PLACE_MUSEUM, category: 'museum' },
-]
-function byFilter(filter) {
-  return places.filter((p) => {
-    if (filter === 'all') return true
-    if (filter === 'coffee') return p.category === 'cafe' || p.category === 'bakery'
-    if (filter === 'culture') return p.category === 'museum'
-    return false
-  })
+const isDirect =
+  process.argv[1] &&
+  import.meta.url.endsWith(
+    process.argv[1].replaceAll('\\', '/').split('/').pop(),
+  )
+
+if (isDirect) {
+  run()
+    .then(() => process.exit(0))
+    .catch((error) => {
+      console.error(error)
+      process.exit(1)
+    })
 }
-assert.equal(byFilter('ghost').length, 0)
-
-console.log('verify-map-links: home/map/quest wiring + empty path + detail routes — ok')
