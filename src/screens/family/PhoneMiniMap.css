@@ -1,0 +1,161 @@
+.phone-mini-map {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  background: #dfece6;
+  color: inherit;
+  text-align: left;
+}
+
+.phone-mini-map--static {
+  cursor: default;
+}
+
+.phone-mini-map__stage {
+  position: relative;
+  display: block;
+  height: 148px;
+  overflow: hidden;
+  background: #dfece6;
+}
+
+.phone-mini-map__canvas-gl {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.phone-mini-map__canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--pale-blue) 72%, var(--white));
+}
+
+.phone-mini-map__status {
+  position: absolute;
+  left: 0.55rem;
+  right: 0.55rem;
+  bottom: 0.55rem;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  padding: 0.45rem 0.55rem;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--white) 92%, transparent);
+  color: var(--text);
+  font-size: 0.75rem;
+  line-height: 1.35;
+}
+
+.phone-mini-map__status--error {
+  color: var(--text);
+}
+
+.phone-mini-map__retry {
+  padding: 0.3rem 0.55rem;
+  border: none;
+  border-radius: 8px;
+  background: var(--green);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 650;
+}
+
+.phone-mini-map__river {
+  position: absolute;
+  top: 44%;
+  left: -12%;
+  width: 120%;
+  height: 16px;
+  border-radius: 999px;
+  background: #a5cde4;
+  opacity: 0.85;
+  transform: rotate(-8deg);
+}
+
+.phone-mini-map__accuracy {
+  position: absolute;
+  top: 38%;
+  left: 28%;
+  width: 72px;
+  height: 72px;
+  border-radius: 999px;
+  background: #7ed0ff44;
+  border: 2px solid #4aa3ff;
+  transform: translate(-50%, -50%);
+}
+
+.phone-mini-map__phone {
+  position: absolute;
+  top: 38%;
+  left: 28%;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--deep-blue);
+  border: 3px solid var(--white);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--graphite) 20%, transparent);
+  transform: translate(-50%, -50%);
+}
+
+.phone-mini-map__partner {
+  position: absolute;
+  top: 52%;
+  right: 26%;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--green);
+  box-shadow:
+    0 0 0 4px color-mix(in srgb, var(--green) 22%, transparent),
+    0 2px 6px color-mix(in srgb, var(--graphite) 18%, transparent);
+}
+
+.phone-mini-map__label {
+  position: absolute;
+  padding: 0.15rem 0.4rem;
+  border-radius: 6px;
+  background: color-mix(in srgb, #fff 90%, transparent);
+  color: var(--text-muted);
+  font-size: 0.68rem;
+  font-weight: 650;
+}
+
+.phone-mini-map__label--phone {
+  top: 18%;
+  left: 12%;
+  color: var(--deep-blue);
+}
+
+.phone-mini-map__label--partner {
+  bottom: 18%;
+  right: 12%;
+  color: var(--green-dark);
+}
+
+.phone-mini-map__caption {
+  display: block;
+  padding: 0.45rem 0.7rem;
+  border-top: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 550;
+}
+
+@media (max-width: 340px) {
+  .phone-mini-map__stage {
+    height: 128px;
+  }
+
+  .phone-mini-map__label {
+    font-size: 0.62rem;
+  }
+}

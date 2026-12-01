@@ -1,0 +1,53 @@
+.map-teaser {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-related);
+  padding: var(--pad-card-lg);
+  border-radius: var(--radius-card-lg);
+  background: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
+}
+
+.map-teaser.brand-promo {
+  background: var(--brand-gradient);
+  border-color: color-mix(in srgb, var(--brand-green) 20%, var(--border));
+}
+
+.map-teaser__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--gap-related);
+}
+
+.map-teaser__title {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: var(--text-card);
+  font-weight: 500;
+  line-height: var(--leading-card);
+  letter-spacing: var(--tracking-card);
+}
+
+.map-teaser__text {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: var(--text-body);
+  font-weight: 400;
+  line-height: var(--leading-body);
+  color: var(--text);
+}
+
+.map-teaser__meta {
+  margin: 0;
+  color: var(--text-muted);
+  font-family: var(--font-ui);
+  font-size: var(--text-secondary);
+  font-weight: 400;
+  line-height: var(--leading-secondary);
+}
+
+.map-teaser__cta {
+  margin-top: 4px;
+}

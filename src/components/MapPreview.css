@@ -1,0 +1,97 @@
+.map-preview {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  background: var(--pale-blue);
+  text-align: left;
+  color: inherit;
+}
+
+.map-preview__canvas {
+  position: relative;
+  height: 132px;
+  background: color-mix(in srgb, var(--pale-blue) 72%, var(--white));
+  overflow: hidden;
+}
+
+.map-preview__river {
+  position: absolute;
+  left: -10%;
+  top: 42%;
+  width: 120%;
+  height: 18px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--light-blue) 42%, var(--white));
+  transform: rotate(-8deg);
+  opacity: 0.9;
+}
+
+.map-preview__block {
+  position: absolute;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--graphite) 8%, var(--white));
+  opacity: 0.85;
+}
+
+.map-preview__block--a {
+  left: 12%;
+  top: 18%;
+  width: 28%;
+  height: 22%;
+}
+
+.map-preview__block--b {
+  right: 14%;
+  top: 22%;
+  width: 24%;
+  height: 18%;
+}
+
+.map-preview__block--c {
+  left: 34%;
+  bottom: 16%;
+  width: 32%;
+  height: 20%;
+}
+
+.map-preview__pin-wrap {
+  position: absolute;
+  display: grid;
+  place-items: center;
+}
+
+.map-preview__pin--0 {
+  left: 26%;
+  top: 28%;
+}
+
+.map-preview__pin--1 {
+  right: 22%;
+  top: 42%;
+}
+
+.map-preview__pin--2 {
+  left: 54%;
+  top: 22%;
+}
+
+.map-preview__caption {
+  display: block;
+  padding: 0.45rem 0.7rem;
+  background: var(--card);
+  color: var(--text-muted);
+  font-family: var(--font-ui);
+  font-size: var(--text-caption);
+  font-weight: 300;
+  line-height: var(--leading-caption);
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 340px) {
+  .map-preview__canvas {
+    height: 112px;
+  }
+}

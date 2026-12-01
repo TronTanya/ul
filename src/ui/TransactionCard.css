@@ -1,0 +1,69 @@
+.ui-transaction-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-related);
+  width: 100%;
+  padding: var(--pad-card-lg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--white);
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+}
+
+.ui-transaction-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--gap-related);
+  padding-right: var(--space-3);
+}
+
+.ui-transaction-card__title {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: var(--text-card);
+  font-weight: 500;
+  line-height: var(--leading-card);
+  letter-spacing: var(--tracking-card);
+}
+
+.ui-transaction-card__row {
+  display: grid;
+  gap: 4px;
+}
+
+.ui-transaction-card__place {
+  font-family: var(--font-ui);
+  font-size: var(--text-body);
+  font-weight: 500;
+  line-height: var(--leading-body);
+}
+
+.ui-transaction-card__amount {
+  font-family: var(--font-display);
+  font-size: var(--text-section);
+  font-weight: 700;
+  line-height: var(--leading-section);
+  letter-spacing: var(--tracking-section);
+  color: var(--text);
+}
+
+.ui-transaction-card__time,
+.ui-transaction-card__empty {
+  margin: 0;
+  color: var(--graphite);
+  font-family: var(--font-ui);
+  font-size: var(--text-secondary);
+  font-weight: 400;
+  line-height: var(--leading-secondary);
+}
+
+.ui-transaction-card__chevron {
+  position: absolute;
+  right: var(--pad-card);
+  top: 50%;
+  transform: translateY(-50%);
+}

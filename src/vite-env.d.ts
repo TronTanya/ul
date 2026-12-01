@@ -1,0 +1,10 @@
+/// <reference types="vite/client" />
+/// <reference path="../node_modules/@2gis/mapgl/global.d.ts" />
+
+interface ImportMetaEnv {
+  readonly VITE_2GIS_MAP_KEY?: string
+}
+
+interface ImportMeta {
+  readonly env: ImportMetaEnv
+}

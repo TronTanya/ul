@@ -1,0 +1,27 @@
+.ui-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.ui-filter__chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--touch-min);
+  padding: 0 var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--graphite);
+  font-family: var(--font-ui);
+  font-size: var(--text-secondary);
+  font-weight: 500;
+  line-height: 1;
+}
+
+.ui-filter__chip.is-active {
+  border-color: var(--brand-green);
+  background: var(--green-soft);
+  color: var(--brand-green);
+}

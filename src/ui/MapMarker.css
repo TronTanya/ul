@@ -1,0 +1,20 @@
+.ui-map-marker {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  color: var(--brand-green);
+}
+
+.ui-map-marker--user {
+  color: var(--deep-blue);
+}
+
+.ui-map-marker--selected {
+  color: var(--brand-green);
+  transform: scale(1.08);
+}
+
+.ui-map-marker svg {
+  display: block;
+}

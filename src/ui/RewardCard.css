@@ -1,0 +1,52 @@
+.ui-reward-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: var(--touch-min);
+  padding: var(--pad-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--white);
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+}
+
+.ui-reward-card.is-earned {
+  background: color-mix(in srgb, var(--green-soft) 55%, var(--white));
+  border-color: color-mix(in srgb, var(--brand-green) 28%, var(--border));
+}
+
+.ui-reward-card__art {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.ui-reward-card__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.ui-reward-card__title {
+  font-family: var(--font-ui);
+  font-size: var(--text-card);
+  font-weight: 500;
+  line-height: var(--leading-card);
+  letter-spacing: var(--tracking-card);
+  overflow-wrap: anywhere;
+}
+
+.ui-reward-card__progress {
+  color: var(--graphite);
+  font-family: var(--font-ui);
+  font-size: var(--text-secondary);
+  font-weight: 400;
+  line-height: var(--leading-secondary);
+}

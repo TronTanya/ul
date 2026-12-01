@@ -1,0 +1,42 @@
+.stamp-track {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.35rem;
+  width: 100%;
+}
+
+.stamp-track__cup {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  min-width: 0;
+  border-radius: 999px;
+  border: 2px solid color-mix(in srgb, var(--border) 80%, var(--text-muted));
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.stamp-track__cup.is-filled {
+  border-color: var(--green);
+  background: var(--green);
+  color: var(--white);
+}
+
+.stamp-track__cup.is-filled .icon {
+  color: var(--white);
+}
+
+.stamp-track__icon {
+  width: 18px;
+  height: 18px;
+}
+
+@media (max-width: 340px) {
+  .stamp-track {
+    gap: 0.25rem;
+  }
+
+  .stamp-track__cup {
+    border-width: 1.5px;
+  }
+}

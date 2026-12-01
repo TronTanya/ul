@@ -1,0 +1,125 @@
+.coffee-card {
+  padding: var(--pad-card-lg);
+  border-radius: var(--radius-card);
+  background: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
+}
+
+.coffee-card.brand-promo--reward {
+  border-color: color-mix(in srgb, var(--brand-green) 30%, transparent);
+  box-shadow: var(--shadow-soft);
+}
+
+.coffee-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--gap-related);
+  margin-bottom: var(--space-1);
+}
+
+.coffee-card__title {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: var(--text-card);
+  font-weight: 500;
+  line-height: var(--leading-card);
+  letter-spacing: var(--tracking-card);
+}
+
+.coffee-card__partner {
+  margin: 4px 0 0;
+  color: var(--text-muted);
+  font-family: var(--font-ui);
+  font-size: var(--text-secondary);
+  font-weight: 400;
+  line-height: var(--leading-secondary);
+}
+
+.coffee-card__rule {
+  margin: 0 0 var(--gap-related);
+  font-family: var(--font-ui);
+  font-size: var(--text-body);
+  font-weight: 400;
+  line-height: var(--leading-body);
+}
+
+.coffee-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap-related);
+  margin-top: var(--space-2);
+}
+
+.coffee-card__progress {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  min-width: 0;
+}
+
+.coffee-card__progress-value {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-value);
+  font-weight: 700;
+  line-height: var(--leading-value);
+  letter-spacing: var(--tracking-value);
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.coffee-card__progress-sep {
+  margin: 0 0.08em;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.coffee-card__progress-label {
+  margin: 0;
+  color: var(--text-muted);
+  font-family: var(--font-ui);
+  font-size: var(--text-secondary);
+  font-weight: 400;
+  line-height: var(--leading-secondary);
+}
+
+.coffee-card__preset {
+  display: inline;
+}
+
+.coffee-card__cta {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--touch-min);
+  min-height: var(--button-height);
+  padding: 0 var(--space-2_5);
+  border: none;
+  border-radius: var(--radius-button);
+  background: var(--green);
+  color: var(--white);
+  font-family: var(--font-ui);
+  font-size: var(--text-body);
+  font-weight: 500;
+  line-height: 1;
+}
+
+.coffee-card__cta:hover {
+  background: var(--green-dark);
+}
+
+@media (max-width: 340px) {
+  .coffee-card__footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .coffee-card__cta {
+    width: 100%;
+  }
+}
