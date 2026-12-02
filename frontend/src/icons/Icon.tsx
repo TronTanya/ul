@@ -19,10 +19,14 @@ export type IconName =
   | 'favorite'
   | 'success'
   | 'locked'
+  | 'arrow-left'
+  | 'close'
   | 'chevron-down'
   | 'chevron-right'
   | 'check'
   | 'help'
+  | 'logout'
+  | 'flame'
   | 'info'
   | 'route'
   | 'refresh'
@@ -180,9 +184,21 @@ const PATHS: Record<IconName, ReactNode> = {
       <path d="M12 13.5v2.5" />
     </>
   ),
+  'arrow-left': <path d="M19 12H5m6-7-7 7 7 7" />,
+  close: <path d="M6 6l12 12M18 6 6 18" />,
   'chevron-down': <path d="m7 9.5 5 5 5-5" />,
   'chevron-right': <path d="m9.5 6.5 5 5.5-5 5.5" />,
   check: <path d="m5.5 12.25 4.25 4.25L18.5 7.5" />,
+  flame: (
+    <path d="M12 20.25c-3.6 0-6-2.45-6-5.55 0-2.7 1.75-4.45 3.2-6.1.95-1.05 1.65-2.05 1.7-3.35 2.3 1.25 3.75 3.35 3.55 5.6.7-.4 1.25-1.15 1.45-2 1.35 1.45 2.05 3.35 2.05 5.3 0 3.55-2.55 6.1-5.95 6.1Z" />
+  ),
+  logout: (
+    <>
+      <path d="M10.5 5.5H7.25A1.75 1.75 0 0 0 5.5 7.25v9.5c0 .97.78 1.75 1.75 1.75h3.25" />
+      <path d="m14.5 8.25 3.75 3.75-3.75 3.75" />
+      <path d="M18.25 12H10" />
+    </>
+  ),
   help: (
     <>
       <circle cx="12" cy="12" r="8" />

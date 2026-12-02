@@ -28,7 +28,7 @@ export function ProfileMenuItem({
       onClick={onClick}
     >
       {icon3d ? (
-        <Icon3D name={icon3d} size={38} className="ui-menu-item__icon3d" />
+        <Icon3D name={icon3d} size={40} className="ui-menu-item__icon3d" />
       ) : icon ? (
         <span className="ui-menu-item__icon" aria-hidden="true">
           <Icon name={icon} tone="inactive" />

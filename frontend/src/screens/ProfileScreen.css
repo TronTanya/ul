@@ -1,7 +1,7 @@
 .profile-screen {
   display: flex;
   flex-direction: column;
-  gap: var(--gap-section);
+  gap: 16px;
   padding-bottom: var(--space-1);
   min-width: 0;
 }
@@ -15,6 +15,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
+  margin: -2.5px 0 1.5px;
 }
 
 .profile-screen__title {
@@ -22,7 +23,7 @@
   font-family: var(--font-display);
   font-size: var(--text-display);
   font-weight: 700;
-  line-height: var(--leading-section);
+  line-height: 34px;
   letter-spacing: var(--tracking-section);
   color: var(--text);
 }
@@ -35,6 +36,7 @@
   border: 1px solid var(--border);
   border-radius: 999px;
   background: var(--white);
+  box-shadow: 0 4px 12px rgba(36, 47, 55, 0.12);
 }
 
 .profile-screen__identity {
@@ -44,34 +46,17 @@
   align-items: center;
   gap: var(--space-2);
   min-width: 0;
-  padding: var(--pad-card-lg);
-  border-radius: 24px;
-  border: 1px solid color-mix(in srgb, var(--brand-green) 16%, var(--border));
-  background:
-    radial-gradient(
-      80% 100% at 100% 0%,
-      color-mix(in srgb, var(--mint) 24%, transparent),
-      transparent 55%
-    ),
-    linear-gradient(
-      145deg,
-      color-mix(in srgb, var(--green-soft) 80%, var(--white)),
-      var(--white) 60%
-    );
+  /* Макет «Card/Identity»: 350×112, аватар 72 на (16, 20), белое кольцо 3. */
+  min-height: 112px;
+  padding: 19px 16px;
+  border-radius: var(--radius-card);
+  border: 1px solid rgba(33, 160, 56, 0.25);
+  background: linear-gradient(135deg, #eef9dc 0%, #e6f4e8 50%, #dff6ee 100%);
   box-shadow: var(--shadow-soft);
 }
 
 .profile-screen__identity-glow {
-  position: absolute;
-  width: 120px;
-  height: 120px;
-  right: -30px;
-  top: -40px;
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--lime) 28%, transparent);
-  filter: blur(8px);
-  animation: float-y 5s ease-in-out infinite;
-  pointer-events: none;
+  display: none;
 }
 
 .profile-screen__avatar {
@@ -84,9 +69,7 @@
   object-fit: cover;
   object-position: center 20%;
   background: var(--surface-muted);
-  box-shadow:
-    0 0 0 3px var(--white),
-    0 8px 20px color-mix(in srgb, var(--brand-green) 22%, transparent);
+  box-shadow: 0 0 0 3px var(--white);
 }
 
 .profile-screen__identity-copy {
@@ -98,43 +81,42 @@
 .profile-screen__name {
   margin: 0;
   font-family: var(--font-display);
-  font-size: var(--text-card);
+  font-size: var(--text-heading);
   font-weight: 700;
-  line-height: var(--leading-card);
+  line-height: 22px;
   letter-spacing: var(--tracking-card);
 }
 
 .profile-screen__city {
-  margin: 6px 0 0;
+  margin: 4px 0 0;
   color: var(--text-muted);
   font-family: var(--font-ui);
   font-size: var(--text-secondary);
   font-weight: 400;
-  line-height: var(--leading-secondary);
+  line-height: 16px;
 }
 
 .profile-screen__sber {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  margin: 8px 0 0;
-  padding: 4px 10px;
+  height: 24px;
+  margin: 7px 0 0;
+  padding: 0 10px;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--brand-green) 12%, var(--white));
-  color: var(--brand-green);
+  background: var(--white);
+  color: var(--green-dark);
   font-family: var(--font-ui);
   font-size: 12px;
-  font-weight: 600;
-  line-height: 1.3;
+  font-weight: 400;
+  line-height: 15px;
 }
 
 .profile-screen__sber-dot {
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
-  background: var(--brand-green);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand-green) 18%, transparent);
-  animation: soft-pulse 2s ease-out infinite;
+  background: var(--green-dark);
 }
 
 .profile-screen__activity {
@@ -189,20 +171,23 @@
 .profile-screen__menu {
   display: flex;
   flex-direction: column;
+  /* Макет «Card/Menu»: 350×320, строки 40 с шагом 64, разделитель от x=52. */
+  padding: 11px 0 11px 12px;
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
   background: var(--white);
-  overflow: hidden;
+  box-shadow: var(--shadow-soft);
 }
 
 .profile-screen__menu .ui-menu-item {
+  position: relative;
+  gap: 12px;
+  min-height: 40px;
+  padding: 0 22px 0 0;
   border: none;
   border-radius: 0;
-  border-bottom: 1px solid var(--border);
   background: transparent;
   box-shadow: none;
-  padding-left: var(--pad-card);
-  padding-right: var(--pad-card);
 }
 
 .profile-screen__menu .ui-menu-item:last-child {
@@ -218,19 +203,23 @@
 }
 
 .profile-screen__menu .ui-menu-item__label {
-  font-weight: 500;
+  font-size: var(--text-card);
+  font-weight: 400;
+  line-height: 18px;
 }
 
 /* Family invite card */
 .profile-screen__family-card {
   display: flex;
   align-items: center;
-  gap: var(--space-1_5);
+  gap: 14px;
   width: 100%;
-  padding: var(--pad-card);
-  border: 1px solid color-mix(in srgb, var(--brand-green) 22%, var(--border));
+  /* Макет «Card/CTA»: 350×94, белая плашка 44 на (14, 25). */
+  min-height: 94px;
+  padding: 16px 20px 16px 13px;
+  border: 1px solid rgba(33, 160, 56, 0.3);
   border-radius: var(--radius-card);
-  background: color-mix(in srgb, var(--green-soft) 55%, var(--white));
+  background: #e6f4e8;
   text-align: left;
   color: inherit;
   cursor: pointer;
@@ -243,47 +232,53 @@
 .profile-screen__family-copy {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 7px;
   min-width: 0;
   flex: 1;
 }
 
 .profile-screen__family-title {
-  font-family: var(--font-ui);
-  font-size: var(--text-body);
-  font-weight: 500;
-  line-height: var(--leading-body);
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 19px;
 }
 
 .profile-screen__family-text {
-  color: var(--text-muted);
+  color: #333f47;
   font-family: var(--font-ui);
   font-size: var(--text-secondary);
   font-weight: 400;
-  line-height: var(--leading-secondary);
+  line-height: 18px;
 }
 
 .profile-screen__family-arrow {
   flex-shrink: 0;
+  color: var(--text-green);
 }
 
 .profile-screen__logout {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   width: 100%;
   min-height: var(--touch-min);
+  margin-top: -4px;
   padding: 0;
   border: none;
   border-radius: var(--radius-control);
   background: transparent;
-  color: var(--text-muted);
-  font-family: var(--font-ui);
-  font-size: var(--text-secondary);
-  font-weight: 500;
-  line-height: var(--leading-secondary);
+  color: #c4291f;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 19px;
   cursor: pointer;
 }
 
 .profile-screen__logout:hover {
-  color: var(--graphite);
+  color: #a3221a;
 }
 
 .profile-help {
@@ -317,9 +312,10 @@
 .profile-help__title {
   flex: 1;
   font-family: var(--font-ui);
-  font-size: var(--text-body);
-  font-weight: 500;
-  line-height: var(--leading-body);
+  font-size: var(--text-card);
+  font-weight: 400;
+  line-height: 18px;
+  letter-spacing: -0.01em;
 }
 
 .profile-help__chevron {
@@ -340,4 +336,96 @@
   font-size: var(--text-secondary);
   font-weight: 400;
   line-height: var(--leading-secondary);
+}
+
+/* ——— Макет «12 Помощь»: каждый вопрос — карточка, открытый — зелёный ——— */
+.profile-help {
+  gap: 8px;
+}
+
+.profile-help__item,
+.profile-help__item:last-child {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-button);
+  background: var(--white);
+}
+
+.profile-help__item.is-open {
+  border: 1.5px solid #c9e8ce;
+  background: #e6f4e8;
+}
+
+.profile-help__trigger {
+  align-items: center;
+  min-height: 52px;
+  padding: 12px 16px;
+}
+
+.profile-help__title {
+  font-weight: 400;
+}
+
+.profile-help__item.is-open .profile-help__chevron {
+  color: var(--text-green);
+}
+
+.profile-help__body {
+  margin: -4px 0 0;
+  padding: 0 16px 14px;
+  color: var(--text-muted);
+}
+
+.profile-screen__menu .ui-menu-item:not(:last-child) {
+  margin-bottom: 24px;
+}
+
+.profile-screen__menu .ui-menu-item:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 52px;
+  right: 0;
+  bottom: -12px;
+  height: 1px;
+  background: rgba(36, 47, 55, 0.08);
+}
+
+.profile-screen__menu .ui-menu-item__body {
+  gap: 3px;
+}
+
+.profile-screen__menu .ui-menu-item__meta {
+  color: var(--text-green);
+  font-weight: 400;
+  line-height: 16px;
+}
+
+.profile-screen__logout-icon {
+  flex-shrink: 0;
+}
+
+/* ——— Точная сверка с макетом «12 Помощь» ——— */
+.profile-help {
+  padding-bottom: 74px;
+}
+
+.profile-help__trigger {
+  position: relative;
+  min-height: 50px;
+  padding-right: 16px;
+}
+
+.profile-help__chevron {
+  position: absolute;
+  top: 50%;
+  right: 16px;
+  margin-top: -9px;
+}
+
+.profile-help__item.is-open .profile-help__chevron {
+  top: 24px;
+}
+
+.profile-help {
+  gap: 10px;
+  padding-bottom: 76px;
 }

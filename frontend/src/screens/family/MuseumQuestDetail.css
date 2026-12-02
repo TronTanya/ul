@@ -300,3 +300,257 @@
     font-size: 1rem;
   }
 }
+
+/* ——— Макет «19 / 21 Вместе в музей» ——— */
+.museum-quest__header {
+  justify-content: flex-start;
+}
+
+.museum-quest__back {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  color: var(--text);
+  box-shadow: var(--shadow-soft);
+}
+
+.museum-quest__title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  text-align: left;
+}
+
+.museum-quest__hero {
+  gap: 6px;
+  padding: 18px 20px 24px;
+  border-radius: var(--radius-card-lg);
+}
+
+.museum-quest__hero.is-reward {
+  border-color: #c7e2cb;
+  background: linear-gradient(160deg, #f4faf1 0%, #e1f3e8 55%, #e6f4e8 100%);
+}
+
+.museum-quest__mark {
+  display: block;
+  width: 100px;
+  height: 100px;
+  margin-bottom: 8px;
+}
+
+.museum-quest__eyebrow {
+  color: var(--text-muted);
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.museum-quest__lead {
+  font-family: var(--font-display);
+  font-size: 22px;
+}
+
+.museum-quest__place {
+  margin-top: 4px;
+  font-size: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.museum-quest__venue {
+  color: var(--text);
+  font-size: var(--text-body);
+}
+
+.museum-quest__visit {
+  color: var(--text-green);
+}
+
+.museum-quest__member {
+  min-height: 72px;
+  border-radius: var(--radius-card);
+}
+
+.museum-quest__member--selected {
+  border: 1.5px solid #0f7a2a;
+  background: #eef6f0;
+}
+
+.museum-quest__check {
+  width: 24px;
+  height: 24px;
+  border: 1.5px solid var(--text-muted);
+  background: var(--white);
+}
+
+.museum-quest__check--on {
+  border-color: #0f7a2a;
+  background: #0f7a2a;
+}
+
+.museum-quest__hint {
+  text-align: left;
+  font-size: var(--text-secondary);
+}
+
+.museum-quest__primary,
+.museum-quest__secondary {
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+.museum-quest__actions .museum-quest__primary {
+  min-height: 56px;
+  border-radius: var(--radius-button);
+  background: #0f7a2a;
+  box-shadow: 0 6px 16px rgba(16, 127, 43, 0.28);
+}
+
+.museum-quest__primary:disabled {
+  opacity: 1;
+  background: #e3e7ea;
+  color: #8a959d;
+  box-shadow: none;
+}
+
+.museum-quest__actions .museum-quest__secondary {
+  min-height: 48px;
+  border: 1.5px solid #0f7a2a;
+  border-radius: var(--radius-button);
+  background: var(--white);
+  color: #0f7a2a;
+}
+
+.museum-quest__actions .museum-quest__secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* ——— Макет «20 Вместе в музей · подтверждение»: модалка по центру ——— */
+.museum-quest-dialog {
+  place-items: center;
+  padding: 20px;
+  background: rgba(36, 47, 55, 0.36);
+}
+
+.museum-quest-dialog__card {
+  width: min(100%, 350px);
+  padding: 28px 20px 20px;
+  border: none;
+  border-radius: 28px;
+  text-align: center;
+  box-shadow: 0 24px 48px rgba(36, 47, 55, 0.22);
+}
+
+.museum-quest-dialog__top {
+  justify-content: center;
+}
+
+.museum-quest-dialog__title {
+  font-family: var(--font-display);
+  font-size: 22px;
+}
+
+.museum-quest-dialog__venue {
+  margin-top: 14px;
+  font-family: var(--font-ui);
+  font-size: var(--text-body);
+  font-weight: 400;
+}
+
+.museum-quest-dialog__meta {
+  margin-top: 8px;
+  font-size: var(--text-secondary);
+}
+
+.museum-quest-dialog__note {
+  margin-top: 16px;
+  padding: 0;
+  background: none;
+  color: var(--text-muted);
+  font-size: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.museum-quest-dialog__actions {
+  gap: 4px;
+  margin-top: 20px;
+}
+
+.museum-quest-dialog__actions .museum-quest__primary {
+  min-height: 48px;
+  border-radius: var(--radius-button);
+  background: #0f7a2a;
+  box-shadow: 0 6px 16px rgba(16, 127, 43, 0.28);
+}
+
+.museum-quest-dialog__actions .museum-quest__secondary {
+  min-height: 44px;
+  border: none;
+  background: transparent;
+  color: #0f7a2a;
+}
+
+/* ——— Точная сверка с макетами «19» и «21 Вместе в музей» ——— */
+
+.museum-quest__members {
+  gap: 9px;
+}
+
+.museum-quest__member {
+  min-height: 72px;
+}
+
+.museum-quest__hint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: 4px;
+  font-size: var(--text-secondary);
+  line-height: 16px;
+  text-align: left;
+}
+
+.museum-quest__hint--ready {
+  font-weight: 400;
+}
+
+.museum-quest__hint-icon {
+  flex-shrink: 0;
+}
+
+/* ——— Точная сверка с макетом «20 Вместе в музей · подтверждение»: карточка 350×317 ——— */
+.museum-quest-dialog__card {
+  transform: translateY(-14px);
+}
+
+.museum-quest-dialog__venue {
+  margin-top: 21px;
+}
+
+.museum-quest-dialog__meta {
+  margin-top: 6px;
+}
+
+.museum-quest-dialog__note {
+  margin-top: 13px;
+}
+
+.museum-quest-dialog__actions {
+  margin-top: 18px;
+}
+
+.museum-quest-dialog__actions .museum-quest__primary {
+  min-height: 48px;
+}
+
+.museum-quest__member {
+  height: 72px;
+}
+
+.museum-quest__members + .museum-quest__hint {
+  margin-top: -6px;
+}

@@ -1,7 +1,7 @@
 .coffee-screen {
   display: flex;
   flex-direction: column;
-  gap: var(--gap-related);
+  gap: 16px;
   padding-bottom: var(--space-1);
 }
 
@@ -10,15 +10,19 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
+  margin-top: 2.5px;
 }
 
 .coffee-screen__icon-btn {
+  display: grid;
+  place-items: center;
   width: var(--touch-min);
   height: var(--touch-min);
   border: 1px solid var(--border);
-  border-radius: var(--radius-control);
+  /* Макет «Icon button/Back», «Icon button/Favorite»: круглые 44. */
+  border-radius: 999px;
   background: var(--card);
-  color: var(--green-dark);
+  color: var(--text);
   font-size: 1.15rem;
   font-weight: 700;
   line-height: 1;
@@ -33,30 +37,36 @@
 .coffee-screen__hero {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 13px;
+  margin-top: -2.7px;
 }
 
 .coffee-screen__hero-text {
   display: flex;
-  align-items: flex-start;
-  gap: 0.75rem;
+  align-items: center;
+  gap: 12px;
 }
 
 .coffee-screen__cup-mark {
-  background: var(--white);
-  box-shadow: var(--shadow-soft);
+  background: #e6f4e8;
+  box-shadow: none;
 }
 
 .coffee-screen__panel-head {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: var(--gap-related);
-  margin-bottom: 12px;
+  min-height: 27px;
+  margin-bottom: 14px;
 }
 
 .coffee-screen__panel-head .coffee-screen__rule {
   margin: 0;
+  /* Макет: «Седьмой кофе в подарок» — SB Sans Display Bold 18. */
+  font-family: var(--font-display);
+  font-size: var(--text-heading);
+  font-weight: 700;
 }
 
 .coffee-screen__cup-icon {
@@ -81,26 +91,26 @@
   font-size: var(--text-display);
   font-weight: 700;
   letter-spacing: var(--tracking-display);
-  line-height: var(--leading-display);
+  line-height: 30px;
 }
 
 .coffee-screen__district {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-1);
-  margin: var(--space-1) 0 0;
+  gap: 4px;
+  margin: 2px 0 0;
   color: var(--text-muted);
   font-family: var(--font-ui);
   font-size: var(--text-secondary);
   font-weight: 400;
-  line-height: var(--leading-secondary);
+  line-height: 16px;
 }
 
 .coffee-screen__photo {
   width: 100%;
   height: auto;
-  /* Макет: фото 350×192, радиус 20. */
-  aspect-ratio: 350 / 192;
+  /* Макет: фото 350×190, радиус 20. */
+  aspect-ratio: 350 / 190;
   object-fit: cover;
   border-radius: 20px;
   border: 1px solid var(--border);
@@ -108,7 +118,7 @@
 }
 
 .coffee-screen__panel {
-  padding: var(--pad-card-lg);
+  padding: 16px;
   border-radius: var(--radius-card);
   background: var(--card);
   border: 1px solid var(--border);
@@ -132,7 +142,7 @@
   font-size: 22px;
   font-weight: 700;
   letter-spacing: var(--tracking-value);
-  line-height: var(--leading-value);
+  line-height: 27px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -146,21 +156,25 @@
 }
 
 .coffee-screen__preset {
-  margin: 0.55rem 0 0;
+  margin: 7px 0 0;
   color: var(--text-muted);
-  font-size: 0.82rem;
+  font-size: 13px;
+  line-height: 16px;
 }
 
 .coffee-screen__demo-banner {
-  margin: 0.65rem 0 0;
-  padding: 0.65rem 0.75rem;
-  /* Макет: тёплая инфо-плашка. */
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 13px 0 0;
+  padding: 9px 12px;
+  /* Макет: тёплая инфо-плашка со значком «i». */
   border-radius: 12px;
-  border: none;
+  border: 1px solid #f3e2b3;
   background: #fff4d6;
   color: #4a3b0c;
   font-size: 13px;
-  line-height: 1.4;
+  line-height: 18px;
 }
 
 .coffee-screen__check {
@@ -200,11 +214,12 @@
 .coffee-screen__pay-link {
   display: flex;
   align-items: center;
-  gap: 0.7rem;
+  gap: 12px;
   width: 100%;
-  padding: 0.85rem 0.95rem;
+  min-height: 64px;
+  padding: 9px 16px 9px 12px;
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: var(--radius-card);
   background: var(--card);
   text-align: left;
   box-shadow: var(--shadow-soft);
@@ -442,4 +457,19 @@
     width: 3rem;
     height: 3rem;
   }
+}
+
+.coffee-screen__pay-chevron {
+  flex-shrink: 0;
+  transition: transform var(--motion-fast) var(--ease-out);
+}
+
+.coffee-screen__pay-chevron.is-open {
+  transform: rotate(180deg);
+}
+
+.coffee-screen__demo-icon {
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: #a36a00;
 }

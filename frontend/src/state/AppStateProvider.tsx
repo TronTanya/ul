@@ -25,6 +25,13 @@ import {
   getReadyCoffeeCoupon,
 } from '@shared/state/coffeeLogic'
 import {
+  applyDemoStreak,
+  getLevelInfo,
+  getStreakInfo,
+  type LevelInfo,
+  type StreakInfo,
+} from '@shared/state/activityLogic'
+import {
   getDistrictProgressLabel,
   getDistrictVisitedCount,
 } from '@shared/state/districtLogic'
@@ -96,11 +103,17 @@ type AppStateContextValue = {
   districtRequired: number
   districtLabel: string
   demoPresetApplied: boolean
+  /** Уровень по числу оплат улыбкой. */
+  levelInfo: LevelInfo
+  /** Серия дней с оплатой улыбкой. */
+  streakInfo: StreakInfo
+  demoStreakApplied: boolean
   lastMessage: string | null
   simulatePurchase: (input: SimulatePurchaseInput) => string
   redeemReadyCoupon: (input?: SimulateRedemptionInput | string) => string
   applyDemoPreset: () => string
   clearDemoPreset: () => string
+  applyDemoStreakPreset: () => string
   startQuest: () => string
   confirmMuseumVisit: (input: ConfirmVisitInput) => string
   completeMuseumQuestVisit: (
@@ -221,6 +234,17 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     return result.message
   }, [send])
 
+  const applyDemoStreakPreset = useCallback(() => {
+    const result = applyDemoStreak(progressRef.current)
+    if (result.changed) {
+      progressRef.current = result.state
+      setProgress(persist(result.state))
+      send({ path: '/api/activity/demo-streak', body: {} })
+    }
+    setLastMessage(result.message)
+    return result.message
+  }, [send])
+
   const startQuest = useCallback(() => {
     const result = startFamilyQuest(progressRef.current)
     if (result.changed) {
@@ -315,11 +339,15 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
       districtRequired: DISTRICT_EXPERT_REQUIRED,
       districtLabel: getDistrictProgressLabel(progress),
       demoPresetApplied: progress.coffee.demoPresetApplied,
+      levelInfo: getLevelInfo(progress),
+      streakInfo: getStreakInfo(progress),
+      demoStreakApplied: progress.activity.demoStreakApplied,
       lastMessage,
       simulatePurchase,
       redeemReadyCoupon,
       applyDemoPreset,
       clearDemoPreset,
+      applyDemoStreakPreset,
       startQuest,
       confirmMuseumVisit,
       completeMuseumQuestVisit,
@@ -332,6 +360,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     redeemReadyCoupon,
     applyDemoPreset,
     clearDemoPreset,
+    applyDemoStreakPreset,
     startQuest,
     confirmMuseumVisit,
     completeMuseumQuestVisit,

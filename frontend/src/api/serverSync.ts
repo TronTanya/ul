@@ -25,6 +25,7 @@ export type ServerCommand = {
     | '/api/coffee/payments'
     | '/api/coffee/redemptions'
     | '/api/coffee/demo-preset'
+    | '/api/activity/demo-streak'
     | '/api/quest/start'
     | '/api/quest/visits'
     | '/api/quest/demo-visit'

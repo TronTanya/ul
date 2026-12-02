@@ -3,6 +3,7 @@ import {
   BADGE_DISTRICT_EXPERT_ID,
   BADGE_FIRST_SIP_ID,
   BADGE_MUSEUM_TOGETHER_ID,
+  BADGE_WEEK_STREAK_ID,
   BADGES,
   COFFEE_PROGRAM,
   FAMILY_QUEST,
@@ -17,6 +18,8 @@ import { Icon3D, type Icon3DName } from '../ui'
 import { useAppNav } from '../state/AppNavContext'
 import { useAppState } from '../state/AppStateProvider'
 import { Button, StatusLabel } from '../ui'
+import { SmileLevelCard } from '../components/SmileLevelCard'
+import { STREAK_BADGE_DAYS } from '@shared/state/activityLogic'
 import './CollectionScreen.css'
 
 type BadgeView = Badge & {
@@ -43,6 +46,8 @@ export function CollectionScreen() {
     districtLabel,
     districtVisited,
     districtRequired,
+    levelInfo,
+    streakInfo,
   } = useAppState()
 
   const listRef = useRef<HTMLUListElement | null>(null)
@@ -115,6 +120,9 @@ export function CollectionScreen() {
       ctaLabel = 'Открыть карту'
     } else if (badge.id === BADGE_MUSEUM_TOGETHER_ID) {
       ctaLabel = 'К заданию'
+    } else if (badge.id === BADGE_WEEK_STREAK_ID) {
+      progressLabel = `Серия: ${Math.min(streakInfo.current, STREAK_BADGE_DAYS)} из ${STREAK_BADGE_DAYS} дней`
+      ctaLabel = 'К программе'
     }
 
     return {
@@ -160,7 +168,7 @@ export function CollectionScreen() {
   }
 
   const runCta = (badge: BadgeView) => {
-    if (badge.id === BADGE_FIRST_SIP_ID) {
+    if (badge.id === BADGE_FIRST_SIP_ID || badge.id === BADGE_WEEK_STREAK_ID) {
       openCoffee({ placeId: COFFEE_PROGRAM.placeId })
       return
     }
@@ -187,7 +195,7 @@ export function CollectionScreen() {
             onClick={closeDetail}
             aria-label="Назад к наградам"
           >
-            ←
+            <Icon name="arrow-left" size={20} />
           </button>
           <h1 id={detailTitleId} className="collection-detail__heading">
             {selected.title}
@@ -247,6 +255,13 @@ export function CollectionScreen() {
           Прогресс и предложения партнёров без лишнего шума
         </p>
       </header>
+
+      <SmileLevelCard
+        levelInfo={levelInfo}
+        streakInfo={streakInfo}
+        variant="full"
+        weekBadgeEarned={earnedBadges.some((badge) => badge.badgeId === BADGE_WEEK_STREAK_ID)}
+      />
 
       <article
         className="loyalty-progress"
@@ -342,12 +357,17 @@ export function CollectionScreen() {
                   className="loyalty-badge__art"
                   src={badge.imageSrc ?? '/badges/first-sip.svg'}
                   alt=""
-                  width={56}
-                  height={56}
+                  width={58}
+                  height={58}
                 />
                 <span className="loyalty-badge__body">
                   <span className="loyalty-badge__title">{badge.title}</span>
-                  <span className="loyalty-badge__status">
+                  <span className="loyalty-badge__tag">
+                    <Icon
+                      name={badge.earned ? 'success' : 'locked'}
+                      size={12}
+                      className="loyalty-badge__tag-icon"
+                    />
                     {badge.earned ? 'Получен' : 'Ещё не получен'}
                   </span>
                   {!badge.earned && badge.progressLabel ? (
@@ -356,6 +376,12 @@ export function CollectionScreen() {
                     </span>
                   ) : null}
                 </span>
+                <Icon
+                  name="chevron-right"
+                  size={18}
+                  tone="inactive"
+                  className="loyalty-badge__chevron"
+                />
               </button>
             </li>
           ))}

@@ -1,0 +1,207 @@
+/* Уровень и серия оплат улыбкой — в стиле карточек макета (белая, радиус 20). */
+.smile-level {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 16px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--white);
+  box-shadow: var(--shadow-soft);
+  color: inherit;
+  text-align: left;
+}
+
+.smile-level.is-interactive {
+  cursor: pointer;
+  transition: transform var(--motion-fast) var(--ease-out);
+}
+
+.smile-level.is-interactive:active {
+  transform: scale(0.985);
+}
+
+.smile-level--full {
+  border-color: rgba(33, 160, 56, 0.25);
+  background: linear-gradient(135deg, #eef9dc 0%, #e6f4e8 50%, #dff6ee 100%);
+}
+
+.smile-level__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.smile-level__medal {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #2ec84e 0%, var(--brand-green) 60%, #148f2e 100%);
+  box-shadow:
+    0 0 0 3px var(--white),
+    0 4px 12px rgba(33, 160, 56, 0.3);
+  color: var(--white);
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.smile-level__copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.smile-level__title {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 20px;
+  color: var(--text);
+}
+
+.smile-level__note {
+  color: var(--text-muted);
+  font-family: var(--font-ui);
+  font-size: var(--text-secondary);
+  line-height: 16px;
+}
+
+.smile-level__streak {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  height: 32px;
+  padding: 0 12px 0 10px;
+  border-radius: 999px;
+  background: #eef1f4;
+  color: var(--text-muted);
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.smile-level__streak.is-active {
+  background: #fff1e0;
+  color: #c2560c;
+}
+
+.smile-level__flame {
+  color: currentColor;
+}
+
+.smile-level__streak.is-active .smile-level__flame {
+  fill: #f08a24;
+}
+
+.smile-level__bar {
+  position: relative;
+  display: block;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e3e7ea;
+}
+
+.smile-level--full .smile-level__bar {
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.smile-level__fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--brand-green);
+  transition: width 700ms var(--ease-out);
+}
+
+/* Неделя: 7 кружков */
+.smile-level__week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.smile-level__day {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.smile-level__dot {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(36, 47, 55, 0.16);
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--white);
+}
+
+.smile-level__day.is-paid .smile-level__dot {
+  border-color: transparent;
+  background: var(--brand-green);
+}
+
+.smile-level__day.is-today:not(.is-paid) .smile-level__dot {
+  border: 1.5px dashed #f08a24;
+  background: #fff8ef;
+}
+
+.smile-level__weekday {
+  color: var(--text-muted);
+  font-family: var(--font-ui);
+  font-size: 11px;
+  line-height: 13px;
+  white-space: nowrap;
+}
+
+.smile-level__day.is-today .smile-level__weekday {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.smile-level__footer {
+  margin: 0;
+  color: var(--text-muted);
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  line-height: 18px;
+}
+
+@media (max-width: 340px) {
+  .smile-level__dot {
+    width: 28px;
+    height: 28px;
+  }
+
+  .smile-level__weekday {
+    font-size: 10px;
+  }
+}
+
+.smile-level__eyebrow {
+  color: var(--text-green);
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}

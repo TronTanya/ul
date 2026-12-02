@@ -42,7 +42,7 @@
   );
   /* Герой-баннер из макета Figma */
   --brand-gradient-strong: linear-gradient(
-    155deg,
+    135deg,
     #13863a 0%,
     #107f2b 55%,
     #0c7466 100%
@@ -110,6 +110,8 @@
 
   --text-display: 28px;
   --text-section: 18px;
+  /* Заголовки блоков на экранах (макет: SB Sans Display Bold 18) */
+  --text-heading: 18px;
   --text-card: 15px;
   --text-body: 15.5px;
   --text-secondary: 13px;

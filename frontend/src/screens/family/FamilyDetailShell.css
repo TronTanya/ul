@@ -70,3 +70,286 @@
     font-size: 1.12rem;
   }
 }
+
+/* Макет «14–17»: «Назад» — белая пилюля со стрелкой и тенью. */
+.family-detail__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px 0 14px;
+  border-radius: 999px;
+  font-family: var(--font-ui);
+  font-size: var(--text-body);
+  font-weight: 500;
+  box-shadow: var(--shadow-soft);
+}
+
+/* ——— Макет «18 Уведомления»: пустое состояние по центру ——— */
+.family-notifications__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 28px 20px 32px;
+  border-radius: 28px;
+  text-align: center;
+}
+
+.family-notifications__art {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  margin-bottom: 10px;
+  border-radius: 50%;
+  background: #e6f4e8;
+}
+
+.family-notifications__empty-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.family-notifications__empty .family-detail__note {
+  margin: 0;
+  padding: 0;
+  background: none;
+  color: var(--text-muted);
+  font-size: var(--text-secondary);
+}
+
+/* ——— Точная сверка с макетами «14–18»: «Назад» 96×42, заголовок 28/34, карточки через 12 ——— */
+.family-detail {
+  gap: 12px;
+}
+
+.family-detail__header {
+  margin-top: 2px;
+}
+
+.family-detail__back {
+  height: 42px;
+  min-height: 42px;
+  padding: 0 14px 0 12px;
+}
+
+.family-detail__title {
+  margin-bottom: 6px;
+  line-height: 34px;
+}
+
+.family-detail__card {
+  padding: 16px;
+}
+
+/* ——— Точная сверка с макетом «15 Геопозиция телефона» ——— */
+.family-detail:has(.family-location-refresh) .phone-mini-map__stage {
+  height: 220px;
+}
+
+.family-detail:has(.family-location-refresh) .phone-mini-map__caption {
+  display: none;
+}
+
+.family-detail:has(.family-location-refresh) .family-detail__card > .family-detail__meta:first-of-type {
+  margin-top: 15px;
+}
+
+.family-detail:has(.family-location-refresh) .family-detail__text {
+  margin-top: 13px;
+  font-size: var(--text-card);
+  line-height: 18px;
+}
+
+.family-detail:has(.family-location-refresh) .family-detail__meta {
+  line-height: 18px;
+}
+
+.family-location-refresh {
+  min-height: 48px;
+}
+
+.family-detail:has(.family-location-refresh) .family-detail__card p.family-detail__meta:nth-of-type(1) {
+  margin-top: 12px;
+}
+
+.family-detail:has(.family-location-refresh) .family-detail__card p.family-detail__text {
+  margin-top: 11px;
+}
+
+.family-detail:has(.family-location-refresh) .family-detail__card p.family-detail__meta:nth-of-type(4) {
+  margin-top: 5px;
+  font-size: 12.5px;
+  line-height: 20px;
+  letter-spacing: -0.01em;
+}
+
+.family-detail:has(.family-location-refresh) .family-detail__card .family-location-refresh {
+  margin-top: 5px;
+}
+
+.family-detail:has(.family-location-refresh) .family-detail__card .family-detail__note {
+  margin-top: 16px;
+}
+
+/* ——— Точная сверка с макетом «18 Уведомления»: карточка 350×220 ——— */
+.family-detail__card:has(.family-notifications__art) {
+  padding-top: 29px;
+  padding-bottom: 55px;
+}
+
+.family-notifications__empty-title {
+  margin-top: 18px;
+  line-height: 22px;
+}
+
+.family-detail__card:has(.family-notifications__art) .family-detail__note {
+  margin-top: 8px;
+  line-height: 16px;
+}
+
+/* Карточка уже раскладывает содержимое с промежутком — компенсируем. */
+.family-notifications__empty-title {
+  margin-top: 1px;
+}
+
+.family-detail__card:has(.family-notifications__art) .family-detail__note {
+  margin-top: 2px;
+}
+
+/* ——— Лента уведомлений ——— */
+.notify-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.notify-feed__item {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px 14px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--white);
+  box-shadow: var(--shadow-soft);
+}
+
+.notify-feed__item.is-new {
+  border-color: rgba(33, 160, 56, 0.3);
+  background: #f3faf4;
+}
+
+.notify-feed__copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.notify-feed__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-card);
+  font-weight: 700;
+  line-height: 18px;
+  color: var(--text);
+}
+
+.notify-feed__body {
+  margin: 0;
+  color: var(--text);
+  font-size: var(--text-secondary);
+  line-height: 18px;
+}
+
+.notify-feed__time {
+  margin: 2px 0 0;
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 15px;
+}
+
+.notify-feed__dot {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  margin-top: 6px;
+  border-radius: 50%;
+  background: var(--brand-green);
+}
+
+.notify-permission {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  border-color: rgba(33, 160, 56, 0.25);
+  background: linear-gradient(135deg, #eef9dc 0%, #e6f4e8 50%, #dff6ee 100%);
+}
+
+.notify-permission__icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--white);
+  color: var(--brand-green);
+}
+
+.notify-permission__copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.notify-permission__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 20px;
+}
+
+.notify-permission__text {
+  margin: 0;
+  color: #333f47;
+  font-size: var(--text-secondary);
+  line-height: 18px;
+}
+
+.notify-permission__btn {
+  align-self: flex-start;
+  min-height: 40px;
+  margin-top: 8px;
+  padding: 0 16px;
+  border: none;
+  border-radius: var(--radius-button);
+  background: var(--green-dark);
+  color: var(--white);
+  font-family: var(--font-display);
+  font-size: var(--text-card);
+  font-weight: 700;
+}
+
+.notify-permission__ok {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0 4px;
+  color: var(--text-green);
+  font-size: var(--text-secondary);
+  line-height: 16px;
+}

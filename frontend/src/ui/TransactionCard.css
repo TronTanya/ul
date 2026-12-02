@@ -67,3 +67,56 @@
   top: 50%;
   transform: translateY(-50%);
 }
+
+/* ——— Макет «14 Ребёнок · Нелли»: рубрика капсом и строка с ценой справа ——— */
+.ui-transaction-card {
+  gap: 10px;
+  padding: 14px 16px;
+  box-shadow: var(--shadow-soft);
+}
+
+.ui-transaction-card__top {
+  padding-right: 0;
+}
+
+.ui-transaction-card__title {
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.ui-transaction-card__row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-right: 26px;
+}
+
+.ui-transaction-card__info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.ui-transaction-card__place {
+  font-weight: 400;
+}
+
+.ui-transaction-card__time {
+  color: var(--text-muted);
+}
+
+.ui-transaction-card__amount {
+  flex-shrink: 0;
+}
+
+.ui-transaction-card__chevron {
+  top: auto;
+  bottom: 26px;
+  transform: none;
+}

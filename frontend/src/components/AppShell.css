@@ -21,7 +21,8 @@
   justify-content: space-between;
   gap: var(--gap-related);
   align-items: center;
-  padding: calc(var(--space-1_5) + var(--safe-top)) var(--pad-x) var(--space-1);
+  /* Макет: логотип 40 на y=12, колокольчик 44 по центру строки. */
+  padding: calc(10px + var(--safe-top)) var(--pad-x) var(--space-1);
   /* В макете шапка лежит прямо на фоне экрана, без плашки. */
   background: transparent;
 }
@@ -35,6 +36,7 @@
 
 .app-shell__bell {
   flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(36, 47, 55, 0.12);
   transition: transform var(--motion-fast) var(--ease-out);
 }
 
@@ -49,7 +51,6 @@
   width: 40px;
   height: 40px;
   border-radius: 999px;
-  animation: soft-pulse 2.8s var(--ease-out) infinite;
 }
 
 .app-shell__mark-icon {
@@ -117,7 +118,8 @@
 .app-shell__main {
   flex: 1;
   min-height: 0;
-  padding: var(--space-2) var(--pad-x) var(--space-3);
+  /* Макет: контент начинается сразу под шапкой. */
+  padding: var(--space-1) var(--pad-x) var(--space-3);
   overflow-x: hidden;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
@@ -147,5 +149,13 @@
 @media (prefers-reduced-motion: reduce) {
   .app-shell__mark {
     animation: none;
+  }
+}
+
+/* На телефоне — во всю ширину экрана; рамка 393 нужна только для просмотра на компьютере. */
+@media (max-width: 500px) {
+  .app-shell {
+    max-width: none;
+    box-shadow: none;
   }
 }

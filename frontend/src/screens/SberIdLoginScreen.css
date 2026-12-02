@@ -3,7 +3,8 @@
   flex-direction: column;
   gap: var(--space-2);
   min-height: 100%;
-  padding: var(--space-4) 0 var(--space-2);
+  /* Макет «01 Вход»: ореол на 86 px от верха контента, подпись — в 64 px от низа экрана. */
+  padding: 16px 0 40px;
 }
 
 .sber-login__hero {
@@ -16,18 +17,16 @@
 .sber-login__halo {
   display: grid;
   place-items: center;
-  width: 128px;
-  height: 128px;
+  width: 132px;
+  height: 132px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(33, 160, 56, 0.22) 0%, rgba(33, 160, 56, 0.1) 70%);
-  animation: soft-pulse 2.6s var(--ease-out) infinite;
+  background: rgba(33, 160, 56, 0.15);
 }
 
 .sber-login__mark {
   display: block;
   width: 88px;
   height: 88px;
-  filter: drop-shadow(0 10px 20px rgba(33, 160, 56, 0.28));
 }
 
 .sber-login__copy {
@@ -35,6 +34,7 @@
   flex-direction: column;
   align-items: center;
   gap: 12px;
+  margin-top: 12px;
   text-align: center;
   animation: rise-in var(--motion-enter) var(--ease-out) both;
   animation-delay: 80ms;
@@ -63,11 +63,12 @@
 
 .sber-login__lead {
   margin: 0;
-  max-width: 300px;
+  max-width: 250px;
   font-family: var(--font-ui);
-  font-size: 15px;
+  /* Макет «01 Вход»: 16 / 24, две строки. */
+  font-size: 16px;
   font-weight: 400;
-  line-height: 1.45;
+  line-height: 1.5;
   color: var(--text-muted);
 }
 
@@ -84,7 +85,6 @@
 .sber-login__btn {
   min-height: 56px;
   border-radius: 16px;
-  font-weight: 600;
 }
 
 .sber-login__btn:disabled {
@@ -135,12 +135,12 @@
 }
 
 .sber-login__note {
-  margin: var(--space-3) auto 0;
+  margin: 56px auto 0;
   max-width: 280px;
   text-align: center;
   font-family: var(--font-ui);
   font-size: 12px;
-  line-height: 1.4;
+  line-height: 16px;
   color: var(--text-muted);
   animation: fade-in calc(var(--motion-enter) + 80ms) var(--ease-out) both;
 }

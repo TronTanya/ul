@@ -10,6 +10,15 @@ export type DgMap = {
   off: (event: string, handler: () => void) => void
   remove: () => void
   invalidateSize: () => void
+  eachLayer: (fn: (layer: DgLayer) => void) => void
+}
+
+/** Событие тайлового слоя Leaflet (tileloadstart / tileerror / tileload). */
+export type DgTileEvent = { tile?: HTMLImageElement }
+
+export type DgLayer = {
+  on?: (event: string, handler: (event: DgTileEvent) => void) => void
+  off?: (event: string, handler: (event: DgTileEvent) => void) => void
 }
 
 export type DgMarker = {

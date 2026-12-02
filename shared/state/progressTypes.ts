@@ -65,6 +65,16 @@ export type DistrictProgress = {
   creditEventIds: string[]
 }
 
+/** Уровни и серии оплат улыбкой. */
+export type ActivityProgress = {
+  /** Сколько одобренных оплат улыбкой засчитано. */
+  smilePayments: number
+  /** Дни с оплатой улыбкой (по Якутску), «YYYY-MM-DD», по возрастанию. */
+  paymentDays: string[]
+  /** Включена демо-серия для показа. */
+  demoStreakApplied: boolean
+}
+
 export type AppProgress = {
   version: typeof PROGRESS_VERSION
   /** Все обработанные ID платежей, погашений и визитов (дедупликация). */
@@ -72,6 +82,7 @@ export type AppProgress = {
   coffee: CoffeeState
   quest: FamilyQuestProgress
   district: DistrictProgress
+  activity: ActivityProgress
   badges: EarnedBadge[]
 }
 

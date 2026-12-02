@@ -18,6 +18,7 @@
     "verify:server": "node --import ./backend/loader/register.mjs --experimental-strip-types scripts/verify-server.mjs",
     "cap:sync": "npm --prefix frontend run cap:sync",
     "cap:ios": "npm --prefix frontend run cap:ios",
-    "cap:android": "npm --prefix frontend run cap:android"
+    "cap:android": "npm --prefix frontend run cap:android",
+    "verify:activity": "node --import ./backend/loader/register.mjs --experimental-strip-types scripts/verify-activity.mjs"
   }
 }

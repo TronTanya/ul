@@ -39,7 +39,7 @@ export function SberIdLoginScreen({ onLogin }: SberIdLoginScreenProps) {
 
       <div className="sber-login__copy">
         <p className="sber-login__demo" role="note">
-          Демонстрационный вход
+          Быстрый вход
         </p>
         <h1 id="sber-login-title" className="sber-login__title">
           Войдите через Сбер ID

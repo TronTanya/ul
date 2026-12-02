@@ -46,7 +46,7 @@ export function CitySelector() {
                   <StatusLabel tone="neutral">Скоро</StatusLabel>
                 ) : selected ? (
                   <span className="city-selector__hint" aria-hidden="true">
-                    <Icon name="check" size={18} tone="active" />
+                    <Icon name="check" size={20} tone="active" />
                   </span>
                 ) : null}
               </button>

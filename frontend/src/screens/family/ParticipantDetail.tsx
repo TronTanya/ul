@@ -9,9 +9,19 @@ import { Icon } from '../../icons'
 import { useAppNav } from '../../state/AppNavContext'
 import { useFamilyLocation } from '../../state/FamilyLocationProvider'
 import { useFamilyPurchases } from '../../state/FamilyPurchaseProvider'
-import { Button, TransactionCard } from '../../ui'
+import { TransactionCard } from '../../ui'
+import type { Icon3DName } from '../../ui/Icon3D'
+import { getPlaceById } from '@shared/data/catalog'
+import type { PlaceCategory } from '@shared/data/types'
 import { FamilyDetailShell } from './FamilyDetailShell'
 import { PhoneMiniMap } from './PhoneMiniMap'
+
+const CATEGORY_ICON: Record<PlaceCategory, Icon3DName> = {
+  cafe: 'food',
+  bakery: 'coffee',
+  museum: 'museum',
+  shop: 'shopping',
+}
 
 type ParticipantDetailProps = {
   onBack: () => void
@@ -69,14 +79,14 @@ export function ParticipantDetail({ onBack }: ParticipantDetailProps) {
             <p className="family-participant-detail__role">
               {age ? `${child.role} · ${age}` : child.role}
             </p>
-            <p className="family-detail__meta" style={{ marginTop: '0.35rem' }}>
+            <p className="family-detail__meta">
               {child.bio}
             </p>
           </div>
         </div>
       </article>
 
-      <article className="family-card">
+      <article className="family-card family-card--geo">
         <div className="family-card__top">
           <h2 className="family-card__title">Геопозиция телефона</h2>
         </div>
@@ -108,13 +118,14 @@ export function ParticipantDetail({ onBack }: ParticipantDetailProps) {
           </>
         ) : null}
 
-        <Button
-          variant="tertiary"
-          className="family-card__link"
+        <button
+          type="button"
+          className="family-card__geo-btn"
           onClick={() => openFamilyPanel('location', { memberId: child.id })}
         >
+          <Icon name="location" size={18} />
           Геопозиция телефона
-        </Button>
+        </button>
       </article>
 
       <TransactionCard
@@ -136,6 +147,11 @@ export function ParticipantDetail({ onBack }: ParticipantDetailProps) {
           purchaseViewState === 'disabled'
             ? 'Покупки не предоставлены'
             : 'Покупок пока нет'
+        }
+        icon3d={
+          latestPurchase
+            ? CATEGORY_ICON[getPlaceById(latestPurchase.placeId)?.category ?? 'bakery']
+            : undefined
         }
         onClick={() => openFamilyPanel('purchase', { memberId: child.id })}
       />

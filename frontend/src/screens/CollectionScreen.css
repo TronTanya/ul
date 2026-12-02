@@ -1,7 +1,7 @@
 .collection-screen {
   display: flex;
   flex-direction: column;
-  gap: var(--gap-section);
+  gap: 25px;
   min-height: 0;
   padding-bottom: var(--space-1);
 }
@@ -15,33 +15,37 @@
   font-family: var(--font-display);
   font-size: var(--text-display);
   font-weight: 700;
-  line-height: var(--leading-section);
+  line-height: 34px;
   letter-spacing: var(--tracking-section);
   color: var(--text);
 }
 
 .collection-screen__lead {
-  margin: var(--space-1) 0 0;
+  margin: 6px 0 0;
   color: var(--text-muted);
   font-family: var(--font-ui);
   font-size: var(--text-secondary);
   font-weight: 400;
-  line-height: var(--leading-secondary);
+  line-height: 16px;
+}
+
+.collection-screen__intro + .loyalty-progress {
+  margin-top: -3px;
 }
 
 .collection-screen__block {
   display: flex;
   flex-direction: column;
-  gap: var(--gap-related);
+  gap: 13px;
   min-width: 0;
 }
 
 .collection-screen__section {
   margin: 0;
   font-family: var(--font-display);
-  font-size: var(--text-card);
+  font-size: var(--text-heading);
   font-weight: 700;
-  line-height: var(--leading-card);
+  line-height: 22px;
   letter-spacing: var(--tracking-card);
   color: var(--text);
 }
@@ -52,48 +56,39 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
-  padding: var(--pad-card-lg);
-  border: 1px solid color-mix(in srgb, var(--brand-green) 16%, var(--border));
-  border-radius: 24px;
-  background:
-    radial-gradient(
-      90% 80% at 100% 0%,
-      color-mix(in srgb, var(--lime) 28%, transparent),
-      transparent 55%
-    ),
-    linear-gradient(
-      160deg,
-      color-mix(in srgb, var(--green-soft) 85%, var(--white)) 0%,
-      var(--white) 68%
-    );
+  gap: 19px;
+  /* Макет «Card/Loyalty progress»: 350×124. */
+  padding: 18px 16px 19px;
+  border: 1px solid rgba(33, 160, 56, 0.25);
+  border-radius: var(--radius-card);
+  background: linear-gradient(135deg, #eef9dc 0%, #e6f4e8 50%, #dff6ee 100%);
   box-shadow: var(--shadow-soft);
 }
 
 .loyalty-progress__head {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
 }
 
 .loyalty-progress__title {
   margin: 0;
-  font-family: var(--font-ui);
-  font-size: var(--text-card);
-  font-weight: 500;
-  line-height: var(--leading-card);
+  font-family: var(--font-display);
+  font-size: var(--text-heading);
+  font-weight: 700;
+  line-height: 22px;
   letter-spacing: var(--tracking-card);
 }
 
 .loyalty-progress__value {
   margin: 0;
   flex-shrink: 0;
-  color: var(--brand-green);
+  color: var(--text-green);
   font-family: var(--font-ui);
   font-size: var(--text-secondary);
-  font-weight: 500;
-  line-height: var(--leading-secondary);
+  font-weight: 400;
+  line-height: 16px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -103,7 +98,7 @@
   padding: 0;
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: var(--space-1);
+  gap: 10.8px;
 }
 
 .loyalty-progress__step {
@@ -116,11 +111,11 @@
   width: 100%;
   aspect-ratio: 1;
   border-radius: 12px;
-  border: 1.5px solid color-mix(in srgb, var(--graphite) 18%, var(--white));
+  border: 1px solid rgba(36, 47, 55, 0.16);
   background: var(--white);
   color: var(--text-muted);
-  font-family: var(--font-ui);
-  font-size: 15px;
+  font-family: var(--font-display);
+  font-size: 16px;
   font-weight: 700;
   line-height: 1;
   font-variant-numeric: tabular-nums;
@@ -130,7 +125,6 @@
   border-color: transparent;
   background: var(--brand-green);
   color: var(--white);
-  box-shadow: 0 4px 10px color-mix(in srgb, var(--brand-green) 24%, transparent);
 }
 
 /* Available rewards */
@@ -140,15 +134,17 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--gap-related);
+  gap: 8px;
 }
 
 .loyalty-offer {
   display: flex;
   align-items: center;
-  gap: var(--space-1_5);
+  gap: 12px;
   width: 100%;
-  padding: 14px 14px 14px 12px;
+  /* Макет «List item/Reward»: 350×72, иконка 44 на (12, 14). */
+  min-height: 72px;
+  padding: 13px 15px 13px 11px;
   border: 1px solid var(--border);
   border-radius: 20px;
   background: var(--white);
@@ -179,7 +175,7 @@
 .loyalty-offer__copy {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 3px;
   min-width: 0;
   flex: 1;
 }
@@ -187,23 +183,23 @@
 .loyalty-offer__title {
   font-family: var(--font-ui);
   font-size: var(--text-card);
-  font-weight: 600;
-  line-height: var(--leading-card);
+  font-weight: 400;
+  line-height: 18px;
   letter-spacing: var(--tracking-card);
   color: var(--text);
 }
 
 .loyalty-offer__partner {
-  color: var(--brand-green);
+  color: var(--text-muted);
   font-family: var(--font-ui);
   font-size: var(--text-secondary);
-  font-weight: 500;
-  line-height: var(--leading-secondary);
+  font-weight: 400;
+  line-height: 16px;
 }
 
 .loyalty-offer__chevron {
   flex-shrink: 0;
-  opacity: 0.55;
+  opacity: 0.85;
 }
 
 /* Badges */
@@ -213,17 +209,19 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--gap-related);
+  gap: 8px;
 }
 
 .loyalty-badge {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: var(--space-2);
+  gap: 17px;
   width: 100%;
-  min-height: var(--touch-min);
-  padding: var(--pad-card);
+  /* Макет «List item/Badge»: 350×84, арт 58 на (12, 12). */
+  min-height: 84px;
+  padding: 12px 15px 12px 12px;
+  box-shadow: var(--shadow-soft);
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
   background: var(--white);
@@ -232,53 +230,73 @@
   cursor: pointer;
 }
 
-.loyalty-badge.is-earned {
-  border-color: color-mix(in srgb, var(--brand-green) 28%, var(--border));
-  background: color-mix(in srgb, var(--green-soft) 55%, var(--white));
-}
-
 .loyalty-badge__art {
-  width: 56px;
-  height: 56px;
+  width: 58px;
+  height: 58px;
   object-fit: contain;
   pointer-events: none;
+}
+
+.loyalty-badge:not(.is-earned) .loyalty-badge__art {
+  padding: 4.5px;
+  opacity: 0.45;
 }
 
 .loyalty-badge__body {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 4px;
+  gap: 6px;
   min-width: 0;
+  padding: 3px 0;
+}
+
+.loyalty-badge__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 10px 0 11px;
+  border-radius: 999px;
+  background: #e3e7ea;
+  color: #333f47;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 15px;
+}
+
+.loyalty-badge.is-earned .loyalty-badge__tag {
+  background: #e6f4e8;
+  color: var(--green-dark);
+}
+
+.loyalty-badge__tag-icon {
+  flex-shrink: 0;
+  color: currentColor;
+}
+
+.loyalty-badge__chevron {
+  flex-shrink: 0;
+  opacity: 0.85;
 }
 
 .loyalty-badge__title {
   font-family: var(--font-ui);
   font-size: var(--text-card);
-  font-weight: 500;
-  line-height: var(--leading-card);
+  font-weight: 400;
+  line-height: 18px;
   letter-spacing: var(--tracking-card);
 }
 
-.loyalty-badge__status {
-  color: var(--text-muted);
+
+.loyalty-badge__progress {
+  margin-top: 3px;
+  color: var(--text-green);
   font-family: var(--font-ui);
   font-size: var(--text-secondary);
   font-weight: 400;
-  line-height: var(--leading-secondary);
-}
-
-.loyalty-badge.is-earned .loyalty-badge__status {
-  color: var(--brand-green);
-  font-weight: 500;
-}
-
-.loyalty-badge__progress {
-  color: var(--text-muted);
-  font-family: var(--font-ui);
-  font-size: var(--text-caption);
-  font-weight: 400;
-  line-height: var(--leading-caption);
+  line-height: 16px;
 }
 
 /* Detail */
@@ -379,4 +397,106 @@
     width: 48px;
     height: 48px;
   }
+}
+
+/* ——— Макет «10 / 10a Значок» ——— */
+.collection-detail__back {
+  border-radius: 999px;
+  color: var(--text);
+  box-shadow: var(--shadow-soft);
+}
+
+.collection-detail__heading {
+  font-size: 22px;
+}
+
+.collection-detail__card {
+  align-items: center;
+  gap: 10px;
+  padding: 32px 16px 20px;
+  border-radius: 28px;
+  text-align: center;
+  box-shadow: var(--shadow-soft);
+}
+
+.collection-detail__card.is-earned {
+  border-color: var(--border);
+  background: var(--white);
+}
+
+.collection-detail__art {
+  width: 128px;
+  height: 128px;
+  margin-bottom: 4px;
+}
+
+.collection-detail__title {
+  margin-top: 4px;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.collection-detail__condition {
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+}
+
+.collection-detail__progress {
+  color: var(--text-green);
+  font-size: var(--text-body);
+}
+
+.collection-detail__card .ui-btn {
+  margin-top: 14px;
+}
+
+/* ——— Точная сверка с макетами «10 / 10a Значок» ——— */
+.collection-detail__card {
+  align-items: center;
+  gap: 0;
+  padding: 16px 16px 24px;
+  text-align: center;
+}
+
+.collection-detail__art {
+  width: 158px;
+  height: 158px;
+  margin-bottom: -14px;
+}
+
+.collection-detail__card .ui-status {
+  height: 24px;
+}
+
+.collection-detail__title {
+  margin-top: 13px;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 24px;
+}
+
+.collection-detail__condition {
+  max-width: 290px;
+  margin-top: 8px;
+  font-size: var(--text-card);
+  line-height: 23px;
+}
+
+.collection-detail__progress,
+.collection-detail__date {
+  margin-top: 7px;
+  font-size: var(--text-card);
+  line-height: 22px;
+}
+
+.collection-detail__card .ui-btn {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 25px;
+}
+
+.collection-screen--detail .collection-detail__card {
+  margin-top: 2.5px;
 }

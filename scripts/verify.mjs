@@ -18,6 +18,7 @@ const scenarios = [
   { id: 'family-location', file: './verify-family-location.mjs' },
   { id: 'map-list', file: './verify-map-list.mjs' },
   { id: 'map-links', file: './verify-map-links.mjs' },
+  { id: 'activity', file: './verify-activity.mjs' },
   { id: 'server', file: './verify-server.mjs' },
 ]
 

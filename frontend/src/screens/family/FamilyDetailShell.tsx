@@ -1,3 +1,4 @@
+import { Icon } from '../../icons'
 import type { ReactNode } from 'react'
 import './FamilyDetailShell.css'
 
@@ -23,7 +24,8 @@ export function FamilyDetailShell({
           onClick={onBack}
           aria-label="Назад к семье"
         >
-          ← Назад
+          <Icon name="arrow-left" size={18} />
+          Назад
         </button>
       </header>
       <h1 id={titleId} className="family-detail__title">

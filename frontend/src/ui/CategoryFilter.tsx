@@ -1,3 +1,4 @@
+import { Icon } from '../icons'
 import './CategoryFilter.css'
 
 export type CategoryFilterOption<T extends string = string> = {
@@ -36,6 +37,9 @@ export function CategoryFilter<T extends string>({
             aria-pressed={active}
             onClick={() => onChange(option.id)}
           >
+            {active ? (
+              <Icon name="check" size={16} className="ui-filter__check" />
+            ) : null}
             {option.label}
           </button>
         )

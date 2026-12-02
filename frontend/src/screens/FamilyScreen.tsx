@@ -7,6 +7,7 @@ import {
 } from '@shared/data/family'
 import { goBackInApp } from '../navigation/goBack'
 import { Button, ProfileMenuItem, StatusLabel } from '../ui'
+import { Icon3D } from '../ui/Icon3D'
 import { useAppNav } from '../state/AppNavContext'
 import { useFamilyLocation } from '../state/FamilyLocationProvider'
 import { useFamilyPurchases } from '../state/FamilyPurchaseProvider'
@@ -92,7 +93,18 @@ export function FamilyScreen() {
             aria-label="Закрыть семью"
             onClick={closeOverlay}
           >
-            ×
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              aria-hidden="true"
+            >
+              <path d="M6 6l12 12M18 6 6 18" />
+            </svg>
           </button>
         </div>
         <p className="family-screen__lead">
@@ -143,12 +155,14 @@ export function FamilyScreen() {
       <ProfileMenuItem
         label="Настройки геопозиции"
         icon="settings"
+        className="family-screen__settings"
         onClick={() => openFamilyPanel('settings')}
       />
 
       <article className="quest-card" id="family-quest">
         <div className="quest-card__top">
           <h2 className="quest-card__title">{FAMILY_QUEST.title}</h2>
+          <Icon3D name="museum" size={44} />
         </div>
         <p className="quest-card__text">{FAMILY_QUEST.description}</p>
         <p className="quest-card__meta">
@@ -156,7 +170,10 @@ export function FamilyScreen() {
           <br />
           {museum?.address}
         </p>
-        <p className="quest-card__status">Статус: {questStatusLabel}</p>
+        <p className="quest-card__status">
+          <span className="quest-card__status-dot" aria-hidden="true" />
+          Статус: {questStatusLabel}
+        </p>
         {quest.startedAt ? (
           <p className="quest-card__meta">
             Начат: {new Date(quest.startedAt).toLocaleString('ru-RU')}

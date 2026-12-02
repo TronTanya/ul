@@ -37,6 +37,9 @@
   background: #0f7a2a;
   color: var(--white);
   box-shadow: 0 6px 16px rgba(16, 127, 43, 0.28);
+  /* Макет: подпись SB Sans Display Bold. */
+  font-family: var(--font-display);
+  font-weight: 700;
 }
 
 .ui-btn--primary:hover:not(:disabled),
@@ -73,6 +76,10 @@
 }
 
 .ui-btn__label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
   min-width: 0;
 }
 

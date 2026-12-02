@@ -11,7 +11,7 @@
   gap: var(--nav-gap);
   margin: 0;
   /* Макет: панель 83px во всю ширину, разделитель сверху, место под home indicator. */
-  padding: 6px var(--nav-pad) calc(6px + max(var(--safe-bottom), 14px));
+  padding: 6px var(--nav-pad) calc(10px + max(var(--safe-bottom), 14px));
   background: color-mix(in srgb, var(--white) 94%, transparent);
   border-top: 1px solid color-mix(in srgb, var(--graphite) 10%, transparent);
   box-shadow: 0 -8px 20px rgba(36, 47, 55, 0.06);
@@ -82,8 +82,8 @@
   text-overflow: ellipsis;
   font-family: var(--font-ui);
   font-size: var(--text-nav);
-  font-weight: 500;
-  line-height: var(--leading-nav);
+  font-weight: 400;
+  line-height: 13px;
   letter-spacing: 0.01em;
   white-space: nowrap;
   color: inherit;
@@ -91,7 +91,7 @@
 
 .bottom-nav__item.is-active .bottom-nav__label {
   color: var(--green-dark);
-  font-weight: 500;
+  font-weight: 400;
 }
 
 @media (max-width: 340px) {

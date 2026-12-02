@@ -5,6 +5,7 @@ import { TABS } from '../navigation/tabs'
 import { useAppNav } from '../state/AppNavContext'
 import { useAuth } from '../state/AuthProvider'
 import { NotificationIndicator } from '../ui'
+import { useNotificationFeed } from '../notifications/useNotifications'
 import { BottomNav } from './BottomNav'
 import { CitySelector } from './CitySelector'
 import './AppShell.css'
@@ -39,6 +40,7 @@ export function AppShell({ children }: AppShellProps) {
     overlay,
   } = useAppNav()
   const { isAuthenticated } = useAuth()
+  const { unread } = useNotificationFeed()
   const city = getCityById(cityId)
   const loginMode =
     !isAuthenticated && overlay === null && (activeTab === 'home' || activeTab === 'profile')
@@ -98,7 +100,8 @@ export function AppShell({ children }: AppShellProps) {
         {!loginMode ? (
           <NotificationIndicator
             className="app-shell__bell"
-            label="Семейные уведомления"
+            count={unread}
+            label="Уведомления"
             onClick={() => openFamilyPanel('notifications')}
           />
         ) : null}

@@ -372,3 +372,133 @@
     top: 8.25rem;
   }
 }
+
+/* Макет «04 Карта»: чипы фильтров 36 px, отступ 14. */
+.map-screen__filters .ui-filter__chip {
+  min-height: 36px;
+  padding: 0 14px;
+  font-size: 14px;
+}
+
+/* ——— Макет «05 Карта · поиск» ——— */
+.map-screen__search-toggle.is-active {
+  border-color: transparent;
+  background: #e6f4e8;
+}
+
+.map-screen__search-wrap {
+  position: relative;
+}
+
+.map-screen__results {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  z-index: 10;
+  max-height: 14rem;
+  padding: 6px;
+  border-radius: var(--radius-card);
+}
+
+.map-screen__result {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+  min-height: 56px;
+  padding: 8px 12px;
+  border-radius: 14px;
+}
+
+.map-screen__result:first-child,
+.map-screen__results li:first-child .map-screen__result {
+  background: #e6f4e8;
+}
+
+.map-screen__result-title {
+  font-size: var(--text-body);
+  font-weight: 400;
+}
+
+.map-screen__result-offer {
+  color: var(--text-green);
+  font-size: var(--text-secondary);
+  font-weight: 400;
+}
+
+/* ——— Макет «07a Карта · загрузка»: сетка-заглушка и карточка со спиннером ——— */
+.map-stage__status.map-stage__status--loading {
+  padding: 0 44px;
+  background-color: #e8ecf0;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.9) 2px, transparent 2px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.9) 2px, transparent 2px);
+  background-size: 92px 110px;
+  background-position: 46px 44px;
+}
+
+.map-stage__loading-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 300px;
+  padding: 20px 16px 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card-lg);
+  background: var(--white);
+  box-shadow: var(--shadow-soft);
+  text-align: center;
+}
+
+.map-stage__loading-card .map-stage__status-title {
+  margin-top: 12px;
+  font-size: 16px;
+}
+
+.map-stage__spinner {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 3px solid #c9e8ce;
+  border-top-color: var(--brand-green);
+  animation: spin 0.9s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map-stage__spinner {
+    animation: none;
+  }
+}
+
+/* ——— Точная сверка с макетами «04–06 Карта» ——— */
+.map-screen .ui-filter {
+  margin-top: 2px;
+}
+
+.map-screen .ui-filter__chip {
+  min-height: 38px;
+}
+
+.map-screen__search-wrap {
+  margin-top: 2px;
+}
+
+.map-screen .ui-search {
+  min-height: 50px;
+}
+
+/* Макет «07a Карта · загрузка»: карточка 300×121 на y=392 кадра (180 px от верха карты). */
+.map-stage__status.map-stage__status--loading {
+  justify-content: flex-start;
+  padding-top: 180px;
+}
+
+.map-screen__results--empty {
+  margin: 0;
+  padding: 14px 16px;
+  color: var(--text-muted);
+  font-size: var(--text-secondary);
+  line-height: 18px;
+}

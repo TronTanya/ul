@@ -11,6 +11,11 @@ import {
   formatDistrictCreditNote,
 } from './districtLogic'
 import { createDemoCashierCode, createId } from './ids'
+import {
+  createInitialActivity,
+  creditSmilePayment,
+  formatSmileCreditNote,
+} from './activityLogic'
 import { createInitialQuestProgress, hasBadge } from './questLogic'
 import type {
   AppProgress,
@@ -61,6 +66,7 @@ export function createInitialProgress(): AppProgress {
     coffee: createInitialCoffeeState(),
     quest: createInitialQuestProgress(),
     district: createInitialDistrictProgress(),
+    activity: createInitialActivity(),
     badges: [],
   }
 }
@@ -111,9 +117,9 @@ export function getCoffeeProgressLabel(state: AppProgress): string {
   const active = getActiveCoupon(state)
   if (state.coffee.demoPresetApplied) {
     if (active?.status === 'ready') {
-      return `Демонстрационный прогресс · купон готов · ${stamps} из ${required}`
+      return `Стартовый прогресс · купон готов · ${stamps} из ${required}`
     }
-    return `Демонстрационный прогресс · ${stamps} из ${required}`
+    return `Стартовый прогресс · ${stamps} из ${required}`
   }
   if (active?.status === 'ready') {
     return `Купон готов · ${stamps} из ${required}`
@@ -162,11 +168,16 @@ export function applyCoffeePayment(
     }
   }
 
+  // Любая одобренная оплата улыбкой — в уровень и серию дней.
+  const smileNote = formatSmileCreditNote(
+    creditSmilePayment(state, event.eventId, event.at),
+  )
+
   if (!event.eligibleItem) {
     return {
       state,
       changed: true,
-      message: 'Напиток не подходит для программы отметок.',
+      message: `Напиток не подходит для программы отметок.${smileNote}`,
     }
   }
 
@@ -184,7 +195,7 @@ export function applyCoffeePayment(
     return {
       state,
       changed: true,
-      message: `Другой партнёр — отметка «Мой кофе» не начисляется.${districtNote}`,
+      message: `Другой партнёр — отметка «Мой кофе» не начисляется.${districtNote}${smileNote}`,
     }
   }
 
@@ -193,7 +204,7 @@ export function applyCoffeePayment(
     return {
       state,
       changed: true,
-      message: `Сначала погасите купон «Седьмой кофе в подарок». Пока купон ждёт кассу, счётчик 6 из 6.${districtNote}`,
+      message: `Сначала погасите купон «Седьмой кофе в подарок». Пока купон ждёт кассу, счётчик 6 из 6.${districtNote}${smileNote}`,
     }
   }
 
@@ -202,7 +213,7 @@ export function applyCoffeePayment(
     return {
       state,
       changed: true,
-      message: `Цикл уже заполнен.${districtNote}`,
+      message: `Цикл уже заполнен.${districtNote}${smileNote}`,
     }
   }
 
@@ -223,7 +234,7 @@ export function applyCoffeePayment(
     return {
       state,
       changed: true,
-      message: `Отметка начислена: ${state.coffee.cycle.stamps} из ${required}.${firstSipNote}${districtNote}`,
+      message: `Отметка начислена: ${state.coffee.cycle.stamps} из ${required}.${firstSipNote}${districtNote}${smileNote}`,
     }
   }
 
@@ -245,7 +256,7 @@ export function applyCoffeePayment(
   return {
     state,
     changed: true,
-    message: `Купон готов: «${coupon.title}». Код для кассы: ${coupon.code}.${firstSipNote}${districtNote}`,
+    message: `Купон готов: «${coupon.title}». Код для кассы: ${coupon.code}.${firstSipNote}${districtNote}${smileNote}`,
   }
 }
 
@@ -346,7 +357,7 @@ export function applyDemoPreset4of6(input: AppProgress): CoffeeMutationResult {
     return {
       state: input,
       changed: false,
-      message: 'Сначала погасите активный купон, затем запустите демо.',
+      message: 'Сначала погасите активный купон, затем включите стартовый прогресс.',
     }
   }
 
@@ -382,7 +393,7 @@ export function applyDemoPreset4of6(input: AppProgress): CoffeeMutationResult {
   return {
     state,
     changed: true,
-    message: `Демонстрационный прогресс · ${DEMO_PRESET_STAMPS} из ${required}.${badgeNote}`,
+    message: `Стартовый прогресс · ${DEMO_PRESET_STAMPS} из ${required}.${badgeNote}`,
   }
 }
 
@@ -396,7 +407,7 @@ export function clearDemoPreset4of6(input: AppProgress): CoffeeMutationResult {
     return {
       state: input,
       changed: false,
-      message: 'Демонстрационный прогресс не активен.',
+      message: 'Стартовый прогресс не активен.',
     }
   }
 

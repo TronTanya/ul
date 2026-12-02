@@ -2,6 +2,7 @@ import { getParticipantById } from '@shared/data/family'
 import { useAppNav } from '../../state/AppNavContext'
 import { useFamilyLocation } from '../../state/FamilyLocationProvider'
 import { useFamilyPurchases } from '../../state/FamilyPurchaseProvider'
+import { Icon } from '../../icons'
 import { FamilyDetailShell } from './FamilyDetailShell'
 
 type GeoSettingsDetailProps = {
@@ -53,16 +54,19 @@ export function GeoSettingsDetail({ onBack }: GeoSettingsDetailProps) {
             aria-label="Доступ к геопозиции"
           />
         </label>
-        <p className="family-detail__note">
-          При выключении точка, круг точности и время сразу скрываются. Поздний
-          ответ не вернёт позицию. Фонового сбора реальной позиции нет.
+        <p className="family-detail__note family-settings__info">
+          <Icon name="info" size={16} className="family-settings__info-icon" />
+          <span>
+            При выключении точка, круг точности и время сразу скрываются.
+            Поздний ответ не вернёт позицию. Фонового сбора реальной позиции нет.
+          </span>
         </p>
       </article>
 
       <article className="family-detail__card">
-        <p className="family-detail__text">Доступ к покупкам детей</p>
+        <h2 className="family-settings__title">Доступ к покупкам детей</h2>
         <p className="family-detail__meta">
-          Не зависит от геопозиции. Сейчас выбран профиль: {memberName}.
+          Не зависит от геопозиции. Выбран профиль: {memberName}.
         </p>
         <label className="family-settings-toggle">
           <span>
@@ -85,6 +89,7 @@ export function GeoSettingsDetail({ onBack }: GeoSettingsDetailProps) {
             aria-label="Доступ к покупкам"
           />
         </label>
+        <span className="family-settings__demo">Пример</span>
         <div className="family-settings-sim">
           <button
             type="button"

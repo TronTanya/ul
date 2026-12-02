@@ -27,6 +27,7 @@ import {
   startFamilyQuest,
 } from '../shared/state/questLogic.ts'
 import { normalizeProgress } from '../shared/state/progressNormalize.ts'
+import { applyDemoStreak } from '../shared/state/activityLogic.ts'
 
 const MAX_BODY_BYTES = 16 * 1024
 const USER_ID_RE = /^[A-Za-z0-9_-]{8,80}$/
@@ -391,6 +392,13 @@ function buildRoutes(store) {
         ),
       )
     },
+
+    'POST /api/activity/demo-streak': ({ userId }) =>
+      reply(
+        runCommand(store, userId, { kind: 'activity.demo-streak' }, (state, at) =>
+          applyDemoStreak(state, at),
+        ),
+      ),
 
     'POST /api/quest/start': ({ userId }) =>
       reply(

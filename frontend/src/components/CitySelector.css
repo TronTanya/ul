@@ -49,3 +49,42 @@
   font-weight: 400;
   line-height: var(--leading-secondary);
 }
+
+/* Макет: выбранный город — рамка 1.5 px #0F7A2A, галочка того же цвета. */
+.city-selector__option.is-selected {
+  border: 1.5px solid #0f7a2a;
+  background: #eef6f0;
+  color: #0f7a2a;
+}
+
+.city-selector__option.is-selected .city-selector__name {
+  color: var(--text);
+}
+
+.city-selector__option.is-selected .icon {
+  color: #0f7a2a;
+}
+
+.city-selector__hint .icon g {
+  stroke-width: 2.4;
+}
+
+/* ——— Точная сверка с макетом «03 Выбор города» ——— */
+.city-selector__option {
+  min-height: 56px;
+  padding: 0 16px;
+  border-radius: var(--radius-card);
+}
+
+.city-selector__option .ui-status {
+  height: 24px;
+  padding: 0 10px;
+}
+
+.city-selector__note {
+  margin-bottom: 19px;
+}
+
+.city-selector__note {
+  line-height: 16px;
+}

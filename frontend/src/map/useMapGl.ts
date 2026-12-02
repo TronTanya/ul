@@ -191,7 +191,8 @@ export function useMapGl({
           lang: 'ru',
           // Атрибуция провайдера (MapOptions.copyright).
           copyright: 'bottomLeft',
-          zoomControl: 'topRight',
+          // Макет «04 Карта»: без кнопок зума, только жесты.
+          zoomControl: false,
           enableTrackResize: true,
           defaultBackgroundColor: '#ECF3FE',
         })

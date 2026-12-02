@@ -42,10 +42,10 @@ function statusCaption(message: string | null): string | null {
     message.includes('не подходит') ||
     message.includes('Другой партнёр')
   ) {
-    return 'Демо-оплата'
+    return 'Оплата'
   }
-  if (message.includes('Демонстрационный') || message.includes('демо')) {
-    return 'Демо-прогресс'
+  if (message.includes('Стартовый прогресс') || message.includes('предыдущих дней')) {
+    return 'Прогресс'
   }
   return 'Статус'
 }
@@ -66,6 +66,8 @@ export function CoffeeScreen() {
     resetProgress,
     hasFirstSipBadge,
     demoPresetApplied,
+    demoStreakApplied,
+    applyDemoStreakPreset,
   } = useAppState()
 
   useFavorites()
@@ -76,7 +78,7 @@ export function CoffeeScreen() {
   const firstSip = getBadgeById(BADGE_FIRST_SIP_ID)
   const hasFirstSip = hasFirstSipBadge
 
-  const [termsOpen, setTermsOpen] = useState(true)
+  const [termsOpen, setTermsOpen] = useState(false)
   const [simPlaceId, setSimPlaceId] = useState(COFFEE_PROGRAM.placeId)
   const [eligibleItem, setEligibleItem] = useState(true)
   const [fixedEventId, setFixedEventId] = useState('')
@@ -143,7 +145,7 @@ export function CoffeeScreen() {
           onClick={() => goBackInApp('ulybkaCoffee', closeOverlay)}
           aria-label="Назад"
         >
-          ←
+          <Icon name="arrow-left" size={20} />
         </button>
         <button
           type="button"
@@ -164,7 +166,7 @@ export function CoffeeScreen() {
 
       <div className="coffee-screen__hero">
         <div className="coffee-screen__hero-text">
-          <Icon3D name="coffee" size={44} className="coffee-screen__cup-mark" />
+          <Icon3D name="coffee" size={48} className="coffee-screen__cup-mark" />
           <div>
             <div className="coffee-screen__hero-top">
               <h1 id="coffee-place-title" className="coffee-screen__place">
@@ -205,8 +207,11 @@ export function CoffeeScreen() {
             role="status"
             aria-live="polite"
           >
-            Демонстрационный прогресс. Основной счётчик сохранён и вернётся при
-            выходе из демо.
+            <Icon name="info" size={16} className="coffee-screen__demo-icon" />
+            <span>
+              Стартовый прогресс. Ваш основной счётчик сохранён и вернётся,
+              когда вы выключите стартовый прогресс.
+            </span>
           </p>
         ) : null}
 
@@ -282,7 +287,12 @@ export function CoffeeScreen() {
         <span className="coffee-screen__pay-label">
           Оплачивайте кофе улыбкой
         </span>
-        <Icon name="chevron-right" size={18} tone="inactive" />
+        <Icon
+          name="chevron-down"
+          size={18}
+          tone="inactive"
+          className={`coffee-screen__pay-chevron${termsOpen ? ' is-open' : ''}`}
+        />
       </button>
 
       {termsOpen ? (
@@ -301,7 +311,7 @@ export function CoffeeScreen() {
             className="coffee-screen__btn"
             onClick={scrollToPaySim}
           >
-            Попробовать демо-оплату
+            Попробовать оплату
           </button>
         </article>
       ) : null}
@@ -413,13 +423,13 @@ export function CoffeeScreen() {
 
         <div
           className="coffee-screen__demo-scenario"
-          aria-label="Демонстрационный режим"
+          aria-label="Стартовый прогресс"
         >
           <p className="coffee-screen__demo-label">
-            {demoPresetApplied ? 'Демо-режим включён' : 'Стартовый прогресс · 4 из 6'}
+            {demoPresetApplied ? 'Стартовый прогресс включён' : 'Стартовый прогресс · 4 из 6'}
           </p>
           <p className="coffee-screen__demo-hint">
-            Явный демонстрационный прогресс для защиты. Основной цикл
+            Готовый прогресс для показа. Основной цикл
             сохраняется при входе и возвращается при выходе.
           </p>
           <div className="coffee-screen__actions">
@@ -429,7 +439,7 @@ export function CoffeeScreen() {
                 className="coffee-screen__btn coffee-screen__btn--secondary"
                 onClick={() => clearDemoPreset()}
               >
-                Выйти из демо
+                Вернуть мой прогресс
               </button>
             ) : (
               <button
@@ -437,9 +447,18 @@ export function CoffeeScreen() {
                 className="coffee-screen__btn coffee-screen__btn--secondary"
                 onClick={() => applyDemoPreset()}
               >
-                Демо · 4 из 6
+                Прогресс · 4 из 6
               </button>
             )}
+            {!demoStreakApplied ? (
+              <button
+                type="button"
+                className="coffee-screen__btn coffee-screen__btn--secondary"
+                onClick={() => applyDemoStreakPreset()}
+              >
+                Серия · 6 дней
+              </button>
+            ) : null}
             <button
               type="button"
               className="coffee-screen__btn coffee-screen__btn--ghost"

@@ -11,6 +11,7 @@ import { useAppState } from '../state/AppStateProvider'
 import { useAuth } from '../state/AuthProvider'
 import { Icon3D, PartnerCard, ProgressIndicator, type Icon3DName } from '../ui'
 import { SberIdLoginScreen } from './SberIdLoginScreen'
+import { SmileLevelCard } from '../components/SmileLevelCard'
 import './HomeScreen.css'
 
 type HomeBonus = {
@@ -45,7 +46,8 @@ function purchasesLeftLabel(remaining: number): string {
 export function HomeScreen() {
   const { openCoffee, openProfile, goToMap, goToFamily, setActiveTab } =
     useAppNav()
-  const { coffeeStamps, coffeeRequired, readyCoupon } = useAppState()
+  const { coffeeStamps, coffeeRequired, readyCoupon, levelInfo, streakInfo } =
+    useAppState()
   const { isAuthenticated, profile, loginWithSberId } = useAuth()
 
   const place = getPlaceById(COFFEE_PROGRAM.placeId)
@@ -137,8 +139,8 @@ export function HomeScreen() {
             className="home-screen__avatar"
             src={photoUrl}
             alt=""
-            width={56}
-            height={56}
+            width={58}
+            height={58}
             decoding="async"
           />
         </button>
@@ -151,7 +153,8 @@ export function HomeScreen() {
             Улыбнитесь —<br />и покупка уже ваша
           </h2>
           <p className="home-screen__promo-text">
-            Терминал узнаёт вас за секунду. Без карты и телефона.
+            Терминал узнаёт вас за секунду.<br />
+            Без карты и телефона.
           </p>
         </div>
         <img
@@ -164,6 +167,12 @@ export function HomeScreen() {
           aria-hidden="true"
         />
       </article>
+
+      <SmileLevelCard
+        levelInfo={levelInfo}
+        streakInfo={streakInfo}
+        onClick={() => setActiveTab('collection')}
+      />
 
       <section
         className="home-screen__bonuses"

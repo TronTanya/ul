@@ -326,6 +326,10 @@ export function MapScreen() {
                   </li>
                 ))}
               </ul>
+            ) : query.trim() ? (
+              <p className="map-screen__results map-screen__results--empty" role="status">
+                Ничего не найдено по запросу «{query.trim()}»
+              </p>
             ) : null}
           </div>
         ) : null}
@@ -364,9 +368,12 @@ export function MapScreen() {
         ) : null}
 
         {mapEngine === 'mapgl' && status.kind === 'loading' ? (
-          <div className="map-stage__status" role="status">
-            <p className="map-stage__status-title">Загрузка карты</p>
-            <p className="map-stage__status-copy">Подключаем 2ГИС…</p>
+          <div className="map-stage__status map-stage__status--loading" role="status">
+            <div className="map-stage__loading-card">
+              <span className="map-stage__spinner" aria-hidden="true" />
+              <p className="map-stage__status-title">Загрузка карты</p>
+              <p className="map-stage__status-copy">Подключаем 2ГИС…</p>
+            </div>
           </div>
         ) : null}
 

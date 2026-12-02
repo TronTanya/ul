@@ -1,13 +1,13 @@
 .home-screen {
   display: flex;
   flex-direction: column;
-  gap: var(--gap-section);
+  gap: 24px;
   padding-bottom: var(--space-1);
 }
 
 .home-screen__hello {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: var(--space-2);
   min-width: 0;
@@ -15,30 +15,32 @@
 
 .home-screen__hello-copy {
   min-width: 0;
+  padding-top: 4px;
 }
 
 .home-screen__greeting {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(24px, 6.2vw, 28px);
+  font-size: clamp(24px, 7.2vw, 28px);
   font-weight: 700;
-  line-height: 1.15;
+  line-height: 34px;
   letter-spacing: -0.03em;
   color: var(--text);
 }
 
 .home-screen__hello-lead {
-  margin: var(--space-1) 0 0;
+  margin: 6px 0 0;
   font-family: var(--font-ui);
   font-size: var(--text-secondary);
   font-weight: 400;
-  line-height: var(--leading-secondary);
+  line-height: 16px;
   color: var(--text-muted);
 }
 
 .home-screen__avatar-btn {
   position: relative;
   flex-shrink: 0;
+  margin-right: -3px;
   padding: 0;
   border: none;
   border-radius: 50%;
@@ -46,43 +48,19 @@
   cursor: pointer;
 }
 
-.home-screen__avatar-btn::before {
-  content: '';
-  position: absolute;
-  inset: -5px;
-  border-radius: 50%;
-  background: conic-gradient(
-    from 180deg,
-    var(--brand-green),
-    var(--lime),
-    var(--mint),
-    var(--brand-green)
-  );
-  animation: spin 8s linear infinite;
-  opacity: 0.9;
-  z-index: 0;
-}
-
-.home-screen__avatar-btn::after {
-  content: '';
-  position: absolute;
-  inset: -2px;
-  border-radius: 50%;
-  background: var(--fog);
-  z-index: 0;
-}
-
 .home-screen__avatar {
   position: relative;
   z-index: 1;
   display: block;
-  width: 56px;
-  height: 56px;
+  /* Макет «Avatar/52»: фото 52, кольцо 2 px #21A038 — всего 58. */
+  width: 58px;
+  height: 58px;
+  padding: 1px;
+  border: 2px solid var(--brand-green);
   border-radius: 50%;
   object-fit: cover;
   object-position: center 20%;
-  background: var(--surface-muted);
-  box-shadow: var(--shadow-soft);
+  background: transparent;
   transition: transform var(--motion-fast) var(--ease-out);
 }
 
@@ -92,13 +70,14 @@
 
 .home-screen__promo {
   position: relative;
+  margin-top: -3px;
   overflow: hidden;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: var(--space-1_5);
   min-height: 164px;
-  padding: 18px 16px 18px 20px;
+  padding: 18px 16px 12px 20px;
   border-radius: 24px;
   color: var(--white);
   /* Макет: градиент #13863A → #107F2B → #0C7466 и мягкий блик справа. */
@@ -141,14 +120,15 @@
 
 .home-screen__promo-eyebrow {
   display: inline-flex;
-  margin: 0 0 10px;
-  padding: 5px 10px;
+  margin: 0 0 12px;
+  padding: 4.5px 10px;
   border-radius: 999px;
   background: color-mix(in srgb, var(--white) 18%, transparent);
   color: color-mix(in srgb, var(--white) 92%, transparent);
   font-family: var(--font-ui);
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 400;
+  line-height: 13px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   backdrop-filter: blur(8px);
@@ -159,18 +139,18 @@
   font-family: var(--font-display);
   font-size: 22px;
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 28px;
   letter-spacing: -0.02em;
   color: var(--white);
 }
 
 .home-screen__promo-text {
-  margin: 10px 0 0;
+  margin: 6px 0 0;
   font-family: var(--font-ui);
   font-size: var(--text-secondary);
   font-weight: 400;
-  line-height: var(--leading-secondary);
-  color: color-mix(in srgb, var(--white) 82%, transparent);
+  line-height: 18px;
+  color: var(--white);
 }
 
 .home-screen__promo-art {
@@ -189,16 +169,16 @@
 .home-screen__bonuses {
   display: flex;
   flex-direction: column;
-  gap: var(--gap-related);
+  gap: 13px;
   min-width: 0;
 }
 
 .home-screen__section-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: var(--text-card);
+  font-size: var(--text-heading);
   font-weight: 700;
-  line-height: var(--leading-card);
+  line-height: 22px;
   letter-spacing: var(--tracking-card);
   color: var(--text);
 }
@@ -206,16 +186,11 @@
 .home-screen__bonus {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
-  padding: var(--pad-card-lg);
-  border: 1px solid color-mix(in srgb, var(--brand-green) 12%, var(--border));
-  border-radius: 24px;
-  background:
-    linear-gradient(
-      165deg,
-      color-mix(in srgb, var(--green-soft) 70%, var(--white)) 0%,
-      var(--white) 48%
-    );
+  gap: 0;
+  padding: 16px 16px 5px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--white);
   box-shadow: var(--shadow-soft);
   transition:
     transform var(--motion-fast) var(--ease-out),
@@ -227,6 +202,8 @@
 }
 
 .home-screen__bonus .ui-partner-card {
+  align-items: start;
+  min-height: 0;
   padding: 0;
   border: none;
   border-radius: 0;
@@ -250,24 +227,38 @@
 }
 
 .home-screen__progress {
-  gap: var(--space-1_5);
+  gap: 11px;
+  margin-top: 15px;
+  padding-top: 13px;
+  border-top: 1px solid rgba(36, 47, 55, 0.1);
+}
+
+.home-screen__progress .ui-progress__head {
+  align-items: center;
+  height: 27px;
+}
+
+.home-screen__bonus .ui-partner-card__trailing {
+  margin-top: 5px;
 }
 
 .home-screen__progress .ui-progress__value {
-  font-size: 30px;
-  background: linear-gradient(120deg, var(--text), var(--brand-green));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  font-size: 22px;
+  line-height: 27px;
+  color: var(--brand-green);
 }
 
 .home-screen__progress-note {
   margin: 0;
   font-family: var(--font-ui);
   font-size: var(--text-secondary);
-  font-weight: 600;
-  line-height: var(--leading-secondary);
-  color: var(--brand-green);
+  font-weight: 400;
+  line-height: 16px;
+  color: var(--text-muted);
+}
+
+.home-screen__progress-note.is-ready {
+  color: var(--text-green);
 }
 
 .home-screen__more {
@@ -275,6 +266,7 @@
   flex-direction: column;
   gap: var(--gap-related);
   min-width: 0;
+  margin-top: 12px;
 }
 
 .home-screen__more-head {
@@ -287,9 +279,9 @@
 .home-screen__more-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: var(--text-card);
+  font-size: var(--text-heading);
   font-weight: 700;
-  line-height: var(--leading-card);
+  line-height: 22px;
   letter-spacing: var(--tracking-card);
   color: var(--text);
 }
@@ -298,11 +290,11 @@
   padding: 0;
   border: none;
   background: transparent;
-  color: var(--brand-green);
+  color: var(--text-green);
   font-family: var(--font-ui);
   font-size: var(--text-secondary);
-  font-weight: 600;
-  line-height: var(--leading-secondary);
+  font-weight: 400;
+  line-height: 16px;
   cursor: pointer;
 }
 
@@ -337,8 +329,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .home-screen__promo-orb,
-  .home-screen__promo-art,
-  .home-screen__avatar-btn::before {
+  .home-screen__promo-art {
     animation: none;
   }
 }

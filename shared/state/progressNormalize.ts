@@ -1,12 +1,14 @@
 /** Проверка и нормализация сохранённого прогресса (клиент и сервер). */
 import { createEmptyCycle } from './coffeeLogic'
 import { createInitialDistrictProgress } from './districtLogic'
+import { createInitialActivity } from './activityLogic'
 import { createInitialQuestProgress } from './questLogic'
 import type {
   AppProgress,
   CoffeeCoupon,
   CoffeeCycle,
   CoffeeState,
+  ActivityProgress,
   DistrictProgress,
   EarnedBadge,
   FamilyQuestProgress,
@@ -139,6 +141,23 @@ function normalizeDistrict(raw: unknown): DistrictProgress {
   }
 }
 
+function normalizeActivity(raw: unknown): ActivityProgress {
+  const fallback = createInitialActivity()
+  if (!isObject(raw)) return fallback
+  const payments =
+    typeof raw.smilePayments === 'number' && Number.isFinite(raw.smilePayments)
+      ? Math.max(0, Math.floor(raw.smilePayments))
+      : 0
+  const days = (readStringArray(raw.paymentDays) ?? []).filter((day) =>
+    /^\d{4}-\d{2}-\d{2}$/.test(day),
+  )
+  return {
+    smilePayments: payments,
+    paymentDays: [...new Set(days)].sort(),
+    demoStreakApplied: raw.demoStreakApplied === true,
+  }
+}
+
 export function normalizeProgress(raw: unknown): AppProgress | null {
   if (!isObject(raw)) return null
   if (raw.version !== PROGRESS_VERSION) return null
@@ -151,6 +170,7 @@ export function normalizeProgress(raw: unknown): AppProgress | null {
     coffee,
     quest: normalizeQuest(raw.quest),
     district: normalizeDistrict(raw.district),
+    activity: normalizeActivity(raw.activity),
     badges: normalizeBadges(raw.badges),
   }
 }

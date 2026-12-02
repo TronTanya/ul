@@ -145,7 +145,7 @@ export async function run() {
   check('main cycle snapshotted', state.coffee.mainCycleSnapshot?.stamps === 2)
   check(
     'demo label visible',
-    getCoffeeProgressLabel(state).includes('Демонстрационный прогресс'),
+    getCoffeeProgressLabel(state).includes('Стартовый прогресс'),
   )
 
   r = pay(state, { eventId: 'demo-5' })

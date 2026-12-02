@@ -23,7 +23,8 @@
   max-height: min(78vh, 640px);
   display: flex;
   flex-direction: column;
-  padding: var(--space-2) var(--pad-x) calc(var(--space-2) + var(--safe-bottom));
+  /* Макет: под содержимым шторки — место под home indicator (34). */
+  padding: var(--space-2) var(--pad-x) calc(var(--space-2) + max(var(--safe-bottom), 34px));
   border-radius: var(--radius-card-lg) var(--radius-card-lg) 0 0;
   background: var(--white);
   border: 1px solid var(--border);
@@ -107,4 +108,33 @@
 
 .ui-sheet__footer {
   margin-top: var(--space-2);
+}
+
+/* Макет «03 Выбор города»: заголовок 22, кнопка закрытия с тенью. */
+.ui-sheet__title {
+  font-size: 22px;
+}
+
+.ui-sheet__close {
+  color: var(--text);
+  box-shadow: var(--shadow-soft);
+}
+
+/* ——— Точная сверка со шторками «03 Выбор города» и «12 Помощь» ——— */
+.ui-sheet__panel {
+  padding-top: 12px;
+}
+
+.ui-sheet__grab {
+  margin: -8px calc(-1 * var(--pad-x)) 2px;
+}
+
+.ui-sheet__footer {
+  margin-top: 18px;
+}
+
+@media (max-width: 500px) {
+  .ui-sheet__panel {
+    width: 100%;
+  }
 }

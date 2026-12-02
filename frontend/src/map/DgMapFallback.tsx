@@ -1,8 +1,89 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Place } from '@shared/data/types'
 import { CAMERA_YAKUTSK, getMapKey } from './config'
-import { loadDgMaps, type DgMap, type DgMarker } from './loadDgMaps'
+import {
+  loadDgMaps,
+  type DgLayer,
+  type DgMap,
+  type DgMarker,
+  type DgTileEvent,
+} from './loadDgMaps'
 import type { CameraState } from './useMapGl'
+
+/** Сколько ждать тайл, прежде чем запросить его с другого сервера. */
+const TILE_STALL_MS = 6_000
+const TILE_MAX_RETRIES = 4
+
+/**
+ * Тайлы раздают tile0…tile3-sdk.maps.2gis.com. При нестабильной сети часть
+ * серверов зависает на десятки секунд — тогда на карте остаются пустые
+ * квадраты. Перезапрашиваем такой тайл через следующий сервер.
+ */
+function nextTileServer(src: string, attempt: number): string {
+  return src.replace(
+    /tile(\d)-sdk/,
+    (_, digit: string) => `tile${(Number(digit) + attempt) % 4}-sdk`,
+  )
+}
+
+function watchTiles(map: DgMap, container: HTMLElement): () => void {
+  const attempts = new WeakMap<HTMLImageElement, number>()
+  const timers = new Map<HTMLImageElement, number>()
+  const layers: DgLayer[] = []
+
+  const clearTimer = (tile: HTMLImageElement) => {
+    const timer = timers.get(tile)
+    if (timer !== undefined) window.clearTimeout(timer)
+    timers.delete(tile)
+  }
+
+  const retry = (tile: HTMLImageElement) => {
+    clearTimer(tile)
+    const attempt = (attempts.get(tile) ?? 0) + 1
+    if (attempt > TILE_MAX_RETRIES || !tile.isConnected) return
+    attempts.set(tile, attempt)
+    tile.src = nextTileServer(tile.src, attempt)
+    arm(tile)
+  }
+
+  const arm = (tile: HTMLImageElement) => {
+    clearTimer(tile)
+    timers.set(
+      tile,
+      window.setTimeout(() => {
+        if (!tile.complete || tile.naturalWidth === 0) retry(tile)
+        else timers.delete(tile)
+      }, TILE_STALL_MS),
+    )
+  }
+
+  const onStart = (event: DgTileEvent) => event.tile && arm(event.tile)
+  const onLoad = (event: DgTileEvent) => event.tile && clearTimer(event.tile)
+  const onError = (event: DgTileEvent) => event.tile && retry(event.tile)
+
+  map.eachLayer((layer) => {
+    if (!layer.on) return
+    layer.on('tileloadstart', onStart)
+    layer.on('tileload', onLoad)
+    layer.on('tileerror', onError)
+    layers.push(layer)
+  })
+
+  // Первые тайлы начинают грузиться ещё в конструкторе карты — до подписки.
+  container.querySelectorAll<HTMLImageElement>('img.leaflet-tile').forEach((tile) => {
+    if (!tile.complete || tile.naturalWidth === 0) arm(tile)
+  })
+
+  return () => {
+    for (const layer of layers) {
+      layer.off?.('tileloadstart', onStart)
+      layer.off?.('tileload', onLoad)
+      layer.off?.('tileerror', onError)
+    }
+    for (const timer of timers.values()) window.clearTimeout(timer)
+    timers.clear()
+  }
+}
 
 type DgMapFallbackProps = {
   places: readonly Place[]
@@ -46,6 +127,7 @@ export function DgMapFallback({
     let cancelled = false
     let map: DgMap | null = null
     let resizeObserver: ResizeObserver | null = null
+    let stopTileWatch: (() => void) | null = null
 
     const boot = async () => {
       if (!containerRef.current) return
@@ -69,6 +151,7 @@ export function DgMapFallback({
       })
       map = nextMap
       mapRef.current = nextMap
+      stopTileWatch = watchTiles(nextMap, containerRef.current)
 
       const persist = () => {
         const current = mapRef.current
@@ -99,6 +182,7 @@ export function DgMapFallback({
     return () => {
       cancelled = true
       resizeObserver?.disconnect()
+      stopTileWatch?.()
       setReady(false)
       for (const marker of markersRef.current) marker.remove()
       markersRef.current = []

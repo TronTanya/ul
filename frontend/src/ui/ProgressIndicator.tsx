@@ -29,8 +29,7 @@ export function ProgressIndicator({
       <div className="ui-progress__head">
         <p className="ui-progress__value" aria-hidden="true">
           {clamped}
-          <span className="ui-progress__sep">/</span>
-          {safeMax}
+          <span className="ui-progress__max">/{safeMax}</span>
         </p>
         <p className="ui-progress__percent">{percent}%</p>
       </div>

@@ -52,6 +52,7 @@ export const PLACE_SHOP_ID = 'place-shop-sever'
 export const BADGE_MUSEUM_TOGETHER_ID = 'badge-museum-together'
 export const BADGE_FIRST_SIP_ID = 'badge-first-sip'
 export const BADGE_DISTRICT_EXPERT_ID = 'badge-district-expert'
+export const BADGE_WEEK_STREAK_ID = 'badge-week-streak'
 /** Порог уникальных мест для «Знатока района». */
 export const DISTRICT_EXPERT_REQUIRED = 3
 
@@ -179,6 +180,14 @@ export const BADGES: readonly Badge[] = [
       'Успешное подтверждение визита в семейном квесте «Вместе в музей».',
     questId: 'family-museum-quest',
     imageSrc: '/badges/museum-together.svg',
+  },
+  {
+    id: BADGE_WEEK_STREAK_ID,
+    title: 'Неделя улыбок',
+    condition:
+      'Оплачивайте улыбкой у партнёров 7 дней подряд — хотя бы одна оплата в день.',
+    questId: null,
+    imageSrc: '/badges/week-streak.svg',
   },
 ] as const
 

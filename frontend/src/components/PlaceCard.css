@@ -167,3 +167,88 @@
     padding: 0.7rem 0.8rem 0.9rem;
   }
 }
+
+/* ——— Макет «06 Карта · карточка места» ——— */
+.place-card {
+  left: 12px;
+  right: 12px;
+  border-radius: 28px;
+}
+
+.place-card__media {
+  margin-inline: 12px;
+  height: 165px;
+}
+
+.place-card__close {
+  display: grid;
+  place-items: center;
+  color: var(--text);
+}
+
+.place-card__body {
+  padding: 14px 12px 12px;
+}
+
+.place-card__title {
+  font-family: var(--font-display);
+  font-size: var(--text-heading);
+  font-weight: 700;
+}
+
+.place-card__reward {
+  margin-top: 6px;
+  color: var(--text-green);
+  font-weight: 400;
+}
+
+.place-card__meta {
+  margin-top: 4px;
+}
+
+.place-card__actions {
+  margin-top: 14px;
+}
+
+.place-card {
+  max-height: min(66vh, 480px);
+}
+
+.place-card__actions {
+  gap: 8px;
+}
+
+.place-card__actions .ui-btn {
+  min-height: 46px;
+}
+
+/* ——— Точная сверка с макетом «06 Карта · карточка места»: 350×368, низ на 750 ——— */
+.place-card {
+  bottom: 35px;
+}
+
+.place-card__grab {
+  margin-top: -3px;
+}
+
+.place-card__media {
+  height: 129px;
+  margin: 6px 12px 0;
+}
+
+.place-card__body {
+  padding: 18px 12px 18px;
+}
+
+.place-card__actions {
+  margin-top: 12px;
+  gap: 14px;
+}
+
+.place-card__actions .ui-btn {
+  min-height: 44px;
+}
+
+.place-card__meta {
+  margin-top: 2px;
+}

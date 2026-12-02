@@ -21,6 +21,7 @@ import {
   subscribeQuestVisitSelection,
   toggleQuestMember,
 } from '@shared/state/questVisitSelection'
+import { Icon } from '../../icons'
 import './MuseumQuestDetail.css'
 
 type MuseumQuestDetailProps = {
@@ -160,7 +161,19 @@ export function MuseumQuestDetail({ onBack }: MuseumQuestDetailProps) {
           onClick={onBack}
           aria-label="Назад к вкладке Семья"
         >
-          ←
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M19 12H5M11 5l-7 7 7 7" />
+          </svg>
         </button>
         <h1 id="museum-quest-title" className="museum-quest__title">
           Вместе в музей
@@ -169,11 +182,11 @@ export function MuseumQuestDetail({ onBack }: MuseumQuestDetailProps) {
 
       <div className={`museum-quest__hero${showCompleted ? ' is-reward' : ''}`}>
         <img
-          className="museum-quest__art"
-          src="/illustrations/museum-quest.svg"
-          alt="Взрослый и ребёнок рассматривают мамонта в музее"
-          width={640}
-          height={360}
+          className="museum-quest__mark"
+          src="/figma/museum-quest-mark.svg"
+          alt=""
+          width={100}
+          height={100}
         />
         <p className="museum-quest__eyebrow">Семейное задание</p>
         <p className="museum-quest__lead">
@@ -181,20 +194,20 @@ export function MuseumQuestDetail({ onBack }: MuseumQuestDetailProps) {
         </p>
         {museum ? (
           <p className="museum-quest__place">
-            {museum.title}
+            <span className="museum-quest__venue">{museum.title}</span>
             <br />
             {museum.address}
           </p>
         ) : null}
         {showCompleted && visitDate ? (
-          <p className="museum-quest__place">
+          <p className="museum-quest__place museum-quest__visit">
             Визит: {formatVisitDate(visitDate)}
           </p>
         ) : null}
       </div>
 
       <div className="museum-quest__members" role="group" aria-label="Участники похода">
-        {QUEST_CANDIDATE_MEMBERS.map((memberId) => {
+        {(showCompleted ? savedMembers : QUEST_CANDIDATE_MEMBERS).map((memberId) => {
           const person = getParticipantById(memberId)
           if (!person) return null
           const checked = showCompleted
@@ -230,7 +243,11 @@ export function MuseumQuestDetail({ onBack }: MuseumQuestDetailProps) {
                 className={`museum-quest__check${checked ? ' museum-quest__check--on' : ''}`}
                 aria-hidden="true"
               >
-                {checked ? '✓' : ''}
+                {checked ? (
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="m5.5 12.25 4.25 4.25L18.5 7.5" />
+                  </svg>
+                ) : null}
               </span>
             </button>
           )
@@ -239,15 +256,18 @@ export function MuseumQuestDetail({ onBack }: MuseumQuestDetailProps) {
 
       {showCompleted ? (
         <p className="museum-quest__hint museum-quest__hint--ready" role="status">
+          <Icon name="success" size={16} className="museum-quest__hint-icon" />
           Значок «Вместе в музей» в коллекции
           {museumBadgeCount > 0 ? ` · ${museumBadgeCount}` : ''}
         </p>
       ) : selectionStatus === 'ready' ? (
         <p className="museum-quest__hint museum-quest__hint--ready" role="status">
+          <Icon name="success" size={16} className="museum-quest__hint-icon" />
           Идут в музей: {formatQuestMemberNames(selectedIds)}
         </p>
       ) : (
         <p className="museum-quest__hint" role="status">
+          <Icon name="info" size={16} className="museum-quest__hint-icon" />
           {selectionStatus === 'need-adult'
             ? 'Добавьте взрослого — Алину'
             : selectionStatus === 'need-child'
@@ -295,6 +315,7 @@ export function MuseumQuestDetail({ onBack }: MuseumQuestDetailProps) {
           onClick={openMuseumOnMap}
           disabled={phase === 'pending'}
         >
+          <Icon name="map" size={18} />
           Показать на карте
         </button>
       </div>

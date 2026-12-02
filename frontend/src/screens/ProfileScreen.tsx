@@ -86,7 +86,6 @@ export function ProfileScreen() {
       </header>
 
       <div className="profile-screen__identity">
-        <span className="profile-screen__identity-glow" aria-hidden="true" />
         <img
           className="profile-screen__avatar"
           src={profile.photoUrl}
@@ -139,7 +138,7 @@ export function ProfileScreen() {
         className="profile-screen__family-card"
         onClick={() => goToFamily()}
       >
-        <Icon3D name="family" size={48} className="profile-screen__family-icon" />
+        <Icon3D name="family" size={44} className="profile-screen__family-icon" />
         <span className="profile-screen__family-copy">
           <span className="profile-screen__family-title">
             Добавьте ребёнка в Семью
@@ -151,7 +150,6 @@ export function ProfileScreen() {
         <Icon
           name="chevron-right"
           size={18}
-          tone="inactive"
           className="profile-screen__family-arrow"
         />
       </button>
@@ -164,6 +162,7 @@ export function ProfileScreen() {
           setActiveTab('home')
         }}
       >
+        <Icon name="logout" size={14} className="profile-screen__logout-icon" />
         Выйти из Сбер ID
       </button>
 
@@ -179,7 +178,7 @@ export function ProfileScreen() {
             return (
               <div
                 key={topic.id}
-                className="profile-help__item"
+                className={`profile-help__item${expanded ? ' is-open' : ''}`}
                 role="listitem"
               >
                 <button
@@ -192,14 +191,10 @@ export function ProfileScreen() {
                 >
                   <span className="profile-help__title">{topic.title}</span>
                   <Icon
-                    name="chevron-right"
-                    size={16}
-                    tone="inactive"
-                    className={
-                      expanded
-                        ? 'profile-help__chevron profile-help__chevron--open'
-                        : 'profile-help__chevron'
-                    }
+                    name={expanded ? 'check' : 'chevron-right'}
+                    size={18}
+                    tone={expanded ? 'active' : 'inactive'}
+                    className="profile-help__chevron"
                   />
                 </button>
                 {expanded ? (

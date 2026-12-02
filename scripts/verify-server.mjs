@@ -108,6 +108,14 @@ export async function run() {
     assert.equal(metrics.smilePayments.approved, 6)
     assert.equal(metrics.engagement.usersWithBadges, 1)
 
+    // Демо-серия и уровень на сервере.
+    const demo = await call('POST', '/api/activity/demo-streak')
+    assert.equal(demo.status, 200)
+    assert.equal(demo.json.state.activity.demoStreakApplied, true)
+    assert.equal(demo.json.state.activity.paymentDays.length >= 6, true)
+    const again2 = await call('POST', '/api/activity/demo-streak')
+    assert.equal(again2.json.changed, false, 'демо-серия включается один раз')
+
     // Сброс.
     const reset = await call('POST', '/api/progress/reset')
     assert.equal(reset.json.state.badges.length, 0)

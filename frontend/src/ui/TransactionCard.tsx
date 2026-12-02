@@ -1,4 +1,5 @@
 import { Icon } from '../icons'
+import { Icon3D, type Icon3DName } from './Icon3D'
 import './TransactionCard.css'
 
 type TransactionCardProps = {
@@ -7,6 +8,8 @@ type TransactionCardProps = {
   amountLabel?: string | null
   timeLabel?: string | null
   emptyLabel?: string
+  /** Объёмная иконка категории места (макет «14 Ребёнок»). */
+  icon3d?: Icon3DName
   onClick?: () => void
 }
 
@@ -16,6 +19,7 @@ export function TransactionCard({
   amountLabel,
   timeLabel,
   emptyLabel,
+  icon3d,
   onClick,
 }: TransactionCardProps) {
   const hasData = Boolean(placeTitle && amountLabel)
@@ -32,11 +36,14 @@ export function TransactionCard({
 
       {hasData ? (
         <div className="ui-transaction-card__row">
-          <span className="ui-transaction-card__place">{placeTitle}</span>
+          {icon3d ? <Icon3D name={icon3d} size={40} /> : null}
+          <span className="ui-transaction-card__info">
+            <span className="ui-transaction-card__place">{placeTitle}</span>
+            {timeLabel ? (
+              <span className="ui-transaction-card__time">{timeLabel}</span>
+            ) : null}
+          </span>
           <span className="ui-transaction-card__amount">{amountLabel}</span>
-          {timeLabel ? (
-            <span className="ui-transaction-card__time">{timeLabel}</span>
-          ) : null}
         </div>
       ) : (
         <p className="ui-transaction-card__empty">

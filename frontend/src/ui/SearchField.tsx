@@ -31,6 +31,30 @@ export function SearchField({
         autoComplete="off"
         {...rest}
       />
+      {value ? (
+        <button
+          type="button"
+          className="ui-search__clear"
+          aria-label="Очистить поиск"
+          onClick={(event) => {
+            event.preventDefault()
+            onChangeValue('')
+          }}
+        >
+          <svg
+            width="10"
+            height="10"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="3.5"
+            strokeLinecap="round"
+            aria-hidden="true"
+          >
+            <path d="M6 6l12 12M18 6 6 18" />
+          </svg>
+        </button>
+      ) : null}
     </label>
   )
 }

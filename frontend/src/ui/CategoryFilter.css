@@ -25,3 +25,9 @@
   background: var(--green-soft);
   color: var(--brand-green);
 }
+
+/* Макет «Chip/selected»: галочка перед подписью. */
+.ui-filter__check {
+  margin-right: 6px;
+  margin-left: -2px;
+}
