@@ -8,6 +8,7 @@ import { FamilyLocationProvider } from './state/FamilyLocationProvider'
 import { FamilyPurchaseProvider } from './state/FamilyPurchaseProvider'
 import { AppStateProvider } from './state/AppStateProvider'
 import { NotificationsBridge } from './notifications/NotificationsBridge'
+import { KidsLinkProvider } from './kidsLink/KidsLinkProvider'
 import { CoffeeScreen } from './screens/CoffeeScreen'
 import { CollectionScreen } from './screens/CollectionScreen'
 import { FamilyScreen } from './screens/FamilyScreen'
@@ -90,9 +91,11 @@ export default function App() {
         <FamilyLocationProvider>
           <FamilyPurchaseProvider>
             <NotificationsBridge />
-            <AppNavProvider>
-              <AppContent />
-            </AppNavProvider>
+            <KidsLinkProvider>
+              <AppNavProvider>
+                <AppContent />
+              </AppNavProvider>
+            </KidsLinkProvider>
           </FamilyPurchaseProvider>
         </FamilyLocationProvider>
       </AppStateProvider>

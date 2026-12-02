@@ -87,7 +87,7 @@ export function getSelectedQuestMemberIds(
   return QUEST_CANDIDATE_MEMBERS.filter((id) => selected.has(id))
 }
 
-/** «Алина», «Алина и Нелли», «Алина, Нелли и Мира». */
+/** «Анна», «Анна и Нелли», «Анна, Нелли и Мира». */
 export function formatQuestMemberNames(ids: readonly string[]): string {
   const names = ids
     .map((id) => getParticipantById(id)?.name)

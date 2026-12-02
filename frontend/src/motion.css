@@ -315,3 +315,285 @@
     transform: none;
   }
 }
+
+/* ------------------------------------------------------------------
+ * Motion v3 — полировка микровзаимодействий «Улыбки».
+ * Сдержанно, как в банковском приложении: без бесконечных эффектов,
+ * кроме статуса «идёт» и счётчика того, что ждёт взрослого.
+ * ------------------------------------------------------------------ */
+
+/* Кнопки: подъём при наведении, блик при наведении и фокусе. */
+.ui-btn--primary,
+.ui-btn--secondary {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.ui-btn--primary::after,
+.ui-btn--secondary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    105deg,
+    transparent 32%,
+    rgba(255, 255, 255, 0.32) 50%,
+    transparent 68%
+  );
+  transform: translateX(-130%);
+  pointer-events: none;
+}
+
+.ui-btn--secondary::after {
+  background: linear-gradient(
+    105deg,
+    transparent 32%,
+    color-mix(in srgb, var(--brand-green) 14%, transparent) 50%,
+    transparent 68%
+  );
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ui-btn--primary:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 22px rgba(16, 127, 43, 0.3);
+  }
+
+  .ui-btn--secondary:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(16, 127, 43, 0.14);
+  }
+
+  .ui-btn--primary:hover:not(:disabled)::after,
+  .ui-btn--secondary:hover:not(:disabled)::after {
+    animation: btn-shine 760ms var(--ease-out) both;
+  }
+}
+
+.ui-btn--primary:focus-visible::after,
+.ui-btn--secondary:focus-visible::after {
+  animation: btn-shine 760ms var(--ease-out) both;
+}
+
+.ui-btn:active:not(:disabled) {
+  transform: scale(0.97);
+  transition-duration: 90ms;
+}
+
+@keyframes btn-shine {
+  to {
+    transform: translateX(130%);
+  }
+}
+
+/* Фокус с клавиатуры — кольцо мягко вырастает. */
+:where(button, a, [role='button'], input, select, textarea):focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--brand-green) 50%, transparent);
+  outline-offset: 3px;
+  animation: focus-ring-in 220ms var(--ease-out);
+}
+
+@keyframes focus-ring-in {
+  from {
+    outline-offset: 0;
+    outline-color: transparent;
+  }
+}
+
+/* Колокольчик: новое уведомление — звякает, счётчик выпрыгивает. */
+.ui-notify__icon {
+  display: inline-grid;
+  place-items: center;
+  transform-origin: 50% 10%;
+}
+
+.ui-notify--ring .ui-notify__icon {
+  animation: bell-ring 900ms var(--ease-out) 200ms both;
+}
+
+.ui-notify__badge {
+  animation: badge-pop 480ms var(--ease-bounce) backwards;
+}
+
+@keyframes bell-ring {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  15% {
+    transform: rotate(14deg);
+  }
+  30% {
+    transform: rotate(-11deg);
+  }
+  45% {
+    transform: rotate(7deg);
+  }
+  60% {
+    transform: rotate(-4deg);
+  }
+  75% {
+    transform: rotate(2deg);
+  }
+}
+
+@keyframes badge-pop {
+  from {
+    transform: scale(0);
+  }
+}
+
+/* Карточки заданий и значков появляются волной. */
+.quest-card,
+.kids-quests > * {
+  animation: rise-in var(--motion-enter) var(--ease-out) backwards;
+}
+
+.kids-quests > :nth-child(2) { animation-delay: 60ms; }
+.kids-quests > :nth-child(3) { animation-delay: 120ms; }
+.kids-quests > :nth-child(4) { animation-delay: 180ms; }
+.kids-quests > :nth-child(n + 5) { animation-delay: 240ms; }
+
+.collection-screen__badges > li,
+.collection-screen__offers > li {
+  animation: rise-in var(--motion-enter) var(--ease-out) backwards;
+}
+
+.collection-screen__badges > li:nth-child(2) { animation-delay: 40ms; }
+.collection-screen__badges > li:nth-child(3) { animation-delay: 80ms; }
+.collection-screen__badges > li:nth-child(4) { animation-delay: 120ms; }
+.collection-screen__badges > li:nth-child(5) { animation-delay: 160ms; }
+.collection-screen__badges > li:nth-child(6) { animation-delay: 200ms; }
+.collection-screen__badges > li:nth-child(n + 7) { animation-delay: 240ms; }
+
+/* Полученный значок: «штамп» и одиночный блик. */
+.loyalty-badge.is-earned .loyalty-badge__art {
+  animation: stamp-pop 620ms var(--ease-out) 260ms backwards;
+}
+
+.loyalty-badge.is-earned {
+  position: relative;
+  overflow: hidden;
+}
+
+.loyalty-badge.is-earned::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.75) 50%, transparent 65%);
+  transform: translateX(-130%);
+  animation: btn-shine 1100ms var(--ease-out) 600ms both;
+  pointer-events: none;
+}
+
+.collection-detail__card.is-earned .collection-detail__art {
+  animation: stamp-pop 680ms var(--ease-out) 120ms backwards;
+}
+
+/* Совместные задания: отметка «готово» — штамп, статус «идёт» — пульс. */
+.kids-quest__parts li.is-done .kids-quest__mark {
+  animation: stamp-pop 560ms var(--ease-out) backwards;
+}
+
+.kids-quest__parts li {
+  transition: background-color 320ms var(--ease-out);
+}
+
+.kids-card:not(.is-done) .quest-card__status-dot {
+  animation: status-dot-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes status-dot-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--deep-blue) 45%, transparent);
+  }
+  60% {
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--deep-blue) 0%, transparent);
+  }
+}
+
+/* Иконка карточки задания покачивается при нажатии. */
+.quest-card .icon-3d {
+  transition: transform 420ms var(--ease-bounce);
+}
+
+.quest-card:active .icon-3d {
+  transform: rotate(-8deg) scale(1.08);
+}
+
+/* Алина из «Улыбки Kids»: счётчик ждущих заданий мягко пульсирует. */
+.kids-child-row__count {
+  animation:
+    badge-pop 480ms var(--ease-bounce) 300ms backwards,
+    count-ping 2.4s ease-out 1.2s infinite;
+}
+
+@keyframes count-ping {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--green) 45%, transparent);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 8px color-mix(in srgb, var(--green) 0%, transparent);
+  }
+}
+
+/* Шаблоны заданий в шторке выезжают по очереди. */
+.kids-templates > li {
+  animation: rise-in 360ms var(--ease-out) backwards;
+}
+.kids-templates > li:nth-child(2) { animation-delay: 40ms; }
+.kids-templates > li:nth-child(3) { animation-delay: 80ms; }
+.kids-templates > li:nth-child(4) { animation-delay: 120ms; }
+.kids-templates > li:nth-child(5) { animation-delay: 160ms; }
+.kids-templates > li:nth-child(n + 6) { animation-delay: 200ms; }
+
+/* Прогресс дорастает плавно. */
+.ui-progress__fill,
+.smile-level__fill {
+  transition: width 800ms var(--ease-out), transform 800ms var(--ease-out);
+}
+
+/* Чекбоксы и переключатели. */
+input[type='checkbox'] {
+  transition: transform 260ms var(--ease-bounce);
+}
+
+input[type='checkbox']:active {
+  transform: scale(0.9);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-btn--primary::after,
+  .ui-btn--secondary::after,
+  .loyalty-badge.is-earned::after {
+    display: none;
+  }
+
+  .ui-notify__icon,
+  .ui-notify__badge,
+  .quest-card,
+  .kids-quests > *,
+  .collection-screen__badges > li,
+  .collection-screen__offers > li,
+  .loyalty-badge.is-earned .loyalty-badge__art,
+  .collection-detail__card.is-earned .collection-detail__art,
+  .kids-quest__parts li.is-done .kids-quest__mark,
+  .kids-card .quest-card__status-dot,
+  .kids-child-row__count,
+  .kids-templates > li,
+  :where(button, a, [role='button'], input, select, textarea):focus-visible {
+    animation: none !important;
+  }
+
+  .ui-btn--primary:hover:not(:disabled),
+  .ui-btn--secondary:hover:not(:disabled),
+  .ui-btn:active:not(:disabled),
+  .quest-card:active .icon-3d,
+  input[type='checkbox']:active {
+    transform: none;
+  }
+}

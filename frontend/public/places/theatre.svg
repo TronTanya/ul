@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-label="">
+  <!-- Театр: фасад с колоннами, занавес и маски -->
+  <rect width="640" height="360" fill="#efe8fb"/>
+  <rect y="290" width="640" height="70" fill="#f6f2ea"/>
+  <polygon points="150,120 320,60 490,120" fill="#fbf8f1" stroke="#d8cdb8" stroke-width="3"/>
+  <rect x="150" y="120" width="340" height="170" fill="#fbf8f1" stroke="#d8cdb8" stroke-width="3"/>
+  <g fill="#ffffff" stroke="#d8cdb8" stroke-width="3">
+    <rect x="172" y="132" width="22" height="158"/><rect x="226" y="132" width="22" height="158"/>
+    <rect x="392" y="132" width="22" height="158"/><rect x="446" y="132" width="22" height="158"/>
+  </g>
+  <rect x="268" y="150" width="104" height="140" rx="6" fill="#b3263a"/>
+  <path d="M268 150h104v26c-18 10-34 10-52 0-18 10-34 10-52 0z" fill="#8c1a2c"/>
+  <circle cx="300" cy="96" r="14" fill="#7b5bd6"/><circle cx="340" cy="96" r="14" fill="#f3b63a"/>
+  <path d="M293 100q7 6 14 0M333 102q7-6 14 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+</svg>

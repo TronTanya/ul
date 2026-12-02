@@ -4,7 +4,7 @@ import type { DemoPhoneSnapshot } from '@shared/data/family'
 import { getMapKey, supportsWebGl } from './config'
 import { loadMapGl } from './loadMapGl'
 import {
-  CATEGORY_MARKER_ICON,
+  markerIconFor,
   MARKER_ANCHOR,
   MARKER_SIZE,
   USER_MARKER_ICON,
@@ -133,7 +133,7 @@ export function useFamilyPhoneMap({
     partnerRef.current?.destroy()
     partnerRef.current = null
     if (partner) {
-      const icon = CATEGORY_MARKER_ICON[partner.category]
+      const icon = markerIconFor(partner)
       partnerRef.current = new api.Marker(map, {
         coordinates: toMapGlLngLat(partner),
         icon,

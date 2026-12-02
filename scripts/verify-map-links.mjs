@@ -46,7 +46,8 @@ export async function run() {
     'FAMILY_QUEST must point at museum place',
   )
   assert.match(catalog, /family-museum-quest/)
-  assert.match(catalog, /family-museum-quest'\)\) return 'family'/)
+  // Все места семейных квестов (музей, театр, парк) ведут в «Семью».
+  assert.match(catalog, /isQuestPlace\(place\)\) return 'family'/)
 
   assert.match(nav, /requestMapFocus/)
   assert.match(nav, /mapFocusNonce/)

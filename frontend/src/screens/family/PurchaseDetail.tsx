@@ -16,6 +16,8 @@ const CATEGORY_ICON: Record<PlaceCategory, Icon3DName> = {
   bakery: 'coffee',
   museum: 'museum',
   shop: 'shopping',
+  theatre: 'family',
+  park: 'family',
 }
 
 type PurchaseDetailProps = {

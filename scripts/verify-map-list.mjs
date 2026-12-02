@@ -27,12 +27,12 @@ export async function run() {
   }
 
   check(
-    'filters include all/coffee/food/shops',
-    MAP_FILTERS.map((f) => f.id).join(',') === 'all,coffee,food,shops',
+    'filters include all/deals/coffee/food/shops/quests',
+    MAP_FILTERS.map((f) => f.id).join(',') === 'all,deals,coffee,food,shops,quests',
   )
   check(
     'filter labels are Russian',
-    MAP_FILTERS.map((f) => f.label).join(',') === 'Все,Кофе,Еда,Магазины',
+    MAP_FILTERS.map((f) => f.label).join(',') === 'Все,Скидки,Кофе,Еда,Магазины,Квесты',
   )
 
   const all = getPlacesByCategory('all')

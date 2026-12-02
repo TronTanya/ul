@@ -19,15 +19,20 @@ export function NotificationIndicator({
   return (
     <button
       type="button"
-      className={['ui-notify', className].filter(Boolean).join(' ')}
+      className={['ui-notify', showBadge ? 'ui-notify--ring' : '', className]
+        .filter(Boolean)
+        .join(' ')}
       aria-label={
         showBadge ? `${label}: ${count} новых` : label
       }
       onClick={onClick}
     >
-      <Icon name="notifications" tone="inactive" />
+      {/* key: при новом уведомлении иконка пересоздаётся и «звякает». */}
+      <span key={`icon-${count}`} className="ui-notify__icon">
+        <Icon name="notifications" tone="inactive" />
+      </span>
       {showBadge ? (
-        <span className="ui-notify__badge" aria-hidden="true">
+        <span key={`badge-${count}`} className="ui-notify__badge" aria-hidden="true">
           {count > 9 ? '9+' : count}
         </span>
       ) : null}

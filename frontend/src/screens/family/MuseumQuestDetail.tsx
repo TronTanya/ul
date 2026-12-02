@@ -269,7 +269,7 @@ export function MuseumQuestDetail({ onBack }: MuseumQuestDetailProps) {
         <p className="museum-quest__hint" role="status">
           <Icon name="info" size={16} className="museum-quest__hint-icon" />
           {selectionStatus === 'need-adult'
-            ? 'Добавьте взрослого — Алину'
+            ? 'Добавьте взрослого — Анну'
             : selectionStatus === 'need-child'
               ? 'Выберите хотя бы одного ребёнка'
               : 'Выберите взрослого и хотя бы одного ребёнка'}

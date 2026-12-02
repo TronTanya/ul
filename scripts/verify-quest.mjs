@@ -95,11 +95,11 @@ export async function run() {
   check('rule: adult + all children', areRequiredQuestMembers([ALINA_ID, NELLI_ID, ARTEM_ID, MIRA_ID]))
   check('rule: no adult', !areRequiredQuestMembers([NELLI_ID]))
   check('rule: unknown id rejected', !areRequiredQuestMembers([ALINA_ID, NELLI_ID, 'stranger']))
-  check('names: one', formatQuestMemberNames([ALINA_ID]) === 'Алина')
-  check('names: two', formatQuestMemberNames([ALINA_ID, MIRA_ID]) === 'Алина и Мира')
+  check('names: one', formatQuestMemberNames([ALINA_ID]) === 'Анна')
+  check('names: two', formatQuestMemberNames([ALINA_ID, MIRA_ID]) === 'Анна и Мира')
   check(
     'names: three',
-    formatQuestMemberNames([ALINA_ID, NELLI_ID, MIRA_ID]) === 'Алина, Нелли и Мира',
+    formatQuestMemberNames([ALINA_ID, NELLI_ID, MIRA_ID]) === 'Анна, Нелли и Мира',
   )
   setQuestMembers([])
 

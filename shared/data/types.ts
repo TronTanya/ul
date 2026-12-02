@@ -1,10 +1,16 @@
 /** Категории партнёрских точек на карте. */
-export type PlaceCategory = 'cafe' | 'bakery' | 'museum' | 'shop'
+export type PlaceCategory = 'cafe' | 'bakery' | 'museum' | 'shop' | 'theatre' | 'park'
 
 export type TerminalStatus = 'available' | 'unavailable' | 'maintenance'
 
 /** Программы, доступные у места. */
-export type ProgramId = 'coffee-stamps' | 'family-museum-quest' | 'discount-10'
+export type ProgramId =
+  | 'coffee-stamps'
+  | 'family-museum-quest'
+  | 'discount-10'
+  /** Семейные квесты с «Улыбкой Kids» (сервер семьи). */
+  | 'family-theatre-quest'
+  | 'family-park-quest'
 
 export type Place = {
   id: string
@@ -70,7 +76,7 @@ export type City = {
 }
 
 /** Фильтры вкладки «Карта»: Кофе / Еда / Магазины. */
-export type MapFilterId = 'all' | 'coffee' | 'food' | 'shops'
+export type MapFilterId = 'all' | 'deals' | 'coffee' | 'food' | 'shops' | 'quests'
 
 export type UserFix = {
   longitude: number

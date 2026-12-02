@@ -11,7 +11,9 @@ import {
   PLACE_CAFE_ID,
   PLACE_MUSEUM_ID,
   PLACE_SHOP_ID,
+  SHARED_QUEST_BADGE_IDS,
 } from '@shared/data/catalog'
+import { useKidsLink } from '../kidsLink/KidsLinkProvider'
 import type { Badge } from '@shared/data/types'
 import { Icon } from '../icons'
 import { Icon3D, type Icon3DName } from '../ui'
@@ -49,6 +51,15 @@ export function CollectionScreen() {
     levelInfo,
     streakInfo,
   } = useAppState()
+
+  const kidsLink = useKidsLink()
+  // Значки за совместные задания с ребёнком приходят из «Улыбки Kids».
+  const allEarned = [
+    ...earnedBadges,
+    ...kidsLink.earnedBadges.filter(
+      (kb) => !earnedBadges.some((b) => b.badgeId === kb.badgeId),
+    ),
+  ]
 
   const listRef = useRef<HTMLUListElement | null>(null)
   const savedScroll = useRef(0)
@@ -107,7 +118,7 @@ export function CollectionScreen() {
   ]
 
   const views: BadgeView[] = BADGES.map((badge) => {
-    const earned = earnedBadges.find((item) => item.badgeId === badge.id)
+    const earned = allEarned.find((item) => item.badgeId === badge.id)
     const isEarned = Boolean(earned)
     let progressLabel: string | null = null
     let ctaLabel = 'Подробнее'
@@ -120,6 +131,8 @@ export function CollectionScreen() {
       ctaLabel = 'Открыть карту'
     } else if (badge.id === BADGE_MUSEUM_TOGETHER_ID) {
       ctaLabel = 'К заданию'
+    } else if (SHARED_QUEST_BADGE_IDS.includes(badge.id)) {
+      ctaLabel = 'К совместным заданиям'
     } else if (badge.id === BADGE_WEEK_STREAK_ID) {
       progressLabel = `Серия: ${Math.min(streakInfo.current, STREAK_BADGE_DAYS)} из ${STREAK_BADGE_DAYS} дней`
       ctaLabel = 'К программе'
@@ -178,6 +191,13 @@ export function CollectionScreen() {
     }
     if (badge.id === BADGE_MUSEUM_TOGETHER_ID) {
       goToFamily({ focusQuest: true })
+      return
+    }
+    if (SHARED_QUEST_BADGE_IDS.includes(badge.id)) {
+      goToFamily()
+      window.setTimeout(() => {
+        document.getElementById('kids-quests')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      }, 350)
     }
   }
 

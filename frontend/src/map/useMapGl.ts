@@ -9,7 +9,7 @@ import {
 } from './config'
 import { loadMapGl } from './loadMapGl'
 import {
-  CATEGORY_MARKER_ICON,
+  markerIconFor,
   MARKER_ANCHOR,
   MARKER_HOVER_ANCHOR,
   MARKER_HOVER_SIZE,
@@ -265,7 +265,7 @@ export function useMapGl({
     markersRef.current = []
 
     for (const place of places) {
-      const icon = CATEGORY_MARKER_ICON[place.category]
+      const icon = markerIconFor(place)
       const selected = place.id === selectedPlaceId
       const marker = new api.Marker(map, {
         coordinates: toMapGlLngLat(place),

@@ -35,24 +35,41 @@ export const CATEGORY_LABEL: Record<PlaceCategory, string> = {
   bakery: 'Кофейня',
   museum: 'Музей',
   shop: 'Магазин',
+  theatre: 'Театр',
+  park: 'Парк',
 }
 
 export const MAP_FILTERS: ReadonlyArray<{ id: MapFilterId; label: string }> = [
   { id: 'all', label: 'Все' },
+  { id: 'deals', label: 'Скидки' },
   { id: 'coffee', label: 'Кофе' },
   { id: 'food', label: 'Еда' },
   { id: 'shops', label: 'Магазины' },
+  { id: 'quests', label: 'Квесты' },
 ]
 
 export const PLACE_CAFE_ID = 'place-cafe-ulybka'
 export const PLACE_BAKERY_ID = 'place-bakery-bodry'
 export const PLACE_MUSEUM_ID = 'place-museum-history'
 export const PLACE_SHOP_ID = 'place-shop-sever'
+export const PLACE_THEATRE_ID = 'place-theatre-pushkin'
+export const PLACE_PARK_ID = 'place-park-pkio'
+
+/** Программы семейных квестов: места с такими программами — квестовые точки. */
+export const FAMILY_QUEST_PROGRAMS = [
+  'family-museum-quest',
+  'family-theatre-quest',
+  'family-park-quest',
+] as const
 
 export const BADGE_MUSEUM_TOGETHER_ID = 'badge-museum-together'
 export const BADGE_FIRST_SIP_ID = 'badge-first-sip'
 export const BADGE_DISTRICT_EXPERT_ID = 'badge-district-expert'
 export const BADGE_WEEK_STREAK_ID = 'badge-week-streak'
+/** Значки за совместные задания с ребёнком из «Улыбки Kids». */
+export const BADGE_THEATRE_TOGETHER_ID = 'badge-theatre-together'
+export const BADGE_PARK_TOGETHER_ID = 'badge-park-together'
+export const BADGE_FAMILY_TEAM_ID = 'badge-family-team'
 /** Порог уникальных мест для «Знатока района». */
 export const DISTRICT_EXPERT_REQUIRED = 3
 
@@ -134,6 +151,44 @@ export const PLACES: readonly Place[] = [
     requiresSmilePayment: true,
     isDemo: false,
   },
+  {
+    id: PLACE_THEATRE_ID,
+    title: 'Русский драматический театр им. А. С. Пушкина',
+    category: 'theatre',
+    district: 'Центр',
+    address: 'пр. Ленина, 21, Якутск',
+    cityId: 'yakutsk',
+    longitude: 129.73546,
+    latitude: 62.02848,
+    photoSrc: '/places/theatre.svg',
+    photoAlt: 'Театр им. Пушкина',
+    terminalStatus: 'available',
+    programIds: ['family-theatre-quest'],
+    offerLabel: 'Квест',
+    offerTerms:
+      'Семейный квест «Вместе в театр»: сходите на спектакль вдвоём с ребёнком, каждый отмечает свою часть в приложении.',
+    requiresSmilePayment: false,
+    isDemo: false,
+  },
+  {
+    id: PLACE_PARK_ID,
+    title: 'Парк культуры и отдыха',
+    category: 'park',
+    district: 'Центр',
+    address: 'ул. Лермонтова, 64/2, Якутск',
+    cityId: 'yakutsk',
+    longitude: 129.71334,
+    latitude: 62.03513,
+    photoSrc: '/places/park.svg',
+    photoAlt: 'Парк культуры и отдыха',
+    terminalStatus: 'available',
+    programIds: ['family-park-quest'],
+    offerLabel: 'Квест',
+    offerTerms:
+      'Семейный квест «Вместе в парк»: прогуляйтесь вместе и найдите три разных дерева — бонусы получит ребёнок.',
+    requiresSmilePayment: false,
+    isDemo: false,
+  },
 ] as const
 
 export const COFFEE_PROGRAM: CoffeeProgram = {
@@ -189,7 +244,45 @@ export const BADGES: readonly Badge[] = [
     questId: null,
     imageSrc: '/badges/week-streak.svg',
   },
+  {
+    id: BADGE_THEATRE_TOGETHER_ID,
+    title: 'Вместе в театр',
+    condition:
+      'Совместное задание «Вместе в театр» с ребёнком в «Улыбке Kids»: каждый отметил свою часть.',
+    questId: null,
+    imageSrc: '/badges/theatre-together.svg',
+  },
+  {
+    id: BADGE_PARK_TOGETHER_ID,
+    title: 'Вместе в парк',
+    condition:
+      'Совместное задание «Вместе в парк» с ребёнком в «Улыбке Kids»: каждый отметил свою часть.',
+    questId: null,
+    imageSrc: '/badges/park-together.svg',
+  },
+  {
+    id: BADGE_FAMILY_TEAM_ID,
+    title: 'Семейная команда',
+    condition:
+      'Первое выполненное совместное задание с ребёнком в «Улыбке Kids».',
+    questId: null,
+    imageSrc: '/badges/family-team.svg',
+  },
 ] as const
+
+/** Значок за совместное задание «Улыбки Kids» (по шаблону задания). */
+export const SHARED_QUEST_BADGE: Readonly<Record<string, string>> = {
+  'museum-together': BADGE_MUSEUM_TOGETHER_ID,
+  'theatre-together': BADGE_THEATRE_TOGETHER_ID,
+  'park-together': BADGE_PARK_TOGETHER_ID,
+}
+
+/** Значки, которые выдаются за совместные задания с ребёнком. */
+export const SHARED_QUEST_BADGE_IDS: readonly string[] = [
+  BADGE_THEATRE_TOGETHER_ID,
+  BADGE_PARK_TOGETHER_ID,
+  BADGE_FAMILY_TEAM_ID,
+]
 
 export function getCityById(cityId: string): City | undefined {
   return CITIES.find((city) => city.id === cityId)
@@ -207,6 +300,8 @@ export function placeMatchesFilter(
   if (filter === 'coffee') return place.category === 'bakery'
   if (filter === 'food') return place.category === 'cafe'
   if (filter === 'shops') return place.category === 'shop'
+  if (filter === 'quests') return isQuestPlace(place)
+  if (filter === 'deals') return isDiscountPlace(place)
   return false
 }
 
@@ -259,10 +354,22 @@ export function toMapGlLngLat(place: Place): [number, number] {
   return [place.longitude, place.latitude]
 }
 
+/** Партнёр со скидкой при оплате улыбкой. */
+export function isDiscountPlace(place: Place): boolean {
+  return place.programIds.includes('discount-10')
+}
+
+/** Место, где проходит семейный квест (музей, театр, парк). */
+export function isQuestPlace(place: Place): boolean {
+  return place.programIds.some((id) =>
+    (FAMILY_QUEST_PROGRAMS as readonly string[]).includes(id),
+  )
+}
+
 export function getPlaceDetailAction(
   place: Place,
 ): 'coffee' | 'family' | 'offer' {
   if (place.programIds.includes('coffee-stamps')) return 'coffee'
-  if (place.programIds.includes('family-museum-quest')) return 'family'
+  if (isQuestPlace(place)) return 'family'
   return 'offer'
 }

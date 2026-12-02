@@ -18,7 +18,7 @@ export type DemoParticipant = {
   bio: string
 }
 
-/** Взрослый для квеста «Вместе в музей» (не в списке детей семьи). */
+/** Взрослый для квеста «Вместе в музей» (не в списке детей семьи) — Анна, владелец Сбер ID. */
 export const ALINA_ID = 'participant-adult'
 
 export const NELLI_ID = 'participant-member'
@@ -58,10 +58,10 @@ export const FAMILY_CHILDREN: readonly DemoParticipant[] = [
 
 const ALINA: DemoParticipant = {
   id: ALINA_ID,
-  name: 'Алина',
+  name: 'Анна',
   role: 'Взрослый',
   avatarSrc: '/places/alina.svg',
-  avatarAlt: 'Аватар участника Алина',
+  avatarAlt: 'Аватар участника Анна',
   bio: 'Взрослый участник семьи. Управляет настройками доступа.',
 }
 
@@ -263,3 +263,14 @@ export function formatRelativeMinutes(iso: string, now = Date.now()): string {
   if (hours === 1) return 'Обновлено 1 ч назад'
   return `Обновлено ${hours} ч назад`
 }
+
+/**
+ * Ребёнок из семьи в Сбер ID, который пользуется «Улыбкой Kids».
+ * Вход через Сбер ID имитирован: после входа взрослого Алина сразу
+ * видна в семье, а общие квесты идут через сервер «Улыбки Kids».
+ */
+export const KIDS_APP_CHILD = {
+  name: 'Алина',
+  ageYears: 14,
+  avatarSrc: '/places/alina-kid.svg',
+} as const

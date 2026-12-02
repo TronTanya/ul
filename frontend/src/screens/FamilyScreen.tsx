@@ -18,6 +18,7 @@ import { NotificationsDetail } from './family/NotificationsDetail'
 import { ParticipantDetail } from './family/ParticipantDetail'
 import { PhoneLocationDetail } from './family/PhoneLocationDetail'
 import { PurchaseDetail } from './family/PurchaseDetail'
+import { KidsChildRow, KidsQuestCards } from '../kidsLink/KidsLinkSection'
 import './FamilyScreen.css'
 import './family/FamilyDetailShell.css'
 import './family/PhoneMiniMap.css'
@@ -113,6 +114,7 @@ export function FamilyScreen() {
       </header>
 
       <div className="family-screen__members motion-stagger" role="list">
+        <KidsChildRow />
         {FAMILY_CHILDREN.map((child) => {
           const age = formatChildAge(child.ageYears)
           return (
@@ -191,6 +193,8 @@ export function FamilyScreen() {
           </Button>
         </div>
       </article>
+
+      <KidsQuestCards />
 
       {lastMessage ? (
         <p className="family-screen__status" role="status" aria-live="polite">

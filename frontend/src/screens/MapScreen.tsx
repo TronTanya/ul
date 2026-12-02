@@ -266,7 +266,12 @@ export function MapScreen() {
     }
     if (action === 'family') {
       // Возврат в тот же квест; выбор участников живёт в session-модуле.
-      goToFamily({ focusQuest: true })
+      if (place.programIds.includes('family-museum-quest')) {
+        goToFamily({ focusQuest: true })
+      } else {
+        // Театр и парк — квесты с «Улыбкой Kids» в разделе «Семья».
+        goToFamily()
+      }
     }
   }
 
