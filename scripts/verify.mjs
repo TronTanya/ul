@@ -3,7 +3,7 @@
  * Без рекурсивных spawn: все сценарии импортируются и выполняются здесь.
  *
  * Запуск: npm run verify
- *   = node --import ./scripts/register-ts.mjs --experimental-strip-types scripts/verify.mjs
+ *   = node --import ./backend/loader/register.mjs --experimental-strip-types scripts/verify.mjs
  */
 
 import { installTestEnv, resetTestStorage } from './lib/test-env.mjs'
@@ -18,6 +18,7 @@ const scenarios = [
   { id: 'family-location', file: './verify-family-location.mjs' },
   { id: 'map-list', file: './verify-map-list.mjs' },
   { id: 'map-links', file: './verify-map-links.mjs' },
+  { id: 'server', file: './verify-server.mjs' },
 ]
 
 const passed = []

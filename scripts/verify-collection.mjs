@@ -15,25 +15,25 @@ import {
   PLACE_BAKERY_ID,
   PLACE_CAFE_ID,
   PLACE_MUSEUM_ID,
-} from '../src/data/catalog.ts'
-import { QUEST_DEMO_MEMBERS } from '../src/data/family.ts'
+} from '../shared/data/catalog.ts'
+import { QUEST_DEMO_MEMBERS } from '../shared/data/family.ts'
 import {
   applyCoffeePayment,
   applyCoffeeRedemption,
   applyDemoPreset4of6,
   createInitialProgress,
   getReadyCoffeeCoupon,
-} from '../src/state/coffeeLogic.ts'
-import { getDistrictVisitedCount } from '../src/state/districtLogic.ts'
+} from '../shared/state/coffeeLogic.ts'
+import { getDistrictVisitedCount } from '../shared/state/districtLogic.ts'
 import {
   completeDemoMuseumVisit,
   hasBadge,
-} from '../src/state/questLogic.ts'
+} from '../shared/state/questLogic.ts'
 import {
   clearProgressStorage,
   loadProgress,
   saveProgress,
-} from '../src/state/progressStorage.ts'
+} from '../frontend/src/state/progressStorage.ts'
 
 function pay(state, overrides) {
   return applyCoffeePayment(state, {

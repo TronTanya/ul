@@ -15,15 +15,15 @@ const PLACE_BAKERY = 'place-bakery-bodry'
 const PLACE_MUSEUM = 'place-museum-history'
 
 export async function run() {
-  const home = read('src/screens/HomeScreen.tsx')
-  const map = read('src/screens/MapScreen.tsx')
-  const family = read('src/screens/FamilyScreen.tsx')
-  const quest = read('src/screens/family/MuseumQuestDetail.tsx')
-  const catalog = read('src/data/catalog.ts')
-  const teaser = read('src/components/MapTeaserCard.tsx')
-  const nav = read('src/state/AppNavContext.tsx')
-  const selection = read('src/state/questVisitSelection.ts')
-  const placeCard = read('src/components/PlaceCard.tsx')
+  const home = read('frontend/src/screens/HomeScreen.tsx')
+  const map = read('frontend/src/screens/MapScreen.tsx')
+  const family = read('frontend/src/screens/FamilyScreen.tsx')
+  const quest = read('frontend/src/screens/family/MuseumQuestDetail.tsx')
+  const catalog = read('shared/data/catalog.ts')
+  const teaser = read('frontend/src/components/MapTeaserCard.tsx')
+  const nav = read('frontend/src/state/AppNavContext.tsx')
+  const selection = read('shared/state/questVisitSelection.ts')
+  const placeCard = read('frontend/src/components/PlaceCard.tsx')
 
   assert.match(home, /goToMap/)
   assert.match(teaser, /Открыть карту/)
@@ -35,7 +35,8 @@ export async function run() {
     /goToMap\(FAMILY_QUEST\.placeId,\s*\{\s*returnToQuest:\s*true\s*\}\)/,
   )
   assert.match(quest, /Показать на карте/)
-  assert.match(quest, /Выберите Алину и Нелли/)
+  assert.match(quest, /Выберите взрослого и хотя бы одного ребёнка/)
+  assert.match(quest, /QUEST_CANDIDATE_MEMBERS/)
   assert.match(quest, /completeMuseumQuestVisit/)
   assert.match(quest, /setActiveTab\('collection'\)/)
 
@@ -60,7 +61,7 @@ export async function run() {
 
   assert.match(selection, /переживает уход на «Карту»/)
   assert.match(selection, /toggleQuestMember/)
-  assert.match(selection, /bothQuestMembersSelected/)
+  assert.match(selection, /questMembersReady/)
 
   assert.match(catalog, new RegExp(PLACE_CAFE))
   assert.match(catalog, new RegExp(PLACE_BAKERY))

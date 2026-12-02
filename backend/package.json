@@ -1,0 +1,13 @@
+{
+  "name": "ulybka-backend",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "API «Улыбки»: Node + SQLite (node:sqlite), без npm-зависимостей",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node --import ./loader/register.mjs --experimental-strip-types index.mjs"
+  }
+}

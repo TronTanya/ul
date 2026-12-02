@@ -1,0 +1,81 @@
+.ui-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  border: 1px solid transparent;
+  font-family: var(--font-ui);
+  font-size: var(--text-body);
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    transform var(--motion-fast) var(--ease-out),
+    background-color var(--motion-fast) var(--ease-out),
+    box-shadow var(--motion-fast) var(--ease-out),
+    color var(--motion-fast) var(--ease-out);
+}
+
+.ui-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.ui-btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.ui-btn--full {
+  width: 100%;
+}
+
+.ui-btn--primary {
+  min-height: var(--button-height);
+  padding: 0 var(--space-2_5);
+  border-radius: var(--radius-button);
+  /* Макет: Button/primary — #0F7A2A, тень 0 6 16 rgba(16,127,43,.28). */
+  background: #0f7a2a;
+  color: var(--white);
+  box-shadow: 0 6px 16px rgba(16, 127, 43, 0.28);
+}
+
+.ui-btn--primary:hover:not(:disabled),
+.ui-btn--primary:active:not(:disabled) {
+  background: #0b6b24;
+}
+
+.ui-btn--secondary {
+  min-height: var(--button-height);
+  padding: 0 var(--space-2_5);
+  border-radius: var(--radius-button);
+  /* Макет: белая кнопка с зелёной обводкой. */
+  border: 1.5px solid #0f7a2a;
+  background: var(--white);
+  color: #0f7a2a;
+}
+
+.ui-btn--secondary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--brand-green) 16%, var(--white));
+}
+
+.ui-btn--tertiary {
+  min-height: var(--touch-min);
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--brand-green);
+  justify-content: flex-start;
+}
+
+.ui-btn--tertiary:hover:not(:disabled) {
+  color: var(--green-dark);
+}
+
+.ui-btn__label {
+  min-width: 0;
+}
+
+.ui-btn__arrow {
+  color: currentColor;
+}

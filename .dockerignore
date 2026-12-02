@@ -1,0 +1,13 @@
+**/node_modules
+frontend/dist
+frontend/android
+frontend/ios
+backend/data
+.git
+.verify
+**/.env
+**/.env.local
+**/*.local
+docs
+presentation
+scripts

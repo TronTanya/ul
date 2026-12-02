@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160" role="img" aria-label="">
+  <!-- Алина, взрослая: каре до плеч, серьги, зелёный кардиган поверх белой блузки -->
+  <defs>
+    <clipPath id="alina-clip"><circle cx="80" cy="80" r="80"/></clipPath>
+  </defs>
+  <circle cx="80" cy="80" r="80" fill="#e5f6ec"/>
+  <g clip-path="url(#alina-clip)">
+    <!-- волосы сзади (до плеч) -->
+    <path d="M48 64c-6 22-6 40 0 54 10 6 54 6 64 0 6-14 6-32 0-54z" fill="#3d2a20"/>
+    <!-- блузка и кардиган -->
+    <path d="M24 172c0-40 24-56 56-56s56 16 56 56z" fill="#1f9a57"/>
+    <path d="M64 118l16 30 16-30c-5-2-10-3-16-3s-11 1-16 3z" fill="#fff"/>
+    <path d="M64 118l16 30M96 118l-16 30" stroke="#157445" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="86" cy="150" r="2.4" fill="#157445"/>
+    <!-- шея -->
+    <rect x="72" y="92" width="16" height="26" rx="7" fill="#e3b08c"/>
+    <!-- уши, серьги и голова -->
+    <circle cx="54" cy="72" r="6" fill="#eec0a0"/>
+    <circle cx="106" cy="72" r="6" fill="#eec0a0"/>
+    <circle cx="54" cy="81" r="2.6" fill="#faec00"/>
+    <circle cx="106" cy="81" r="2.6" fill="#faec00"/>
+    <ellipse cx="80" cy="68" rx="26" ry="29" fill="#f3cdb0"/>
+    <!-- волосы спереди: пробор и прядь -->
+    <path d="M52 74c-5-28 8-42 28-42s33 14 28 42c-2-14-8-24-18-28-8 10-22 16-38 28z" fill="#4b3326"/>
+    <path d="M80 34c-4 6-6 10-6 14" fill="none" stroke="#654434" stroke-width="2.2" stroke-linecap="round"/>
+    <!-- лицо -->
+    <path d="M62 63q5-3 10-1" fill="none" stroke="#3d2a20" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M88 62q5-2 10 1" fill="none" stroke="#3d2a20" stroke-width="2.2" stroke-linecap="round"/>
+    <ellipse cx="68" cy="72" rx="3.1" ry="3.6" fill="#2a2522"/>
+    <ellipse cx="92" cy="72" rx="3.1" ry="3.6" fill="#2a2522"/>
+    <circle cx="69.1" cy="70.7" r="1.1" fill="#fff"/>
+    <circle cx="93.1" cy="70.7" r="1.1" fill="#fff"/>
+    <path d="M64.5 68.5l-2-2M95.5 68.5l2-2" stroke="#2a2522" stroke-width="1.6" stroke-linecap="round"/>
+    <ellipse cx="62" cy="82" rx="4.6" ry="2.6" fill="#ee8f88" opacity="0.45"/>
+    <ellipse cx="98" cy="82" rx="4.6" ry="2.6" fill="#ee8f88" opacity="0.45"/>
+    <path d="M72 84q8 8 16 0z" fill="#c24d57"/>
+    <path d="M74.5 85.3q5.5 2.2 11 0" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+</svg>

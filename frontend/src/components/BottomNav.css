@@ -1,0 +1,113 @@
+.bottom-nav {
+  --nav-pad: 8px;
+  --nav-gap: 0px;
+  --nav-col: calc((100% - 2 * var(--nav-pad) - 3 * var(--nav-gap)) / 4);
+  position: sticky;
+  bottom: 0;
+  z-index: 20;
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--nav-gap);
+  margin: 0;
+  /* Макет: панель 83px во всю ширину, разделитель сверху, место под home indicator. */
+  padding: 6px var(--nav-pad) calc(6px + max(var(--safe-bottom), 14px));
+  background: color-mix(in srgb, var(--white) 94%, transparent);
+  border-top: 1px solid color-mix(in srgb, var(--graphite) 10%, transparent);
+  box-shadow: 0 -8px 20px rgba(36, 47, 55, 0.06);
+  backdrop-filter: blur(18px) saturate(1.25);
+  -webkit-backdrop-filter: blur(18px) saturate(1.25);
+}
+
+/* «Таблетка» 60×30 под иконкой активной вкладки — перетекает между вкладками. */
+.bottom-nav__pill {
+  position: absolute;
+  top: 6px;
+  left: calc(
+    var(--nav-pad) + var(--nav-index, 0) * (var(--nav-col) + var(--nav-gap)) +
+      (var(--nav-col) - 60px) / 2
+  );
+  width: 60px;
+  height: 30px;
+  border-radius: 999px;
+  background: #e6f4e8;
+  transition: left 520ms var(--ease-bounce);
+  pointer-events: none;
+}
+
+.bottom-nav__item {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  min-height: 52px;
+  padding: 3px 2px 0;
+  justify-content: flex-start;
+  border: none;
+  border-radius: 16px;
+  background: transparent;
+  color: var(--text-muted);
+  transition:
+    color var(--motion-nav) var(--ease-out),
+    background-color var(--motion-nav) var(--ease-out),
+    transform var(--motion-fast) var(--ease-out);
+}
+
+.bottom-nav__item:active {
+  transform: scale(0.94);
+}
+
+.bottom-nav__item.is-active {
+  color: var(--green-dark);
+}
+
+.bottom-nav__icon {
+  width: 24px;
+  height: 24px;
+  transition: transform var(--motion-nav) var(--ease-spring);
+}
+
+.bottom-nav__item.is-active .bottom-nav__icon {
+  transform: scale(1.04);
+  animation: nav-icon-bounce 520ms var(--ease-out) both;
+}
+
+.bottom-nav__label {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: var(--font-ui);
+  font-size: var(--text-nav);
+  font-weight: 500;
+  line-height: var(--leading-nav);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  color: inherit;
+}
+
+.bottom-nav__item.is-active .bottom-nav__label {
+  color: var(--green-dark);
+  font-weight: 500;
+}
+
+@media (max-width: 340px) {
+  .bottom-nav {
+    --nav-pad: 4px;
+  }
+
+  .bottom-nav__label {
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bottom-nav__pill,
+  .bottom-nav__item.is-active .bottom-nav__icon {
+    animation: none;
+    transition: none;
+  }
+}

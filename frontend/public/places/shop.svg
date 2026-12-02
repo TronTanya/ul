@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-label="">
+  <!-- Магазин «Северная полка»: витрина с полками продуктов, корзинка у входа -->
+  <defs>
+    <linearGradient id="s-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#dbeaf3"/>
+      <stop offset="100%" stop-color="#f2f3ee"/>
+    </linearGradient>
+    <linearGradient id="s-glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f6fbf8"/>
+      <stop offset="100%" stop-color="#e1efe7"/>
+    </linearGradient>
+    <clipPath id="s-win"><rect x="168" y="196" width="214" height="90" rx="6"/></clipPath>
+  </defs>
+  <rect width="640" height="360" fill="url(#s-sky)"/>
+  <g fill="#c8d9df" opacity="0.8">
+    <rect x="0" y="180" width="80" height="120"/>
+    <rect x="70" y="205" width="70" height="95"/>
+    <rect x="505" y="195" width="65" height="105"/>
+    <rect x="565" y="170" width="75" height="130"/>
+  </g>
+  <path d="M0 294c100-8 200-6 320-4s230 4 320-2v72H0z" fill="#fdfefd"/>
+  <path d="M0 294c100-8 200-6 320-4s230 4 320-2" fill="none" stroke="#dfeae5" stroke-width="3"/>
+
+  <!-- здание -->
+  <rect x="140" y="108" width="360" height="186" fill="#eef3f0"/>
+  <rect x="136" y="102" width="368" height="10" rx="4" fill="#d3ded8"/>
+  <path d="M136 104q22-12 44-2t46-2 46 2 46-2 46 2 46-2 46 2 46-2" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- вывеска -->
+  <rect x="178" y="124" width="284" height="44" rx="12" fill="#157445"/>
+  <g transform="translate(206 146)">
+    <path d="M-12-4h24l-3 14h-18z" fill="#faec00"/>
+    <path d="M-7-4l4-9M7-4l-4-9" stroke="#faec00" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M-5 0v6M0 0v6M5 0v6" stroke="#157445" stroke-width="1.8" stroke-linecap="round"/>
+  </g>
+  <text x="228" y="152" font-family="-apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="19" font-weight="700" fill="#fff">Северная полка</text>
+  <path d="M168 184h304" stroke="#1f9a57" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- витрина с полками -->
+  <rect x="168" y="196" width="214" height="90" rx="6" fill="url(#s-glass)"/>
+  <g clip-path="url(#s-win)">
+    <g fill="#c9b39a">
+      <rect x="168" y="224" width="214" height="4"/>
+      <rect x="168" y="254" width="214" height="4"/>
+      <rect x="168" y="282" width="214" height="4"/>
+    </g>
+    <!-- верхняя полка: банки и пачки -->
+    <rect x="180" y="206" width="14" height="18" rx="3" fill="#e2534a"/>
+    <rect x="198" y="210" width="14" height="14" rx="3" fill="#f5b800"/>
+    <rect x="216" y="204" width="12" height="20" rx="2" fill="#4aa3df"/>
+    <rect x="232" y="208" width="18" height="16" rx="3" fill="#1f9a57"/>
+    <rect x="254" y="206" width="14" height="18" rx="3" fill="#ff7aa8"/>
+    <rect x="272" y="210" width="14" height="14" rx="3" fill="#f5b800"/>
+    <rect x="290" y="204" width="12" height="20" rx="2" fill="#e2534a"/>
+    <rect x="306" y="208" width="18" height="16" rx="3" fill="#4aa3df"/>
+    <rect x="328" y="206" width="14" height="18" rx="3" fill="#1f9a57"/>
+    <rect x="346" y="210" width="14" height="14" rx="3" fill="#ff9f43"/>
+    <!-- средняя полка: фрукты и бутылки -->
+    <circle cx="186" cy="246" r="7" fill="#e2534a"/><circle cx="198" cy="246" r="7" fill="#f04f45"/>
+    <circle cx="214" cy="246" r="7" fill="#f5b800"/><circle cx="226" cy="246" r="7" fill="#ffc933"/>
+    <path d="M244 254v-16a5 5 0 0 1 4-5v-5h6v5a5 5 0 0 1 4 5v16z" fill="#7cc8e8"/>
+    <path d="M264 254v-16a5 5 0 0 1 4-5v-5h6v5a5 5 0 0 1 4 5v16z" fill="#a5dbb9"/>
+    <circle cx="296" cy="246" r="7" fill="#57b26b"/><circle cx="308" cy="246" r="7" fill="#6cc17e"/>
+    <rect x="322" y="236" width="20" height="18" rx="4" fill="#fff" stroke="#d9e5de"/>
+    <rect x="346" y="238" width="20" height="16" rx="4" fill="#f6e3c8"/>
+    <!-- нижняя полка: хлеб и коробки -->
+    <ellipse cx="194" cy="276" rx="16" ry="7" fill="#d9a35c"/>
+    <path d="M184 274l4-4M192 274l4-4M200 274l4-4" stroke="#b97f3a" stroke-width="2" stroke-linecap="round"/>
+    <rect x="218" y="264" width="24" height="18" rx="3" fill="#4aa3df"/>
+    <rect x="246" y="266" width="24" height="16" rx="3" fill="#f5b800"/>
+    <ellipse cx="292" cy="276" rx="14" ry="7" fill="#e3b06b"/>
+    <rect x="312" y="264" width="24" height="18" rx="3" fill="#1f9a57"/>
+    <rect x="340" y="266" width="28" height="16" rx="3" fill="#e2534a"/>
+  </g>
+  <rect x="168" y="196" width="214" height="90" rx="6" fill="none" stroke="#157445" stroke-width="5"/>
+  <path d="M190 202l40 0M190 208l20 0" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+
+  <!-- дверь -->
+  <rect x="398" y="196" width="80" height="98" rx="5" fill="#157445"/>
+  <rect x="408" y="206" width="60" height="70" rx="4" fill="url(#s-glass)"/>
+  <path d="M438 206v70" stroke="#157445" stroke-width="3"/>
+  <rect x="430" y="236" width="4" height="16" rx="2" fill="#faec00"/>
+  <rect x="442" y="236" width="4" height="16" rx="2" fill="#faec00"/>
+
+  <!-- корзинка у входа -->
+  <g transform="translate(530 300)">
+    <ellipse cx="0" cy="2" rx="28" ry="5" fill="#cfdcd5" opacity="0.7"/>
+    <path d="M-24-28h48l-6 28h-36z" fill="#1f9a57"/>
+    <path d="M-16-28v26M-6-28v28M6-28v28M16-28v26" stroke="#157445" stroke-width="2"/>
+    <path d="M-14-28q14-24 28 0" fill="none" stroke="#157445" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="-8" cy="-34" r="7" fill="#e2534a"/>
+    <path d="M2-30v-14h10v14z" fill="#f5b800"/>
+    <path d="M-28-28h56" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- ель -->
+  <g transform="translate(96 298)">
+    <rect x="-5" y="-16" width="10" height="16" fill="#7b5a43"/>
+    <path d="M0-104l-30 48h12l-22 36h80l-22-36h12z" fill="#2f7a55"/>
+    <path d="M0-104l-12 20 7-2-5 10 10-3 10 3-5-10 7 2zM-18-56l-10 16 9-3 9 5 10-5 10 5 9-5 9 3-10-16z" fill="#fff"/>
+  </g>
+
+  <g fill="#fff">
+    <circle cx="40" cy="60" r="3"/><circle cx="110" cy="120" r="2.2"/><circle cx="540" cy="70" r="2.6"/>
+    <circle cx="610" cy="130" r="2.2"/><circle cx="70" cy="30" r="2"/><circle cx="580" cy="40" r="2"/>
+  </g>
+</svg>

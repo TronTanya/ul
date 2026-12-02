@@ -1,0 +1,27 @@
+.icon-3d {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 32%;
+  background: #e6f4e8;
+}
+
+.icon-3d--blue {
+  background: #e3f2fb;
+}
+
+.icon-3d--yellow {
+  background: #fdf9cc;
+}
+
+.icon-3d--mint {
+  background: #ddf8ef;
+}
+
+.icon-3d__img {
+  display: block;
+  width: 72%;
+  height: 72%;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 2px color-mix(in srgb, var(--graphite) 14%, transparent));
+}

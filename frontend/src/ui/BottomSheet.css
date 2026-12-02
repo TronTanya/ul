@@ -1,0 +1,110 @@
+.ui-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.ui-sheet__backdrop {
+  position: absolute;
+  inset: 0;
+  border: none;
+  background: color-mix(in srgb, var(--black) 28%, transparent);
+  cursor: pointer;
+  animation: fade-in var(--motion-fast) var(--ease-out) both;
+}
+
+.ui-sheet__panel {
+  position: relative;
+  z-index: 1;
+  width: min(100%, var(--app-max));
+  max-height: min(78vh, 640px);
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-2) var(--pad-x) calc(var(--space-2) + var(--safe-bottom));
+  border-radius: var(--radius-card-lg) var(--radius-card-lg) 0 0;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-bottom: none;
+  box-shadow: 0 -12px 40px color-mix(in srgb, var(--graphite) 12%, transparent);
+  animation: sheet-up var(--motion-sheet) var(--ease-ios) backwards;
+  will-change: transform;
+}
+
+.ui-sheet.is-closing .ui-sheet__panel {
+  animation: sheet-down 260ms var(--ease-ios) forwards;
+}
+
+.ui-sheet.is-closing .ui-sheet__backdrop {
+  animation: backdrop-out 260ms var(--ease-out) forwards;
+}
+
+.ui-sheet__grab {
+  display: grid;
+  place-items: center;
+  margin: calc(-1 * var(--space-1)) calc(-1 * var(--pad-x)) var(--space-1);
+  padding: 4px 0 6px;
+  cursor: grab;
+  touch-action: none;
+}
+
+.ui-sheet__handle {
+  width: 40px;
+  height: 4px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--graphite) 22%, transparent);
+}
+
+.ui-sheet__header {
+  touch-action: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-sheet__panel,
+  .ui-sheet__backdrop,
+  .ui-sheet.is-closing .ui-sheet__panel,
+  .ui-sheet.is-closing .ui-sheet__backdrop {
+    animation: none;
+  }
+}
+
+.ui-sheet__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap-related);
+  margin-bottom: var(--space-2);
+}
+
+.ui-sheet__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-section);
+  font-weight: 700;
+  line-height: var(--leading-section);
+  letter-spacing: var(--tracking-section);
+}
+
+.ui-sheet__close {
+  display: grid;
+  place-items: center;
+  width: var(--touch-min);
+  height: var(--touch-min);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--graphite);
+  font-size: 22px;
+  line-height: 1;
+}
+
+.ui-sheet__body {
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.ui-sheet__footer {
+  margin-top: var(--space-2);
+}

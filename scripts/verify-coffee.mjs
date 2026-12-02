@@ -1,7 +1,7 @@
 /**
  * «Мой кофе» — реальные coffeeLogic + saveProgress/loadProgress.
  * Запуск: через npm run verify или
- *   node --import ./scripts/register-ts.mjs --experimental-strip-types scripts/verify-coffee.mjs
+ *   node --import ./backend/loader/register.mjs --experimental-strip-types scripts/verify-coffee.mjs
  */
 
 import assert from 'node:assert/strict'
@@ -13,7 +13,7 @@ import {
   PLACE_BAKERY_ID,
   PLACE_CAFE_ID,
   BADGE_FIRST_SIP_ID,
-} from '../src/data/catalog.ts'
+} from '../shared/data/catalog.ts'
 import {
   DEMO_PRESET_STAMPS,
   applyCoffeePayment,
@@ -23,13 +23,13 @@ import {
   createInitialProgress,
   getCoffeeProgressLabel,
   getReadyCoffeeCoupon,
-} from '../src/state/coffeeLogic.ts'
-import { hasBadge } from '../src/state/questLogic.ts'
+} from '../shared/state/coffeeLogic.ts'
+import { hasBadge } from '../shared/state/questLogic.ts'
 import {
   clearProgressStorage,
   loadProgress,
   saveProgress,
-} from '../src/state/progressStorage.ts'
+} from '../frontend/src/state/progressStorage.ts'
 
 function pay(state, overrides) {
   return applyCoffeePayment(state, {

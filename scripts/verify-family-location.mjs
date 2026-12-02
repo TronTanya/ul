@@ -7,8 +7,8 @@ import { installTestEnv, resetTestStorage } from './lib/test-env.mjs'
 
 installTestEnv()
 
-import { STORAGE_KEY as PROGRESS_KEY } from '../src/data/catalog.ts'
-import { NELLI_ID } from '../src/data/family.ts'
+import { STORAGE_KEY as PROGRESS_KEY } from '../shared/data/catalog.ts'
+import { NELLI_ID } from '../shared/data/family.ts'
 import {
   FAMILY_LOCATION_STORAGE_KEY,
   STALE_THRESHOLD_MS,
@@ -17,11 +17,11 @@ import {
   createStaleDemoSnapshot,
   getPhoneLocationViewState,
   simulateDemoPhoneRefresh,
-} from '../src/state/familyLocation.ts'
+} from '../frontend/src/state/familyLocation.ts'
 import {
   loadFamilyLocation,
   saveFamilyLocation,
-} from '../src/state/familyLocationStorage.ts'
+} from '../frontend/src/state/familyLocationStorage.ts'
 
 export async function run() {
   resetTestStorage()

@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-label="">
+  <!-- Музей истории Якутии: зимний фасад с колоннами, семья у входа -->
+  <defs>
+    <linearGradient id="m-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d6ece2"/>
+      <stop offset="100%" stop-color="#f3f1ea"/>
+    </linearGradient>
+    <linearGradient id="m-wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fbf8f1"/>
+      <stop offset="100%" stop-color="#efe8da"/>
+    </linearGradient>
+    <linearGradient id="m-window" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffe3a3"/>
+      <stop offset="100%" stop-color="#f4b85c"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#m-sky)"/>
+  <circle cx="548" cy="70" r="30" fill="#fff4c7" opacity="0.9"/>
+  <!-- дальний город -->
+  <g fill="#c7ddd2" opacity="0.8">
+    <rect x="0" y="190" width="70" height="110"/>
+    <rect x="60" y="210" width="60" height="90"/>
+    <rect x="520" y="200" width="60" height="100"/>
+    <rect x="570" y="180" width="70" height="120"/>
+  </g>
+  <!-- снег на земле -->
+  <path d="M0 292c90-10 180-8 320-6s240 6 320-2v76H0z" fill="#fdfefd"/>
+  <path d="M0 292c90-10 180-8 320-6s240 6 320-2" fill="none" stroke="#dfeae5" stroke-width="3"/>
+
+  <!-- здание -->
+  <rect x="172" y="150" width="296" height="122" fill="url(#m-wall)"/>
+  <!-- фронтон -->
+  <path d="M156 152L320 86l164 66z" fill="#fff" stroke="#1f9a57" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M158 148L320 82l162 66" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="320" cy="128" r="13" fill="#1f9a57"/>
+  <path d="M313 130q7 6 14 0" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="315.5" cy="124.5" r="1.6" fill="#fff"/>
+  <circle cx="324.5" cy="124.5" r="1.6" fill="#fff"/>
+  <!-- антаблемент с надписью -->
+  <rect x="160" y="150" width="320" height="20" rx="3" fill="#1f9a57"/>
+  <text x="320" y="164.5" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="5" fill="#fff">МУЗЕЙ ИСТОРИИ</text>
+  <!-- окна -->
+  <g fill="url(#m-window)">
+    <path d="M214 230v-34a12 12 0 0 1 24 0v34z"/>
+    <path d="M264 230v-34a12 12 0 0 1 24 0v34z"/>
+    <path d="M352 230v-34a12 12 0 0 1 24 0v34z"/>
+    <path d="M402 230v-34a12 12 0 0 1 24 0v34z"/>
+  </g>
+  <!-- дверь -->
+  <path d="M302 272v-50a18 18 0 0 1 36 0v50z" fill="#157445"/>
+  <path d="M320 222v50" stroke="#0f5a35" stroke-width="2"/>
+  <circle cx="314" cy="250" r="2" fill="#faec00"/>
+  <circle cx="326" cy="250" r="2" fill="#faec00"/>
+  <!-- колонны -->
+  <g>
+    <g fill="#fff" stroke="#d9e5de" stroke-width="2">
+      <rect x="186" y="172" width="18" height="98"/>
+      <rect x="240" y="172" width="18" height="98"/>
+      <rect x="382" y="172" width="18" height="98"/>
+      <rect x="436" y="172" width="18" height="98"/>
+    </g>
+    <g fill="#e6efe9">
+      <rect x="182" y="170" width="26" height="6" rx="2"/>
+      <rect x="236" y="170" width="26" height="6" rx="2"/>
+      <rect x="378" y="170" width="26" height="6" rx="2"/>
+      <rect x="432" y="170" width="26" height="6" rx="2"/>
+    </g>
+  </g>
+  <!-- ступени -->
+  <rect x="166" y="270" width="308" height="8" rx="2" fill="#e4ece7"/>
+  <rect x="152" y="278" width="336" height="8" rx="2" fill="#edf3ef"/>
+  <rect x="138" y="286" width="364" height="8" rx="2" fill="#f6f9f7"/>
+
+  <!-- флаг -->
+  <path d="M320 86V48" stroke="#8a9a92" stroke-width="3" stroke-linecap="round"/>
+  <rect x="321" y="48" width="34" height="22" rx="2" fill="#4aa3df"/>
+  <rect x="321" y="62" width="34" height="3" fill="#fff"/>
+  <rect x="321" y="65" width="34" height="3" fill="#e2534a"/>
+  <rect x="321" y="68" width="34" height="2" fill="#1f9a57"/>
+  <circle cx="338" cy="55" r="4" fill="#fff"/>
+
+  <!-- ели -->
+  <g transform="translate(92 296)">
+    <rect x="-5" y="-18" width="10" height="18" fill="#7b5a43"/>
+    <path d="M0-120l-34 54h14l-26 40h92l-26-40h14z" fill="#2f7a55"/>
+    <path d="M0-120l-14 22 8-2-6 12 12-4 12 4-6-12 8 2zM-20-66l-12 18 10-4 10 6 12-6 12 6 10-6 10 4-12-18z" fill="#fff"/>
+  </g>
+  <g transform="translate(598 300) scale(0.8)">
+    <rect x="-5" y="-18" width="10" height="18" fill="#7b5a43"/>
+    <path d="M0-120l-34 54h14l-26 40h92l-26-40h14z" fill="#2f7a55"/>
+    <path d="M0-120l-14 22 8-2-6 12 12-4 12 4-6-12 8 2zM-20-66l-12 18 10-4 10 6 12-6 12 6 10-6 10 4-12-18z" fill="#fff"/>
+  </g>
+
+  <!-- семья у входа: взрослый и ребёнок держатся за руки -->
+  <g transform="translate(508 320) scale(1.2)">
+    <ellipse cx="6" cy="2" rx="34" ry="5" fill="#cfdcd5" opacity="0.7"/>
+    <!-- взрослый -->
+    <path d="M-12 0v-40a12 12 0 0 1 24 0V0z" fill="#1f9a57"/>
+    <circle cx="0" cy="-58" r="10" fill="#f3cdb0"/>
+    <path d="M-10-60a10 10 0 0 1 20 0c-3-4-8-6-10-6s-7 2-10 6z" fill="#4b3326"/>
+    <rect x="-7" y="-46" width="14" height="5" rx="2.5" fill="#faec00"/>
+    <!-- рука -->
+    <path d="M11-28q8 6 14 8" stroke="#1f9a57" stroke-width="6" stroke-linecap="round" fill="none"/>
+    <!-- ребёнок -->
+    <path d="M22 0v-22a9 9 0 0 1 18 0V0z" fill="#f5b800"/>
+    <circle cx="31" cy="-36" r="8" fill="#f9dcc4"/>
+    <path d="M23-37a8 8 0 0 1 16 0z" fill="#e2534a"/>
+    <circle cx="31" cy="-46" r="3.5" fill="#fff"/>
+    <path d="M23-37h16" stroke="#fff" stroke-width="2.5"/>
+  </g>
+
+  <!-- снежинки -->
+  <g fill="#fff">
+    <circle cx="40" cy="40" r="3"/><circle cx="130" cy="90" r="2.2"/><circle cx="210" cy="40" r="2.6"/>
+    <circle cx="420" cy="50" r="2.2"/><circle cx="470" cy="110" r="2.8"/><circle cx="600" cy="140" r="2.4"/>
+    <circle cx="150" cy="170" r="2"/><circle cx="500" cy="180" r="2"/><circle cx="260" cy="70" r="1.8"/>
+  </g>
+</svg>

@@ -3,38 +3,21 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
+  "description": "«Улыбка» — семейный MVP. frontend/ — приложение, backend/ — API, shared/ — общие правила и каталог.",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
-    "lint": "oxlint",
-    "preview": "vite preview",
-    "verify": "node --import ./scripts/register-ts.mjs --experimental-strip-types scripts/verify.mjs",
-    "verify:coffee": "node --import ./scripts/register-ts.mjs --experimental-strip-types scripts/verify-coffee.mjs",
-    "verify:quest": "node --import ./scripts/register-ts.mjs --experimental-strip-types scripts/verify-quest.mjs",
-    "verify:collection": "node --import ./scripts/register-ts.mjs --experimental-strip-types scripts/verify-collection.mjs",
-    "verify:map": "node --import ./scripts/register-ts.mjs --experimental-strip-types scripts/verify-map-list.mjs && node scripts/verify-map-links.mjs",
-    "cap:sync": "npm run build && npx cap sync",
-    "cap:ios": "npx cap open ios",
-    "cap:android": "npx cap open android"
-  },
-  "dependencies": {
-    "@2gis/mapgl": "^1.81.0",
-    "@capacitor/android": "^8.6.3",
-    "@capacitor/app": "^8.1.2",
-    "@capacitor/cli": "^8.6.3",
-    "@capacitor/core": "^8.6.3",
-    "@capacitor/geolocation": "^8.2.6",
-    "@capacitor/ios": "^8.6.3",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1"
-  },
-  "devDependencies": {
-    "@types/node": "^26.6.6",
-    "@types/react": "^19.3.0",
-    "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.3.0",
-    "oxlint": "^1.94.0",
-    "typescript": "~7.0.2",
-    "vite": "^8.4.0"
+    "install:frontend": "npm --prefix frontend install",
+    "dev": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "lint": "frontend/node_modules/.bin/oxlint -c frontend/.oxlintrc.json frontend/src shared backend",
+    "server": "npm --prefix backend start",
+    "verify": "node --import ./backend/loader/register.mjs --experimental-strip-types scripts/verify.mjs",
+    "verify:coffee": "node --import ./backend/loader/register.mjs --experimental-strip-types scripts/verify-coffee.mjs",
+    "verify:quest": "node --import ./backend/loader/register.mjs --experimental-strip-types scripts/verify-quest.mjs",
+    "verify:collection": "node --import ./backend/loader/register.mjs --experimental-strip-types scripts/verify-collection.mjs",
+    "verify:map": "node --import ./backend/loader/register.mjs --experimental-strip-types scripts/verify-map-list.mjs && node scripts/verify-map-links.mjs",
+    "verify:server": "node --import ./backend/loader/register.mjs --experimental-strip-types scripts/verify-server.mjs",
+    "cap:sync": "npm --prefix frontend run cap:sync",
+    "cap:ios": "npm --prefix frontend run cap:ios",
+    "cap:android": "npm --prefix frontend run cap:android"
   }
 }

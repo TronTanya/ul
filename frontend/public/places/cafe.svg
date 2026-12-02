@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-label="">
+  <!-- Кафе «Северная улыбка»: тёплая витрина зимой, полосатый навес -->
+  <defs>
+    <linearGradient id="c-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#dcefe6"/>
+      <stop offset="100%" stop-color="#f4f1ea"/>
+    </linearGradient>
+    <linearGradient id="c-glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffe9bd"/>
+      <stop offset="100%" stop-color="#f3b866"/>
+    </linearGradient>
+    <clipPath id="c-win"><rect x="186" y="206" width="178" height="80" rx="6"/></clipPath>
+  </defs>
+  <rect width="640" height="360" fill="url(#c-sky)"/>
+  <g fill="#c9ded3" opacity="0.8">
+    <rect x="0" y="170" width="90" height="130"/>
+    <rect x="80" y="200" width="60" height="100"/>
+    <rect x="510" y="190" width="70" height="110"/>
+    <rect x="570" y="160" width="70" height="140"/>
+  </g>
+  <path d="M0 294c100-8 200-6 320-4s230 4 320-2v72H0z" fill="#fdfefd"/>
+  <path d="M0 294c100-8 200-6 320-4s230 4 320-2" fill="none" stroke="#dfeae5" stroke-width="3"/>
+
+  <!-- здание -->
+  <rect x="150" y="104" width="340" height="190" fill="#f6f0e5"/>
+  <rect x="146" y="98" width="348" height="10" rx="4" fill="#e3d8c6"/>
+  <path d="M146 100q20-12 40-2t40-2 40 2 40-2 40 2 40-2 40 2 40-2 40 2" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- вывеска -->
+  <rect x="188" y="120" width="264" height="42" rx="12" fill="#1f9a57"/>
+  <circle cx="214" cy="141" r="13" fill="#fff"/>
+  <circle cx="209.5" cy="137.5" r="1.8" fill="#1f9a57"/>
+  <circle cx="218.5" cy="137.5" r="1.8" fill="#1f9a57"/>
+  <path d="M207 143.5q7 6 14 0" fill="none" stroke="#1f9a57" stroke-width="2.6" stroke-linecap="round"/>
+  <text x="236" y="147" font-family="-apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="18" font-weight="700" fill="#fff">Северная улыбка</text>
+
+  <!-- навес -->
+  <g>
+    <rect x="176" y="172" width="288" height="22" fill="#1f9a57"/>
+    <g fill="#fff">
+      <rect x="200" y="172" width="24" height="22"/><rect x="248" y="172" width="24" height="22"/>
+      <rect x="296" y="172" width="24" height="22"/><rect x="344" y="172" width="24" height="22"/>
+      <rect x="392" y="172" width="24" height="22"/><rect x="440" y="172" width="24" height="22"/>
+    </g>
+    <g fill="#1f9a57">
+      <circle cx="188" cy="194" r="12"/><circle cx="284" cy="194" r="12"/><circle cx="380" cy="194" r="12"/>
+    </g>
+    <g fill="#fff">
+      <circle cx="212" cy="194" r="12"/><circle cx="260" cy="194" r="12"/><circle cx="308" cy="194" r="12"/>
+      <circle cx="356" cy="194" r="12"/><circle cx="404" cy="194" r="12"/><circle cx="452" cy="194" r="12"/>
+    </g>
+    <g fill="#1f9a57">
+      <circle cx="236" cy="194" r="12"/><circle cx="332" cy="194" r="12"/><circle cx="428" cy="194" r="12"/>
+    </g>
+    <path d="M176 172h288" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+  </g>
+
+  <!-- витрина с интерьером -->
+  <rect x="186" y="206" width="178" height="80" rx="6" fill="url(#c-glass)"/>
+  <g clip-path="url(#c-win)">
+    <path d="M220 206v12M290 206v18M340 206v10" stroke="#8a6a3f" stroke-width="1.5"/>
+    <circle cx="220" cy="222" r="6" fill="#fff6d8"/>
+    <circle cx="290" cy="228" r="6" fill="#fff6d8"/>
+    <circle cx="340" cy="220" r="6" fill="#fff6d8"/>
+    <rect x="200" y="266" width="150" height="6" rx="3" fill="#8a5a33"/>
+    <rect x="214" y="272" width="5" height="14" fill="#8a5a33"/>
+    <rect x="330" y="272" width="5" height="14" fill="#8a5a33"/>
+    <!-- чашка и пирожное -->
+    <path d="M228 248h26v10a8 8 0 0 1-8 8h-10a8 8 0 0 1-8-8z" fill="#fff"/>
+    <path d="M254 251h4a4 4 0 0 1 0 8h-4" fill="none" stroke="#fff" stroke-width="3"/>
+    <path d="M236 242q-4-6 0-10M246 242q-4-6 0-10" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
+    <path d="M290 266l22-20 22 20z" fill="#ffd6e2"/>
+    <path d="M290 266l22-20 22 20" fill="none" stroke="#e86e98" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="312" cy="243" r="4" fill="#e2534a"/>
+  </g>
+  <rect x="186" y="206" width="178" height="80" rx="6" fill="none" stroke="#157445" stroke-width="5"/>
+  <rect x="182" y="284" width="186" height="6" rx="3" fill="#fff"/>
+
+  <!-- дверь -->
+  <rect x="380" y="204" width="72" height="90" rx="5" fill="#157445"/>
+  <rect x="390" y="214" width="52" height="40" rx="4" fill="url(#c-glass)"/>
+  <rect x="396" y="230" width="40" height="14" rx="3" fill="#fff"/>
+  <text x="416" y="240.5" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="8" font-weight="700" fill="#157445">ОТКРЫТО</text>
+  <rect x="434" y="262" width="4" height="16" rx="2" fill="#faec00"/>
+
+  <!-- кашпо и ель -->
+  <g transform="translate(120 296)">
+    <rect x="-5" y="-16" width="10" height="16" fill="#7b5a43"/>
+    <path d="M0-104l-30 48h12l-22 36h80l-22-36h12z" fill="#2f7a55"/>
+    <path d="M0-104l-12 20 7-2-5 10 10-3 10 3-5-10 7 2zM-18-56l-10 16 9-3 9 5 10-5 10 5 9-5 9 3-10-16z" fill="#fff"/>
+  </g>
+  <g transform="translate(520 300)">
+    <path d="M-20 0l4-26h32l4 26z" fill="#e8dccb"/>
+    <path d="M-18-26q18-8 36 0" fill="#fff"/>
+    <circle cx="-6" cy="-34" r="7" fill="#2f7a55"/>
+    <circle cx="6" cy="-36" r="8" fill="#3c8a62"/>
+    <path d="M-10-38q6-4 12 0M2-41q6-4 12 0" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/>
+  </g>
+
+  <g fill="#fff">
+    <circle cx="40" cy="50" r="3"/><circle cx="120" cy="110" r="2.2"/><circle cx="530" cy="60" r="2.6"/>
+    <circle cx="600" cy="120" r="2.2"/><circle cx="90" cy="30" r="2"/><circle cx="560" cy="150" r="2"/>
+  </g>
+</svg>

@@ -13,26 +13,35 @@ import {
   PLACE_MUSEUM_ID,
   getPlaceById,
   getPlaceDetailAction,
-} from '../src/data/catalog.ts'
-import { ALINA_ID, NELLI_ID, QUEST_DEMO_MEMBERS } from '../src/data/family.ts'
-import { createInitialProgress } from '../src/state/coffeeLogic.ts'
+} from '../shared/data/catalog.ts'
+import {
+  ALINA_ID,
+  ARTEM_ID,
+  MIRA_ID,
+  NELLI_ID,
+  QUEST_DEMO_MEMBERS,
+} from '../shared/data/family.ts'
+import { createInitialProgress } from '../shared/state/coffeeLogic.ts'
 import {
   DEMO_MUSEUM_VISIT_EVENT_ID,
   completeDemoMuseumVisit,
   createInitialQuestProgress,
   hasBadge,
-} from '../src/state/questLogic.ts'
+} from '../shared/state/questLogic.ts'
 import {
   clearProgressStorage,
   loadProgress,
   saveProgress,
-} from '../src/state/progressStorage.ts'
+} from '../frontend/src/state/progressStorage.ts'
 import {
-  bothQuestMembersSelected,
+  areRequiredQuestMembers,
+  formatQuestMemberNames,
+  getQuestSelectionStatus,
+  questMembersReady,
   getQuestVisitSelection,
   setQuestMembers,
   toggleQuestMember,
-} from '../src/state/questVisitSelection.ts'
+} from '../shared/state/questVisitSelection.ts'
 
 function persistRoundTrip(state) {
   clearProgressStorage()
@@ -65,18 +74,34 @@ export async function run() {
 
   setQuestMembers([])
   check('selection starts empty', getQuestVisitSelection().size === 0)
-  check('incomplete bothSelected false', bothQuestMembersSelected() === false)
+  check('empty selection not ready', questMembersReady() === false)
+  check('empty status', getQuestSelectionStatus() === 'empty')
   toggleQuestMember(ALINA_ID)
-  check('one member still incomplete', bothQuestMembersSelected() === false)
-  toggleQuestMember(NELLI_ID)
-  check('both members selected', bothQuestMembersSelected() === true)
+  check('adult alone not ready', questMembersReady() === false)
+  check('adult alone needs child', getQuestSelectionStatus() === 'need-child')
+  toggleQuestMember(MIRA_ID)
+  check('adult + one child (Мира) ready', questMembersReady() === true)
   const snapshotIds = [...getQuestVisitSelection()]
   setQuestMembers([])
   setQuestMembers(snapshotIds)
   check(
     'selection restored after map round-trip simulation',
-    bothQuestMembersSelected() === true,
+    questMembersReady() === true,
   )
+  setQuestMembers([NELLI_ID, MIRA_ID])
+  check('children without adult not ready', questMembersReady() === false)
+  check('children without adult need adult', getQuestSelectionStatus() === 'need-adult')
+  check('rule: adult + Артём', areRequiredQuestMembers([ALINA_ID, ARTEM_ID]))
+  check('rule: adult + all children', areRequiredQuestMembers([ALINA_ID, NELLI_ID, ARTEM_ID, MIRA_ID]))
+  check('rule: no adult', !areRequiredQuestMembers([NELLI_ID]))
+  check('rule: unknown id rejected', !areRequiredQuestMembers([ALINA_ID, NELLI_ID, 'stranger']))
+  check('names: one', formatQuestMemberNames([ALINA_ID]) === 'Алина')
+  check('names: two', formatQuestMemberNames([ALINA_ID, MIRA_ID]) === 'Алина и Мира')
+  check(
+    'names: three',
+    formatQuestMemberNames([ALINA_ID, NELLI_ID, MIRA_ID]) === 'Алина, Нелли и Мира',
+  )
+  setQuestMembers([])
 
   let state = createInitialProgress()
   check('fresh quest available', state.quest.status === 'available')
@@ -90,6 +115,28 @@ export async function run() {
   })
   check('incomplete visit rejected', r.error === true)
   check('incomplete visit no badge', !hasBadge(r.state, BADGE_MUSEUM_TOGETHER_ID))
+
+  r = completeDemoMuseumVisit(state, {
+    placeId: FAMILY_QUEST.placeId,
+    questId: FAMILY_QUEST.id,
+    participantIds: [NELLI_ID, ARTEM_ID],
+    eventId: 'children-only-visit',
+  })
+  check('children-only visit rejected', r.error === true)
+
+  // Взрослый с одним ребёнком (не Нелли) завершает квест.
+  const single = completeDemoMuseumVisit(state, {
+    placeId: FAMILY_QUEST.placeId,
+    questId: FAMILY_QUEST.id,
+    participantIds: [ALINA_ID, ARTEM_ID],
+    eventId: 'adult-and-artem',
+  })
+  check('adult + one child completes', single.completed === true)
+  check('adult + one child gets badge', hasBadge(single.state, BADGE_MUSEUM_TOGETHER_ID))
+  check(
+    'adult + one child participants saved',
+    single.state.quest.participantIds.join() === [ALINA_ID, ARTEM_ID].join(),
+  )
 
   r = completeDemoMuseumVisit(state, {
     placeId: 'place-cafe-ulybka',

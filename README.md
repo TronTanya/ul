@@ -6,20 +6,34 @@
 
 Вкладки: **Главная**, **Карта**, **Награды**, **Профиль**.
 
+## Структура проекта
+
+```
+ulybka-family/
+├── frontend/   приложение: React + TypeScript + Vite, Capacitor (android/, ios/)
+├── backend/    API: Node + SQLite (node:sqlite), без npm-зависимостей
+├── shared/     общие правила начисления и каталог — их используют обе части
+│   ├── data/     места, программы, значки, семья
+│   └── state/    логика кофе, квеста, района; типы прогресса
+├── scripts/    проверки (npm run verify) для всех частей
+├── docs/       бриф, отчёты, референсы
+└── Dockerfile  деплой: backend + собранный frontend в одном контейнере
+```
+
+Во фронтенде общие модули подключаются через алиас `@shared/…` (Vite + tsconfig). Backend загружает их напрямую из TS через загрузчик `backend/loader/`.
+
 ## Запуск
 
 ```bash
 cd "ulybka-family"
-npm install
-npm run dev
+npm run install:frontend   # зависимости только у фронтенда
+npm run dev                # http://localhost:5173
 ```
-
-Откройте адрес из терминала (обычно `http://localhost:5173`).
 
 ## Сборка
 
 ```bash
-npm run build
+npm run build              # → frontend/dist
 ```
 
 ## Проверка перед показом
@@ -29,17 +43,50 @@ npm run verify
 npm run build
 ```
 
-`npm run verify` гоняет все сценарии одной командой (кофе, музей, коллекция, семья, карта). Падение любого обязательного сценария даёт ненулевой код и имя сценария.
+`npm run verify` гоняет все сценарии одной командой (кофе, музей, коллекция, семья, карта, сервер). Падение любого обязательного сценария даёт ненулевой код и имя сценария.
 
-## Структура
+## Сервер (API)
 
-| Папка / файл | Назначение |
-|---|---|
-| `src/screens/` | Главная, Карта, Награды, Профиль, Семья |
-| `src/components/` | Оболочка, нижняя навигация, общие метки |
-| `src/data/` | Типизированный каталог мест, программ и значков |
-| `src/navigation/` | Вкладки |
-| `docs/` | Референсы и презентации |
-| `Ulybka-Family-MVP-Spec.md` | ТЗ MVP |
+Сервер — источник истины для прогресса: отметки за кофе, купоны, квест, значки. Он использует те же правила, что и приложение (`shared/state/*Logic.ts`), хранит данные в SQLite (`node:sqlite`, без npm-зависимостей) и ведёт журнал событий для метрик из брифа.
+
+```bash
+npm run build      # фронтенд (необязательно — сервер раздаст frontend/dist, если он есть)
+npm run server     # http://localhost:8787  (или: cd backend && npm start)
+```
+
+Разработка с сервером: в одном терминале `npm run server`, в другом `VITE_API_URL=/ npm run dev` (Vite проксирует `/api` на 8787).
+
+Без `VITE_API_URL` приложение работает как раньше — только локально. С ним действие сразу применяется на устройстве и уходит на сервер; без сети команды копятся в очереди и досылаются позже (события идемпотентны по `eventId`).
+
+| Метод | Путь | Что делает |
+|---|---|---|
+| GET | `/api/health` | Проверка живости |
+| GET | `/api/catalog` | Города, места, программа кофе, квест, значки |
+| GET | `/api/metrics` | Пользователи, MAU, Retention D7/D30, оплаты улыбкой, доля с достижениями |
+| GET | `/api/progress` | Прогресс пользователя |
+| POST | `/api/coffee/payments` | `{eventId, outcome, placeId, eligibleItem}` — оплата улыбкой |
+| POST | `/api/coffee/redemptions` | `{eventId, outcome}` — погашение купона |
+| POST | `/api/coffee/demo-preset` | `{enabled}` — демо «4 из 6» |
+| POST | `/api/quest/start` | Начать семейный квест |
+| POST | `/api/quest/visits` | `{eventId, outcome, placeId, participantIds}` — визит |
+| POST | `/api/quest/demo-visit` | Демо-подтверждение визита с экрана квеста |
+| POST | `/api/progress/reset` | Сброс прогресса |
+
+Пользователь определяется заголовком `X-Ulybka-User` (ID устройства из демо-входа). Настоящей авторизации Сбер ID в MVP нет.
+
+Переменные: `PORT` (8787), `HOST`, `DATA_DIR` (`backend/data`), `STATIC_DIR` (`frontend/dist`), `CORS_ORIGIN` (`*` или список через запятую).
+
+### Деплой
+
+Один Docker-контейнер отдаёт и API, и фронтенд на одном порту:
+
+```bash
+docker build -t ulybka --build-arg VITE_2GIS_MAP_KEY=ваш_ключ .
+docker run -p 8787:8787 -v ulybka-data:/app/backend/data ulybka
+```
+
+Подходит любой хостинг с Docker и постоянным диском (VPS, Timeweb Cloud, Yandex Cloud, Render, Railway, Fly.io). Папку `/app/backend/data` нужно примонтировать как том, иначе SQLite обнулится при перезапуске.
+
+Для мобильной сборки (Capacitor) укажите полный адрес: `VITE_API_URL=https://ваш-домен npm run cap:sync` (переменные фронтенда — в `frontend/.env.local`).
 
 Ключ сохранения прогресса: `ulybka-family-progress-v1`.

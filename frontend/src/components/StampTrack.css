@@ -1,0 +1,56 @@
+.stamp-track {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.35rem;
+  width: 100%;
+}
+
+.stamp-track__cup {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  /* Монетка из макета 44×49: круг 44 + «толщина» снизу. */
+  aspect-ratio: 44 / 49;
+  border-radius: 50% 50% 50% 50% / 45% 45% 55% 55%;
+}
+
+.stamp-track__coin {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.stamp-track__cup.is-fresh {
+  animation: stamp-pop 560ms var(--ease-out) backwards;
+}
+
+.stamp-track__cup.is-fresh::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 999px;
+  bottom: 8%;
+  border: 2px solid var(--green);
+  pointer-events: none;
+  animation: stamp-ring 700ms var(--ease-out) forwards;
+  animation-delay: inherit;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stamp-track__cup.is-fresh,
+  .stamp-track__cup.is-fresh::after {
+    animation: none;
+  }
+}
+
+
+@media (max-width: 340px) {
+  .stamp-track {
+    gap: 0.25rem;
+  }
+
+
+}

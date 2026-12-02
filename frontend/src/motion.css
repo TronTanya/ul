@@ -1,0 +1,317 @@
+/* Motion system — Sber-like microinteractions */
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes soft-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--brand-green) 34%, transparent);
+  }
+  55% {
+    box-shadow: 0 0 0 12px color-mix(in srgb, var(--brand-green) 0%, transparent);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes nav-pop {
+  from {
+    transform: scale(0.86);
+    opacity: 0.5;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes progress-shine {
+  from {
+    transform: translateX(-120%);
+  }
+  to {
+    transform: translateX(220%);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.motion-rise {
+  animation: rise-in var(--motion-enter) var(--ease-out) both;
+}
+
+.motion-fade {
+  animation: fade-in var(--motion-fast) var(--ease-out) both;
+}
+
+.motion-scale {
+  animation: scale-in var(--motion-enter) var(--ease-spring) both;
+}
+
+.motion-stagger > *:nth-child(1) {
+  animation-delay: 0ms;
+}
+.motion-stagger > *:nth-child(2) {
+  animation-delay: 55ms;
+}
+.motion-stagger > *:nth-child(3) {
+  animation-delay: 110ms;
+}
+.motion-stagger > *:nth-child(4) {
+  animation-delay: 165ms;
+}
+.motion-stagger > *:nth-child(5) {
+  animation-delay: 220ms;
+}
+.motion-stagger > *:nth-child(6) {
+  animation-delay: 275ms;
+}
+.motion-stagger > *:nth-child(7) {
+  animation-delay: 330ms;
+}
+.motion-stagger > *:nth-child(8) {
+  animation-delay: 385ms;
+}
+
+.motion-stagger > * {
+  animation: rise-in var(--motion-enter) var(--ease-out) both;
+}
+
+.pressable {
+  transition:
+    transform var(--motion-fast) var(--ease-out),
+    background-color var(--motion-fast) var(--ease-out),
+    box-shadow var(--motion-fast) var(--ease-out),
+    border-color var(--motion-fast) var(--ease-out);
+}
+
+.pressable:active {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-rise,
+  .motion-fade,
+  .motion-scale,
+  .motion-stagger > * {
+    animation: none !important;
+  }
+
+  .pressable,
+  .pressable:active {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* ------------------------------------------------------------------
+ * Motion v2 — переходы уровня iOS / топ-приложений
+ * ------------------------------------------------------------------ */
+
+:root {
+  /* Кривая системных шторок iOS. */
+  --ease-ios: cubic-bezier(0.32, 0.72, 0, 1);
+  /* Пружина с лёгким перелётом (fallback для старых движков). */
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --motion-screen: 380ms;
+  --motion-sheet: 460ms;
+}
+
+/* Настоящая пружина через linear(): Chrome 113+, Safari 17.2+. */
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    --ease-bounce: linear(
+      0, 0.009, 0.035 2.1%, 0.141 4.4%, 0.723 12.9%, 0.938 16.7%, 1.017 19.4%,
+      1.067, 1.099 24.3%, 1.108 26%, 1.104, 1.088 30.9%, 1.008 40.4%,
+      0.987 45.5%, 0.983 49.2%, 0.996 58.8%, 1.002 66.1%, 1
+    );
+  }
+}
+
+/* Переходы между экранами. Только `backwards`: после анимации на main
+ * не остаётся transform, иначе сломаются position: fixed внутри. */
+@keyframes screen-from-right {
+  from {
+    opacity: 0;
+    transform: translate3d(28px, 0, 0);
+  }
+}
+
+@keyframes screen-from-left {
+  from {
+    opacity: 0;
+    transform: translate3d(-28px, 0, 0);
+  }
+}
+
+@keyframes screen-push {
+  from {
+    opacity: 0.4;
+    transform: translate3d(42%, 0, 0);
+  }
+}
+
+@keyframes screen-pop {
+  from {
+    opacity: 0;
+    transform: translate3d(-12%, 0, 0) scale(0.98);
+  }
+}
+
+.screen-enter--forward {
+  animation: screen-from-right var(--motion-screen) var(--ease-ios) backwards;
+}
+
+.screen-enter--back {
+  animation: screen-from-left var(--motion-screen) var(--ease-ios) backwards;
+}
+
+.screen-enter--push {
+  animation: screen-push var(--motion-sheet) var(--ease-ios) backwards;
+}
+
+.screen-enter--pop {
+  animation: screen-pop var(--motion-screen) var(--ease-ios) backwards;
+}
+
+/* Шторки и карточки снизу. */
+@keyframes sheet-up {
+  from {
+    transform: translate3d(0, 105%, 0);
+  }
+}
+
+@keyframes sheet-down {
+  to {
+    transform: translate3d(0, 110%, 0);
+  }
+}
+
+@keyframes backdrop-out {
+  to {
+    opacity: 0;
+  }
+}
+
+/* Отметка за кофе: «штамп» + расходящееся кольцо. */
+@keyframes stamp-pop {
+  0% {
+    transform: scale(0.4) rotate(-18deg);
+  }
+  55% {
+    transform: scale(1.18) rotate(6deg);
+  }
+  100% {
+    transform: scale(1) rotate(0);
+  }
+}
+
+@keyframes stamp-ring {
+  from {
+    opacity: 0.65;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+
+/* Иконка вкладки при выборе. */
+@keyframes nav-icon-bounce {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  35% {
+    transform: translateY(-4px) scale(1.14);
+  }
+  70% {
+    transform: translateY(1px) scale(0.98);
+  }
+  100% {
+    transform: translateY(0) scale(1.04);
+  }
+}
+
+/* Тактильный отклик на нажатие для всех кнопок и карточек-кнопок.
+ * :where() — нулевая специфичность, чтобы не перебивать свои transform. */
+:where(button, a, [role='button']):not(:disabled) {
+  transition: transform 220ms var(--ease-bounce);
+  -webkit-tap-highlight-color: transparent;
+}
+
+:where(button, a, [role='button']):not(:disabled):active {
+  transform: scale(0.96);
+  transition-duration: 90ms;
+  transition-timing-function: var(--ease-out);
+}
+
+/* Кнопки карты (Leaflet / MapGL) — без масштабирования. */
+:where(.map-stage) :where(button, a):active {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .screen-enter--forward,
+  .screen-enter--back,
+  .screen-enter--push,
+  .screen-enter--pop {
+    animation: none !important;
+  }
+
+  :where(button, a, [role='button']):not(:disabled),
+  :where(button, a, [role='button']):not(:disabled):active {
+    transition: none;
+    transform: none;
+  }
+}

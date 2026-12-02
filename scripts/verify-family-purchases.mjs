@@ -7,21 +7,21 @@ import { installTestEnv, resetTestStorage } from './lib/test-env.mjs'
 
 installTestEnv()
 
-import { NELLI_ID } from '../src/data/family.ts'
-import { STORAGE_KEY as PROGRESS_KEY } from '../src/data/catalog.ts'
+import { NELLI_ID } from '../shared/data/family.ts'
+import { STORAGE_KEY as PROGRESS_KEY } from '../shared/data/catalog.ts'
 import {
   FAMILY_PURCHASE_STORAGE_KEY,
   createChildPurchaseSeed,
   createInitialFamilyPurchases,
   getLatestApprovedPurchase,
   getPurchaseViewState,
-} from '../src/state/familyPurchases.ts'
+} from '../frontend/src/state/familyPurchases.ts'
 import {
   loadFamilyPurchases,
   saveFamilyPurchases,
-} from '../src/state/familyPurchaseStorage.ts'
-import { FAMILY_LOCATION_STORAGE_KEY } from '../src/state/familyLocation.ts'
-import { createInitialProgress } from '../src/state/coffeeLogic.ts'
+} from '../frontend/src/state/familyPurchaseStorage.ts'
+import { FAMILY_LOCATION_STORAGE_KEY } from '../frontend/src/state/familyLocation.ts'
+import { createInitialProgress } from '../shared/state/coffeeLogic.ts'
 
 export async function run() {
   resetTestStorage()

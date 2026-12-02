@@ -1,0 +1,302 @@
+.museum-quest {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding-bottom: 0.5rem;
+}
+
+.museum-quest__header {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.museum-quest__back {
+  width: 2.35rem;
+  height: 2.35rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--green-dark);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.museum-quest__title {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.museum-quest__hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 1.1rem 1rem 1.2rem;
+  border-radius: var(--radius-card);
+  background: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
+  text-align: center;
+}
+
+.museum-quest__hero.is-reward {
+  background: var(--brand-gradient);
+  border-color: color-mix(in srgb, var(--brand-green) 24%, var(--border));
+}
+
+.museum-quest__art {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  margin-bottom: 0.55rem;
+  border-radius: calc(var(--radius-card) - 0.35rem);
+  box-shadow: 0 8px 18px color-mix(in srgb, var(--brand-green) 14%, transparent);
+}
+
+.museum-quest__eyebrow {
+  margin: 0;
+  color: var(--green-dark);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.museum-quest__lead {
+  margin: 0;
+  font-size: 1.28rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.museum-quest__place {
+  margin: 0.35rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.86rem;
+  line-height: 1.4;
+}
+
+.museum-quest__members {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.museum-quest__member {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--card);
+  text-align: left;
+  box-shadow: var(--shadow-soft);
+}
+
+.museum-quest__member--selected {
+  border-color: color-mix(in srgb, var(--green) 55%, var(--border));
+  background: color-mix(in srgb, var(--green-soft) 70%, var(--card));
+}
+
+.museum-quest__avatar {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 999px;
+  object-fit: cover;
+  background: var(--surface-muted);
+  flex-shrink: 0;
+}
+
+.museum-quest__member-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.museum-quest__member-name {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.museum-quest__member-role {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+}
+
+.museum-quest__check {
+  display: grid;
+  place-items: center;
+  width: 1.55rem;
+  height: 1.55rem;
+  border: 2px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-muted);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.museum-quest__check--on {
+  border-color: var(--green);
+  background: var(--green);
+}
+
+.museum-quest__hint {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.museum-quest__hint--ready {
+  color: var(--green-dark);
+  font-weight: 650;
+}
+
+.museum-quest__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-top: 0.15rem;
+}
+
+.museum-quest__primary,
+.museum-quest__secondary {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  border-radius: 14px;
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+.museum-quest__primary {
+  border: none;
+  background: var(--green);
+  color: #fff;
+}
+
+.museum-quest__primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.museum-quest__secondary {
+  border: 1px solid var(--border);
+  background: var(--surface-muted);
+  color: var(--text);
+}
+
+.museum-quest__error {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 0.85rem 0.9rem;
+  border-radius: 14px;
+  background: #fdeceb;
+  border: 1px solid #f0c2bc;
+  color: #8a2f24;
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+.museum-quest-dialog {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: end center;
+  padding: 1rem;
+  padding-bottom: calc(4.5rem + var(--safe-bottom));
+  background: rgba(31, 42, 36, 0.42);
+}
+
+.museum-quest-dialog__card {
+  width: min(100%, 26rem);
+  padding: 1.1rem 1.05rem 1.15rem;
+  border-radius: 18px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: 0 16px 40px rgba(31, 42, 36, 0.18);
+}
+
+.museum-quest-dialog__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.museum-quest-dialog__title {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.museum-quest-dialog__venue {
+  margin: 0.75rem 0 0;
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+.museum-quest-dialog__meta {
+  margin: 0.35rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+
+.museum-quest-dialog__note {
+  margin: 0.7rem 0 0;
+  padding: 0.55rem 0.65rem;
+  border-radius: 12px;
+  background: var(--green-soft);
+  color: var(--green-dark);
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+.museum-quest-dialog__pending {
+  margin: 0.7rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  font-weight: 650;
+}
+
+.museum-quest-dialog__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.95rem;
+}
+
+@media (max-width: 340px) {
+  .museum-quest__lead {
+    font-size: 1.12rem;
+  }
+
+  .museum-quest__title {
+    font-size: 1.05rem;
+  }
+
+  .museum-quest-dialog__title {
+    font-size: 1rem;
+  }
+}

@@ -17,7 +17,7 @@ import {
   getPlaceDetailAction,
   getPlacesByCategory,
   placeMatchesFilter,
-} from '../src/data/catalog.ts'
+} from '../shared/data/catalog.ts'
 
 export async function run() {
   const results = []
