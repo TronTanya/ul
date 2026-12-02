@@ -7,6 +7,7 @@ import {
   PLACE_SHOP_ID,
 } from '@shared/data/catalog'
 import { useAppNav } from '../state/AppNavContext'
+import { WeeklyChallengesTeaser } from '../challenges/WeeklyChallenges'
 import { useAppState } from '../state/AppStateProvider'
 import { useAuth } from '../state/AuthProvider'
 import { Icon3D, PartnerCard, ProgressIndicator, type Icon3DName } from '../ui'
@@ -172,6 +173,17 @@ export function HomeScreen() {
         levelInfo={levelInfo}
         streakInfo={streakInfo}
         onClick={() => setActiveTab('collection')}
+      />
+
+      <WeeklyChallengesTeaser
+        onClick={() => {
+          setActiveTab('collection')
+          window.setTimeout(() => {
+            document
+              .getElementById('weekly-challenges-title')
+              ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+          }, 400)
+        }}
       />
 
       <section

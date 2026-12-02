@@ -15,6 +15,7 @@
     "verify:quest": "node --import ./backend/loader/register.mjs --experimental-strip-types scripts/verify-quest.mjs",
     "verify:collection": "node --import ./backend/loader/register.mjs --experimental-strip-types scripts/verify-collection.mjs",
     "verify:map": "node --import ./backend/loader/register.mjs --experimental-strip-types scripts/verify-map-list.mjs && node scripts/verify-map-links.mjs",
+    "verify:challenges": "node --import ./backend/loader/register.mjs --experimental-strip-types scripts/verify-challenges.mjs",
     "verify:server": "node --import ./backend/loader/register.mjs --experimental-strip-types scripts/verify-server.mjs",
     "cap:sync": "npm --prefix frontend run cap:sync",
     "cap:ios": "npm --prefix frontend run cap:ios",

@@ -1,0 +1,250 @@
+/* ——— Челленджи недели: экран «Награды» ——— */
+.weekly-challenges {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1_5);
+  scroll-margin-top: 16px;
+}
+
+.weekly-challenges__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.weekly-challenges__deadline {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--yellow) 22%, var(--white));
+  color: #6b5800;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.weekly-challenges__summary {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  color: var(--text-muted);
+  font-family: var(--font-ui);
+  font-size: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.weekly-challenges__total {
+  color: var(--text-green);
+  font-weight: 600;
+}
+
+.weekly-challenges__list {
+  display: grid;
+  gap: var(--space-1_5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.weekly-challenges__list > li {
+  animation: rise-in var(--motion-enter) var(--ease-out) backwards;
+}
+.weekly-challenges__list > li:nth-child(2) { animation-delay: 60ms; }
+.weekly-challenges__list > li:nth-child(3) { animation-delay: 120ms; }
+
+.challenge-card {
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  padding: var(--pad-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--card);
+  box-shadow: var(--shadow-soft);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.challenge-card.is-done {
+  border-color: color-mix(in srgb, var(--brand-green) 35%, transparent);
+  background: linear-gradient(160deg, var(--green-soft) 0%, var(--white) 60%);
+}
+
+.challenge-card__top {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 12px;
+  align-items: center;
+}
+
+.challenge-card__titles {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.challenge-card__title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: var(--tracking-card);
+}
+
+.challenge-card__text {
+  color: var(--text-muted);
+  font-family: var(--font-ui);
+  font-size: var(--text-secondary);
+  line-height: 1.35;
+}
+
+.challenge-card__progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  align-items: center;
+}
+
+.challenge-card__track {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--surface);
+}
+
+.challenge-card__fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--brand-green), var(--lime));
+  transition: width 800ms var(--ease-out);
+  animation: challenge-fill-in 900ms var(--ease-out) 200ms backwards;
+  transform-origin: left center;
+}
+
+.challenge-card.is-done .challenge-card__fill {
+  background: var(--brand-green);
+}
+
+@keyframes challenge-fill-in {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.challenge-card__count {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.challenge-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--text-muted);
+}
+
+.challenge-card__reward {
+  color: var(--text-green);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.challenge-card.is-done .ui-status {
+  animation: stamp-pop 560ms var(--ease-out) 300ms backwards;
+}
+
+/* ——— Компактная карточка на главной ——— */
+.challenge-teaser {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    'head chevron'
+    'dots chevron'
+    'text chevron';
+  gap: 6px 12px;
+  align-items: center;
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: linear-gradient(150deg, color-mix(in srgb, var(--yellow) 16%, var(--white)) 0%, var(--white) 55%);
+  box-shadow: var(--shadow-soft);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.challenge-teaser__head {
+  grid-area: head;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.challenge-teaser__title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.challenge-teaser__deadline {
+  color: #6b5800;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.challenge-teaser__dots {
+  grid-area: dots;
+  display: flex;
+  gap: 6px;
+}
+
+.challenge-teaser__dot {
+  flex: 1;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--surface);
+  transition: background-color 400ms var(--ease-out);
+}
+
+.challenge-teaser__dot.is-done {
+  background: var(--brand-green);
+  animation: challenge-fill-in 700ms var(--ease-out) 250ms backwards;
+  transform-origin: left center;
+}
+
+.challenge-teaser__text {
+  grid-area: text;
+  color: var(--text-muted);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.challenge-teaser__chevron {
+  grid-area: chevron;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .weekly-challenges__list > li,
+  .challenge-card__fill,
+  .challenge-card.is-done .ui-status,
+  .challenge-teaser__dot.is-done {
+    animation: none;
+  }
+}

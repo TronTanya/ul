@@ -4,6 +4,7 @@ import {
   PLACE_BAKERY_ID,
   PLACE_CAFE_ID,
   PLACE_MUSEUM_ID,
+  PLACE_SHOP_ID,
 } from '../data/catalog'
 import {
   createInitialDistrictProgress,
@@ -56,6 +57,7 @@ export function createInitialCoffeeState(): CoffeeState {
 export const SIMULATOR_PLACES = [
   { id: PLACE_BAKERY_ID, label: 'Бодрый день (подходит)' },
   { id: PLACE_CAFE_ID, label: 'Кафе «Северная улыбка» (другой партнёр)' },
+  { id: PLACE_SHOP_ID, label: 'Северная полка (другой партнёр)' },
   { id: PLACE_MUSEUM_ID, label: 'Музей (другой партнёр)' },
 ] as const
 
@@ -170,7 +172,7 @@ export function applyCoffeePayment(
 
   // Любая одобренная оплата улыбкой — в уровень и серию дней.
   const smileNote = formatSmileCreditNote(
-    creditSmilePayment(state, event.eventId, event.at),
+    creditSmilePayment(state, event.eventId, event.at, event.placeId),
   )
 
   if (!event.eligibleItem) {

@@ -18,6 +18,7 @@ const KIND_ICON: Record<AppNotificationKind, Icon3DName> = {
   badge: 'gift',
   family: 'family',
   streak: 'clock',
+  challenge: 'gift',
   system: 'help',
 }
 

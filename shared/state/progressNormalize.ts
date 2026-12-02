@@ -1,7 +1,7 @@
 /** Проверка и нормализация сохранённого прогресса (клиент и сервер). */
 import { createEmptyCycle } from './coffeeLogic'
 import { createInitialDistrictProgress } from './districtLogic'
-import { createInitialActivity } from './activityLogic'
+import { createInitialActivity, RECENT_PAYMENTS_LIMIT } from './activityLogic'
 import { createInitialQuestProgress } from './questLogic'
 import type {
   AppProgress,
@@ -151,10 +151,21 @@ function normalizeActivity(raw: unknown): ActivityProgress {
   const days = (readStringArray(raw.paymentDays) ?? []).filter((day) =>
     /^\d{4}-\d{2}-\d{2}$/.test(day),
   )
+  const recentPayments = (Array.isArray(raw.recentPayments) ? raw.recentPayments : [])
+    .filter(
+      (item): item is { eventId: string; placeId: string; at: string } =>
+        isObject(item) &&
+        typeof item.eventId === 'string' &&
+        typeof item.placeId === 'string' &&
+        typeof item.at === 'string',
+    )
+    .map(({ eventId, placeId, at }) => ({ eventId, placeId, at }))
+    .slice(-RECENT_PAYMENTS_LIMIT)
   return {
     smilePayments: payments,
     paymentDays: [...new Set(days)].sort(),
     demoStreakApplied: raw.demoStreakApplied === true,
+    recentPayments,
   }
 }
 

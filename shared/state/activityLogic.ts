@@ -38,8 +38,12 @@ export function createInitialActivity(): ActivityProgress {
     smilePayments: 0,
     paymentDays: [],
     demoStreakApplied: false,
+    recentPayments: [],
   }
 }
+
+/** Сколько последних оплат хранить для челленджей (хватает на несколько недель). */
+export const RECENT_PAYMENTS_LIMIT = 80
 
 /** Календарный день оплаты в Якутске: «2026-12-02». */
 export function yakutskDayKey(at: string | number | Date): string {
@@ -169,9 +173,16 @@ export function creditSmilePayment(
   state: AppProgress,
   eventId: string,
   at: string,
+  placeId?: string,
 ): SmilePaymentCredit {
   const before = getLevelForPayments(state.activity.smilePayments)
   state.activity.smilePayments += 1
+  if (placeId) {
+    state.activity.recentPayments = [
+      ...(state.activity.recentPayments ?? []),
+      { eventId, placeId, at },
+    ].slice(-RECENT_PAYMENTS_LIMIT)
+  }
   const day = yakutskDayKey(at)
   if (!state.activity.paymentDays.includes(day)) {
     state.activity.paymentDays = [...state.activity.paymentDays, day].sort()

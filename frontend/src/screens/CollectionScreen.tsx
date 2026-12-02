@@ -12,8 +12,13 @@ import {
   PLACE_MUSEUM_ID,
   PLACE_SHOP_ID,
   SHARED_QUEST_BADGE_IDS,
+  BADGE_CHALLENGER_ID,
+  BADGE_FAMILY_WEEK_ID,
 } from '@shared/data/catalog'
 import { useKidsLink } from '../kidsLink/KidsLinkProvider'
+import { WeeklyChallenges } from '../challenges/WeeklyChallenges'
+import { useWeeklyChallenges } from '../challenges/useWeeklyChallenges'
+import type { ChallengeView } from '@shared/state/challengeLogic'
 import type { Badge } from '@shared/data/types'
 import { Icon } from '../icons'
 import { Icon3D, type Icon3DName } from '../ui'
@@ -53,13 +58,28 @@ export function CollectionScreen() {
   } = useAppState()
 
   const kidsLink = useKidsLink()
-  // Значки за совместные задания с ребёнком приходят из «Улыбки Kids».
-  const allEarned = [
-    ...earnedBadges,
-    ...kidsLink.earnedBadges.filter(
-      (kb) => !earnedBadges.some((b) => b.badgeId === kb.badgeId),
-    ),
-  ]
+  const challenges = useWeeklyChallenges()
+  // Значки за совместные задания и челленджи считаются из событий.
+  const allEarned = [...earnedBadges]
+  for (const extra of [...kidsLink.earnedBadges, ...challenges.rewards.badges]) {
+    if (!allEarned.some((b) => b.badgeId === extra.badgeId)) allEarned.push(extra)
+  }
+
+  const scrollToKidsQuests = () => {
+    window.setTimeout(() => {
+      document.getElementById('kids-quests')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }, 350)
+  }
+
+  const openChallenge = (challenge: ChallengeView) => {
+    if (challenge.id === 'family-2') {
+      goToFamily()
+      scrollToKidsQuests()
+      return
+    }
+    // Оплаты улыбкой — у партнёров на карте.
+    goToMap()
+  }
 
   const listRef = useRef<HTMLUListElement | null>(null)
   const savedScroll = useRef(0)
@@ -133,6 +153,8 @@ export function CollectionScreen() {
       ctaLabel = 'К заданию'
     } else if (SHARED_QUEST_BADGE_IDS.includes(badge.id)) {
       ctaLabel = 'К совместным заданиям'
+    } else if (badge.id === BADGE_FAMILY_WEEK_ID || badge.id === BADGE_CHALLENGER_ID) {
+      ctaLabel = 'К челленджам'
     } else if (badge.id === BADGE_WEEK_STREAK_ID) {
       progressLabel = `Серия: ${Math.min(streakInfo.current, STREAK_BADGE_DAYS)} из ${STREAK_BADGE_DAYS} дней`
       ctaLabel = 'К программе'
@@ -195,9 +217,14 @@ export function CollectionScreen() {
     }
     if (SHARED_QUEST_BADGE_IDS.includes(badge.id)) {
       goToFamily()
+      scrollToKidsQuests()
+      return
+    }
+    if (badge.id === BADGE_FAMILY_WEEK_ID || badge.id === BADGE_CHALLENGER_ID) {
+      closeDetail()
       window.setTimeout(() => {
-        document.getElementById('kids-quests')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-      }, 350)
+        document.getElementById('weekly-challenges-title')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      }, 200)
     }
   }
 
@@ -282,6 +309,8 @@ export function CollectionScreen() {
         variant="full"
         weekBadgeEarned={earnedBadges.some((badge) => badge.badgeId === BADGE_WEEK_STREAK_ID)}
       />
+
+      <WeeklyChallenges onOpen={openChallenge} />
 
       <article
         className="loyalty-progress"

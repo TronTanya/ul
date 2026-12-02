@@ -17,6 +17,7 @@ export type AppNotificationKind =
   | 'badge'
   | 'family'
   | 'streak'
+  | 'challenge'
   | 'system'
 
 export type AppNotification = {

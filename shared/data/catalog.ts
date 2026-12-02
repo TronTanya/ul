@@ -70,6 +70,9 @@ export const BADGE_WEEK_STREAK_ID = 'badge-week-streak'
 export const BADGE_THEATRE_TOGETHER_ID = 'badge-theatre-together'
 export const BADGE_PARK_TOGETHER_ID = 'badge-park-together'
 export const BADGE_FAMILY_TEAM_ID = 'badge-family-team'
+/** Значки за челленджи недели. */
+export const BADGE_FAMILY_WEEK_ID = 'badge-family-week'
+export const BADGE_CHALLENGER_ID = 'badge-challenger'
 /** Порог уникальных мест для «Знатока района». */
 export const DISTRICT_EXPERT_REQUIRED = 3
 
@@ -267,6 +270,21 @@ export const BADGES: readonly Badge[] = [
       'Первое выполненное совместное задание с ребёнком в «Улыбке Kids».',
     questId: null,
     imageSrc: '/badges/family-team.svg',
+  },
+  {
+    id: BADGE_FAMILY_WEEK_ID,
+    title: 'Неделя вместе',
+    condition:
+      'Челлендж недели: 2 совместных задания с ребёнком в «Улыбке Kids» за одну неделю.',
+    questId: null,
+    imageSrc: '/badges/family-week.svg',
+  },
+  {
+    id: BADGE_CHALLENGER_ID,
+    title: 'Челленджер недели',
+    condition: 'Все челленджи одной недели выполнены.',
+    questId: null,
+    imageSrc: '/badges/challenger.svg',
   },
 ] as const
 

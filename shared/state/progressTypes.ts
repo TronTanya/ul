@@ -73,6 +73,15 @@ export type ActivityProgress = {
   paymentDays: string[]
   /** Включена демо-серия для показа. */
   demoStreakApplied: boolean
+  /** Последние одобренные оплаты улыбкой (для челленджей недели). */
+  recentPayments: SmilePaymentRecord[]
+}
+
+/** Одобренная оплата улыбкой у партнёра. */
+export type SmilePaymentRecord = {
+  eventId: string
+  placeId: string
+  at: string
 }
 
 export type AppProgress = {
