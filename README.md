@@ -60,7 +60,6 @@ npm run server     # http://localhost:8787  (или: cd backend && npm start)
 
 | Метод | Путь | Что делает |
 |---|---|---|
- |
 | GET | `/api/catalog` | Города, места, программа кофе, квест, значки |
 | GET | `/api/metrics` | Пользователи, MAU, Retention D7/D30, оплаты улыбкой, доля с достижениями |
 | GET | `/api/progress` | Прогресс пользователя |
