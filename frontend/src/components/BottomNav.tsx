@@ -43,7 +43,6 @@ export function BottomNav({ active, onChange }: BottomNavProps) {
             <Icon
               name={TAB_ICONS[tab.id]}
               size={24}
-              tone={selected ? 'active' : 'inactive'}
               className="bottom-nav__icon"
             />
             <span className="bottom-nav__label">{tab.label}</span>

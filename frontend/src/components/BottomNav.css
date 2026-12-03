@@ -1,6 +1,6 @@
 .bottom-nav {
-  --nav-pad: 8px;
-  --nav-gap: 0px;
+  --nav-pad: 5px;
+  --nav-gap: 4px;
   --nav-col: calc((100% - 2 * var(--nav-pad) - 3 * var(--nav-gap)) / 4);
   position: sticky;
   bottom: 0;
@@ -9,71 +9,66 @@
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--nav-gap);
-  margin: 0;
-  /* Макет: панель 83px во всю ширину, разделитель сверху, место под home indicator. */
-  padding: 6px var(--nav-pad) calc(10px + max(var(--safe-bottom), 14px));
-  background: color-mix(in srgb, var(--white) 94%, transparent);
-  border-top: 1px solid color-mix(in srgb, var(--graphite) 10%, transparent);
-  box-shadow: 0 -8px 20px rgba(36, 47, 55, 0.06);
-  backdrop-filter: blur(18px) saturate(1.25);
-  -webkit-backdrop-filter: blur(18px) saturate(1.25);
+  isolation: isolate;
+  margin: 8px 12px max(10px, var(--safe-bottom));
+  padding: var(--nav-pad);
+  border: 1px solid #d5e5dc;
+  border-radius: 24px;
+  background: linear-gradient(165deg, #fff 30%, #f5faf7 100%);
+  box-shadow: 0 8px 20px rgb(22 61 39 / 14%), 0 2px 6px rgb(22 61 39 / 6%);
 }
 
-/* «Таблетка» 60×30 под иконкой активной вкладки — перетекает между вкладками. */
 .bottom-nav__pill {
   position: absolute;
-  top: 6px;
-  left: calc(
-    var(--nav-pad) + var(--nav-index, 0) * (var(--nav-col) + var(--nav-gap)) +
-      (var(--nav-col) - 60px) / 2
-  );
-  width: 60px;
-  height: 30px;
-  border-radius: 999px;
-  background: #e6f4e8;
-  transition: left 520ms var(--ease-bounce);
+  inset-block: var(--nav-pad);
+  inset-inline-start: var(--nav-pad);
+  width: var(--nav-col);
+  transform: translateX(calc(var(--nav-index, 0) * (100% + var(--nav-gap))));
+  border-radius: 18px;
+  background: linear-gradient(155deg, #218547, #0d6335 88%);
+  box-shadow: 0 3px 8px rgb(13 99 53 / 24%), inset 0 1px 0 rgb(255 255 255 / 24%);
+  transition: transform 280ms var(--ease-out);
   pointer-events: none;
 }
 
 .bottom-nav__item {
   position: relative;
   z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 5px;
   min-width: 0;
-  min-height: 52px;
-  padding: 3px 2px 0;
-  justify-content: flex-start;
-  border: none;
-  border-radius: 16px;
+  min-height: 57px;
+  padding: 5px 2px;
+  border: 0;
+  border-radius: 18px;
   background: transparent;
-  color: var(--text-muted);
-  transition:
-    color var(--motion-nav) var(--ease-out),
-    background-color var(--motion-nav) var(--ease-out),
-    transform var(--motion-fast) var(--ease-out);
+  color: #42584c;
+  cursor: pointer;
+  transition: transform var(--motion-fast) var(--ease-out);
 }
 
 .bottom-nav__item:active {
-  transform: scale(0.94);
+  transform: scale(0.95);
+}
+
+.bottom-nav__item:focus-visible {
+  outline: 2px solid #145c37;
+  outline-offset: -2px;
 }
 
 .bottom-nav__item.is-active {
-  color: var(--green-dark);
+  color: var(--white);
+}
+
+.bottom-nav__item.is-active:focus-visible {
+  outline-color: var(--white);
 }
 
 .bottom-nav__icon {
-  width: 24px;
-  height: 24px;
-  transition: transform var(--motion-nav) var(--ease-spring);
-}
-
-.bottom-nav__item.is-active .bottom-nav__icon {
-  transform: scale(1.04);
-  animation: nav-icon-bounce 520ms var(--ease-out) both;
+  width: 23px;
+  height: 23px;
 }
 
 .bottom-nav__label {
@@ -81,33 +76,28 @@
   overflow: hidden;
   text-overflow: ellipsis;
   font-family: var(--font-ui);
-  font-size: var(--text-nav);
-  font-weight: 400;
-  line-height: 13px;
-  letter-spacing: 0.01em;
+  font-size: clamp(11px, 3.2vw, 13px);
+  font-weight: 600;
+  line-height: 1.15;
   white-space: nowrap;
-  color: inherit;
 }
 
-.bottom-nav__item.is-active .bottom-nav__label {
-  color: var(--green-dark);
-  font-weight: 400;
+@media (hover: hover) {
+  .bottom-nav__item:not(.is-active):hover {
+    background: #eaf3ed;
+  }
 }
 
 @media (max-width: 340px) {
   .bottom-nav {
-    --nav-pad: 4px;
-  }
-
-  .bottom-nav__label {
-    font-size: 11px;
+    --nav-gap: 2px;
+    margin-inline: 8px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .bottom-nav__pill,
-  .bottom-nav__item.is-active .bottom-nav__icon {
-    animation: none;
+  .bottom-nav__item {
     transition: none;
   }
 }

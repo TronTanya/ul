@@ -12,6 +12,7 @@ import { BottomSheet, Button, StatusLabel } from '../ui'
 import { Icon3D } from '../ui/Icon3D'
 import type { FamilyQuest, FamilySnapshot } from './api'
 import { useKidsLink } from './kidsLinkContext'
+import { SBER_FAMILY_ID } from './KidsLinkProvider'
 import './KidsLinkSection.css'
 
 export const KIDS_QUESTS_ANCHOR = 'kids-quests'
@@ -184,7 +185,7 @@ function SharedQuestCard({ quest, childName }: { quest: FamilyQuest; childName: 
 /** Совместные задания с ребёнком из «Улыбки Kids» — в стиле карточки «Вместе в музей». */
 export function KidsQuestCards() {
   const link = useKidsLink()
-  const { isAuthenticated } = useAuth()
+  const { isAuthenticated, profile } = useAuth()
   const [picker, setPicker] = useState(false)
 
   if (link.status === 'off') return null
@@ -212,6 +213,10 @@ export function KidsQuestCards() {
                 Подключить семью из Сбер ID
               </Button>
             ) : null}
+            <Button fullWidth variant="secondary" disabled={link.busy}
+              onClick={() => void link.create(profile?.shortName ?? 'Взрослый')}>
+              Создать семью по коду
+            </Button>
           </>
         )}
       </section>
@@ -230,6 +235,15 @@ export function KidsQuestCards() {
         <h2 className="kids-quests__title">Совместные задания</h2>
         <span className="kids-quests__with">Ребёнок: {childName} · «Улыбка Kids»</span>
       </div>
+
+      {snapshot.family.id === SBER_FAMILY_ID ? (
+        <button type="button" className="kids-card__cancel" disabled={link.busy}
+          onClick={() => void link.leave()}>
+          Выйти из демо-семьи
+        </button>
+      ) : (
+        <p className="kids-link__hint">Код для подключения в «Улыбке Kids» — <strong>{snapshot.family.code}</strong></p>
+      )}
 
       {active.length === 0 ? (
         <p className="kids-link__hint">

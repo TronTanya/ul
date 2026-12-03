@@ -204,6 +204,14 @@
   inset: 0;
 }
 
+.map-stage__canvas--local {
+  background: #eceee4;
+}
+
+.map-stage__canvas--local .leaflet-control-attribution {
+  font-size: 11px;
+}
+
 .map-stage__status {
   position: absolute;
   inset: 0;

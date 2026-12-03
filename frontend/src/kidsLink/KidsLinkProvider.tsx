@@ -201,12 +201,11 @@ export function KidsLinkProvider({ children }: { children: ReactNode }) {
   // Вход через Сбер ID (имитация): семья из Сбера сразу связана с «Улыбкой Kids».
   useEffect(() => {
     if (!enabled || !isAuthenticated || offline) return
-    const inSberFamily = status === 'linked' && snapshot?.family.id === SBER_FAMILY_ID
-    if (status === 'loading' || inSberFamily) return
+    if (status !== 'none') return
     if (sberTried.current || sberOptedOut()) return
     sberTried.current = true
     sberLinkFamily(profile?.shortName ?? 'Взрослый').then(apply, () => setOffline(true))
-  }, [enabled, isAuthenticated, status, snapshot, offline, profile?.shortName, apply])
+  }, [enabled, isAuthenticated, status, offline, profile?.shortName, apply])
 
   const run = useCallback(
     async (task: () => Promise<FamilySnapshot>, fallback: string) => {
@@ -239,7 +238,7 @@ export function KidsLinkProvider({ children }: { children: ReactNode }) {
       error,
       offline,
       create: (name) => {
-        setSberOptOut(false)
+        setSberOptOut(true)
         return run(() => createFamily(name), 'Не удалось создать семью')
       },
       linkSber: () => {

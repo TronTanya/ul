@@ -12,8 +12,8 @@ import {
 } from '@shared/data/catalog'
 import type { MapFilterId, Place, UserFix } from '@shared/data/types'
 import { Icon } from '../icons'
-import { CAMERA_YAKUTSK } from '../map/config'
-import { DgMapFallback } from '../map/DgMapFallback'
+import { CAMERA_YAKUTSK, getMapKey } from '../map/config'
+import { YakutskMapFallback } from '../map/YakutskMapFallback'
 import {
   GeolocationAbortedError,
   requestForegroundFix,
@@ -68,11 +68,10 @@ export function MapScreen() {
     }
   }
   const [retryToken, setRetryToken] = useState(0)
-  // Если MapGL из этой сети уже не грузился — сразу показываем Maps API 2.0.
-  const [preferredEngine, setPreferredEngine] = useState<'mapgl' | 'dg'>(() =>
-    isMapglKnownUnreachable() ? 'dg' : 'mapgl',
+  const [preferredEngine, setPreferredEngine] = useState<'mapgl' | 'local'>(() =>
+    !getMapKey() || isMapglKnownUnreachable() ? 'local' : 'mapgl',
   )
-  const [dgFailed, setDgFailed] = useState(false)
+  const [localMapFailed, setLocalMapFailed] = useState(false)
   const [userFix, setUserFix] = useState<UserFix | null>(null)
   const [recenterOnce, setRecenterOnce] = useState(false)
   const [geoMessage, setGeoMessage] = useState<string | null>(null)
@@ -159,10 +158,9 @@ export function MapScreen() {
     retryToken,
   })
 
-  // MapGL не загрузился — переключаемся на Maps API 2.0.
   const mapEngine =
-    preferredEngine === 'mapgl' && status.kind === 'error' ? 'dg' : preferredEngine
-  const mapReady = status.kind === 'ready' || (mapEngine === 'dg' && !dgFailed)
+    preferredEngine === 'mapgl' && status.kind === 'error' ? 'local' : preferredEngine
+  const mapReady = status.kind === 'ready' || (mapEngine === 'local' && !localMapFailed)
 
   useEffect(() => {
     if (status.kind !== 'ready') return
@@ -170,8 +168,8 @@ export function MapScreen() {
   }, [status.kind, invalidateSize, selectedPlaceId, searchOpen])
 
   const retryMap = useCallback(() => {
-    setDgFailed(false)
-    setPreferredEngine('mapgl')
+    setLocalMapFailed(false)
+    setPreferredEngine(getMapKey() ? 'mapgl' : 'local')
     setRetryToken((token) => token + 1)
   }, [])
 
@@ -366,19 +364,21 @@ export function MapScreen() {
       <div className="map-stage" aria-label="Карта Якутска">
         <div
           ref={containerRef}
-          className={`map-stage__canvas${mapEngine === 'dg' ? ' map-stage__canvas--parked' : ''}`}
+          className={`map-stage__canvas${mapEngine === 'local' ? ' map-stage__canvas--parked' : ''}`}
         />
 
-        {mapEngine === 'dg' && !dgFailed ? (
-          <DgMapFallback
+        {mapEngine === 'local' && !localMapFailed ? (
+          <YakutskMapFallback
+            key={retryToken}
             places={places}
             selectedPlaceId={selectedPlaceId}
             userFix={userFix}
+            recenterOnce={recenterOnce}
             initialCamera={camera}
-            focusPlaceId={selectedPlaceId}
             onMarkerClick={selectPlace}
             onCameraChange={setCamera}
-            onFailed={() => setDgFailed(true)}
+            onRecenterDone={onRecenterDone}
+            onFailed={() => setLocalMapFailed(true)}
           />
         ) : null}
 
@@ -392,7 +392,7 @@ export function MapScreen() {
           </div>
         ) : null}
 
-        {mapEngine === 'dg' && dgFailed ? (
+        {mapEngine === 'local' && localMapFailed ? (
           <div className="map-stage__status map-stage__status--error">
             <div className="map-stage__error-card" role="alert">
               <div className="map-stage__error-head">
@@ -402,7 +402,7 @@ export function MapScreen() {
                 <div>
                   <p className="map-stage__status-title">Карта недоступна</p>
                   <p className="map-stage__status-copy">
-                    Не удалось показать карту Якутска. Проверьте сеть и ключ 2ГИС.
+                    Не удалось загрузить карту Якутска. Проверьте подключение и повторите попытку.
                   </p>
                 </div>
               </div>
