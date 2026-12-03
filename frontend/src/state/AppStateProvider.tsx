@@ -1,8 +1,7 @@
 import {
-  createContext,
   useCallback,
-  useContext,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -59,6 +58,7 @@ import {
   type ServerCommand,
   type ServerSync,
 } from '../api/serverSync'
+import { AppStateContext } from './appStateContext'
 
 type SimulatePurchaseInput = {
   placeId: string
@@ -86,7 +86,7 @@ type CompleteDemoVisitInput = {
   eventId?: string
 }
 
-type AppStateContextValue = {
+export type AppStateContextValue = {
   progress: AppProgress
   coffeeStamps: number
   coffeeRequired: number
@@ -122,8 +122,6 @@ type AppStateContextValue = {
   resetProgress: () => void
 }
 
-const AppStateContext = createContext<AppStateContextValue | null>(null)
-
 function persist(next: AppProgress): AppProgress {
   saveProgress(next)
   return next
@@ -133,7 +131,9 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   const [progress, setProgress] = useState<AppProgress>(() => loadProgress())
   const [lastMessage, setLastMessage] = useState<string | null>(null)
   const progressRef = useRef(progress)
-  progressRef.current = progress
+  useLayoutEffect(() => {
+    progressRef.current = progress
+  }, [progress])
   const syncRef = useRef<ServerSync | null>(null)
 
   // Сервер — источник истины, если задан VITE_API_URL.
@@ -372,10 +372,3 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   )
 }
 
-export function useAppState(): AppStateContextValue {
-  const ctx = useContext(AppStateContext)
-  if (!ctx) {
-    throw new Error('useAppState должен вызываться внутри AppStateProvider')
-  }
-  return ctx
-}

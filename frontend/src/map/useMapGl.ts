@@ -16,6 +16,7 @@ import {
   MARKER_SIZE,
   USER_MARKER_ICON,
 } from './markers'
+import { useLatestRef } from '../hooks/useLatestRef'
 
 type MapglApi = Awaited<ReturnType<typeof loadMapGl>>
 type MapInstance = InstanceType<MapglApi['Map']>
@@ -127,17 +128,11 @@ export function useMapGl({
   const markersRef = useRef<MarkerInstance[]>([])
   const userMarkerRef = useRef<MarkerInstance | null>(null)
   const accuracyRef = useRef<CircleInstance | null>(null)
-  const onMarkerClickRef = useRef(onMarkerClick)
-  const onUserDragRef = useRef(onUserDrag)
-  const onCameraChangeRef = useRef(onCameraChange)
-  const onRecenterDoneRef = useRef(onRecenterDone)
-  const initialCameraRef = useRef(initialCamera)
-
-  onMarkerClickRef.current = onMarkerClick
-  onUserDragRef.current = onUserDrag
-  onCameraChangeRef.current = onCameraChange
-  onRecenterDoneRef.current = onRecenterDone
-  initialCameraRef.current = initialCamera
+  const onMarkerClickRef = useLatestRef(onMarkerClick)
+  const onUserDragRef = useLatestRef(onUserDrag)
+  const onCameraChangeRef = useLatestRef(onCameraChange)
+  const onRecenterDoneRef = useLatestRef(onRecenterDone)
+  const initialCameraRef = useLatestRef(initialCamera)
 
   const [status, setStatus] = useState<MapStatus>({ kind: 'loading' })
 
@@ -254,7 +249,7 @@ export function useMapGl({
       mapRef.current = null
       mapglRef.current = null
     }
-  }, [retryToken, containerEpoch])
+  }, [retryToken, containerEpoch, initialCameraRef, onUserDragRef, onCameraChangeRef])
 
   useEffect(() => {
     const map = mapRef.current
@@ -283,7 +278,7 @@ export function useMapGl({
       })
       markersRef.current.push(marker)
     }
-  }, [places, selectedPlaceId, status.kind])
+  }, [places, selectedPlaceId, status.kind, onMarkerClickRef])
 
   useEffect(() => {
     const map = mapRef.current
@@ -325,7 +320,7 @@ export function useMapGl({
       map.setCenter(coords)
       onRecenterDoneRef.current()
     }
-  }, [userFix, recenterOnce, status.kind])
+  }, [userFix, recenterOnce, status.kind, onRecenterDoneRef])
 
   const flyTo = useCallback((preset: CameraPreset) => {
     const map = mapRef.current

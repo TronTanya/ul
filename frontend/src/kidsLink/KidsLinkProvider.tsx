@@ -1,7 +1,5 @@
 import {
-  createContext,
   useCallback,
-  useContext,
   useEffect,
   useMemo,
   useRef,
@@ -15,7 +13,7 @@ import {
 } from '@shared/data/catalog'
 import type { EarnedBadge } from '@shared/state/progressTypes'
 import { hasSeen, markSeenSilently, notify, type NotifyInput } from '../notifications/store'
-import { useAuth } from '../state/AuthProvider'
+import { useAuth } from '../state/authContext'
 import {
   cancelQuest,
   createFamily,
@@ -30,6 +28,7 @@ import {
   type FamilySnapshot,
   type QuestTemplate,
 } from './api'
+import { KidsLinkContext } from './kidsLinkContext'
 
 const POLL_MS = 5000
 /** Взрослый сам отключил семью — не подключаем снова автоматически. */
@@ -56,7 +55,7 @@ function setSberOptOut(value: boolean) {
 
 export type KidsLinkStatus = 'off' | 'loading' | 'none' | 'linked'
 
-type KidsLinkValue = {
+export type KidsLinkValue = {
   status: KidsLinkStatus
   snapshot: FamilySnapshot | null
   templates: QuestTemplate[]
@@ -77,16 +76,8 @@ type KidsLinkValue = {
   waitingForMe: number
 }
 
-const KidsLinkContext = createContext<KidsLinkValue | null>(null)
-
-export function useKidsLink(): KidsLinkValue {
-  const ctx = useContext(KidsLinkContext)
-  if (!ctx) throw new Error('useKidsLink outside KidsLinkProvider')
-  return ctx
-}
-
 /** Значки взрослого за выполненные совместные задания (по одному на вид). */
-export function sharedQuestBadges(snapshot: FamilySnapshot | null): EarnedBadge[] {
+function sharedQuestBadges(snapshot: FamilySnapshot | null): EarnedBadge[] {
   if (!snapshot) return []
   const done = snapshot.quests
     .filter((q) => q.status === 'done')
@@ -189,24 +180,23 @@ export function KidsLinkProvider({ children }: { children: ReactNode }) {
     for (const e of events) notify({ kind: 'family', ...e })
   }, [])
 
-  const refresh = useCallback(async () => {
-    if (!enabled) return
-    try {
-      apply(await fetchFamily())
-    } catch {
-      setOffline(true)
-      setStatus((s) => (s === 'loading' ? 'none' : s))
-    }
-  }, [enabled, apply])
+  const markOffline = useCallback(() => {
+    setOffline(true)
+    setStatus((s) => (s === 'loading' ? 'none' : s))
+  }, [])
 
+  // Опрос сервера семьи: состояние меняется только когда пришёл ответ.
   useEffect(() => {
     if (!enabled) return
-    void refresh()
+    const poll = () => {
+      fetchFamily().then(apply, markOffline)
+    }
+    poll()
     const id = window.setInterval(() => {
-      if (document.visibilityState === 'visible') void refresh()
+      if (document.visibilityState === 'visible') poll()
     }, POLL_MS)
     return () => window.clearInterval(id)
-  }, [enabled, refresh])
+  }, [enabled, apply, markOffline])
 
   // Вход через Сбер ID (имитация): семья из Сбера сразу связана с «Улыбкой Kids».
   useEffect(() => {

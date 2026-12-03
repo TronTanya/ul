@@ -9,8 +9,8 @@ import {
   QUEST_DEMO_MEMBERS,
   getParticipantById,
 } from '@shared/data/family'
-import { useAppNav } from '../../state/AppNavContext'
-import { useAppState } from '../../state/AppStateProvider'
+import { useAppNav } from '../../state/appNav'
+import { useAppState } from '../../state/appStateContext'
 import { DEMO_MUSEUM_VISIT_EVENT_ID } from '@shared/state/questLogic'
 import {
   formatQuestMemberNames,
@@ -65,13 +65,12 @@ export function MuseumQuestDetail({ onBack }: MuseumQuestDetailProps) {
   const confirmRef = useRef<HTMLButtonElement>(null)
 
   const alreadyDone = quest.status === 'completed' || hasMuseumBadge
-  const [phase, setPhase] = useState<VisitUiPhase>(() =>
-    alreadyDone ? 'completed' : 'idle',
-  )
+  const [localPhase, setPhase] = useState<VisitUiPhase>('idle')
+  // Квест уже засчитан (здесь или на сервере) — всегда показываем итог.
+  const phase: VisitUiPhase = alreadyDone ? 'completed' : localPhase
 
   useEffect(() => {
     if (quest.status === 'completed' || hasMuseumBadge) {
-      setPhase('completed')
       if (quest.participantIds.length > 0) {
         setQuestMembers(quest.participantIds)
       } else {

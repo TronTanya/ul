@@ -1,7 +1,5 @@
 import {
-  createContext,
   useCallback,
-  useContext,
   useEffect,
   useMemo,
   useState,
@@ -20,8 +18,9 @@ import {
   loadFamilyPurchases,
   saveFamilyPurchases,
 } from './familyPurchaseStorage'
+import { FamilyPurchaseContext } from './familyPurchaseContext'
 
-type FamilyPurchaseContextValue = {
+export type FamilyPurchaseContextValue = {
   selectedParticipantId: string
   setSelectedParticipantId: (id: string) => void
   purchaseAccessEnabled: boolean
@@ -37,9 +36,6 @@ type FamilyPurchaseContextValue = {
   /** @deprecated */
   seedNelliDemoPurchase: () => void
 }
-
-const FamilyPurchaseContext =
-  createContext<FamilyPurchaseContextValue | null>(null)
 
 function persist(next: FamilyPurchaseState): FamilyPurchaseState {
   saveFamilyPurchases(next)
@@ -183,12 +179,3 @@ export function FamilyPurchaseProvider({ children }: { children: ReactNode }) {
   )
 }
 
-export function useFamilyPurchases(): FamilyPurchaseContextValue {
-  const ctx = useContext(FamilyPurchaseContext)
-  if (!ctx) {
-    throw new Error(
-      'useFamilyPurchases должен вызываться внутри FamilyPurchaseProvider',
-    )
-  }
-  return ctx
-}

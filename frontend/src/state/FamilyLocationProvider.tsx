@@ -1,7 +1,5 @@
 import {
-  createContext,
   useCallback,
-  useContext,
   useEffect,
   useMemo,
   useRef,
@@ -23,8 +21,9 @@ import {
   loadFamilyLocation,
   saveFamilyLocation,
 } from './familyLocationStorage'
+import { FamilyLocationContext } from './familyLocationContext'
 
-type FamilyLocationContextValue = {
+export type FamilyLocationContextValue = {
   sharingEnabled: boolean
   /** Снимок выбранного ребёнка (совместимость). */
   snapshot: DemoPhoneSnapshot | null
@@ -42,9 +41,6 @@ type FamilyLocationContextValue = {
   debugSetSnapshot: (snapshot: DemoPhoneSnapshot | null) => void
   debugSetUnavailable: (value: boolean) => void
 }
-
-const FamilyLocationContext =
-  createContext<FamilyLocationContextValue | null>(null)
 
 function persist(next: FamilyLocationState): FamilyLocationState {
   saveFamilyLocation(next)
@@ -274,12 +270,3 @@ export function FamilyLocationProvider({ children }: { children: ReactNode }) {
   )
 }
 
-export function useFamilyLocation(): FamilyLocationContextValue {
-  const ctx = useContext(FamilyLocationContext)
-  if (!ctx) {
-    throw new Error(
-      'useFamilyLocation должен вызываться внутри FamilyLocationProvider',
-    )
-  }
-  return ctx
-}

@@ -7,8 +7,8 @@ import {
   pluralPayments,
   yakutskDayKey,
 } from '@shared/state/activityLogic'
-import { useAppState } from '../state/AppStateProvider'
-import { useFamilyPurchases } from '../state/FamilyPurchaseProvider'
+import { useAppState } from '../state/appStateContext'
+import { useFamilyPurchases } from '../state/familyPurchaseContext'
 import { STREAK_REMINDER_HOUR, scheduleStreakReminder } from './deliver'
 import {
   hasSeen,

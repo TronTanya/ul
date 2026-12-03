@@ -9,6 +9,7 @@ import {
   type DgTileEvent,
 } from './loadDgMaps'
 import type { CameraState } from './useMapGl'
+import { useLatestRef } from '../hooks/useLatestRef'
 
 /** Сколько ждать тайл, прежде чем запросить его с другого сервера. */
 const TILE_STALL_MS = 6_000
@@ -114,12 +115,9 @@ export function DgMapFallback({
   const mapRef = useRef<DgMap | null>(null)
   const markersRef = useRef<DgMarker[]>([])
   const userMarkerRef = useRef<DgMarker | null>(null)
-  const onMarkerClickRef = useRef(onMarkerClick)
-  const onCameraChangeRef = useRef(onCameraChange)
-  const onFailedRef = useRef(onFailed)
-  onMarkerClickRef.current = onMarkerClick
-  onCameraChangeRef.current = onCameraChange
-  onFailedRef.current = onFailed
+  const onMarkerClickRef = useLatestRef(onMarkerClick)
+  const onCameraChangeRef = useLatestRef(onCameraChange)
+  const onFailedRef = useLatestRef(onFailed)
 
   const [ready, setReady] = useState(false)
 
@@ -210,7 +208,7 @@ export function DgMapFallback({
       marker.on('click', () => onMarkerClickRef.current(placeId))
       markersRef.current.push(marker)
     }
-  }, [places, selectedPlaceId, ready])
+  }, [places, selectedPlaceId, ready, onMarkerClickRef])
 
   useEffect(() => {
     const map = mapRef.current

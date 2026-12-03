@@ -1,7 +1,7 @@
 import { getParticipantById } from '@shared/data/family'
-import { useAppNav } from '../../state/AppNavContext'
-import { useFamilyLocation } from '../../state/FamilyLocationProvider'
-import { useFamilyPurchases } from '../../state/FamilyPurchaseProvider'
+import { useAppNav } from '../../state/appNav'
+import { useFamilyLocation } from '../../state/familyLocationContext'
+import { useFamilyPurchases } from '../../state/familyPurchaseContext'
 import { Icon } from '../../icons'
 import { FamilyDetailShell } from './FamilyDetailShell'
 

@@ -1,5 +1,5 @@
 import { FAMILY_QUEST, getPlaceById } from '@shared/data/catalog'
-import { useAppState } from '../state/AppStateProvider'
+import { useAppState } from '../state/appStateContext'
 import './QuestCard.css'
 
 type QuestCardProps = {

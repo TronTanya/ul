@@ -7,11 +7,11 @@ import {
 } from '@shared/data/catalog'
 import { formatChildAge, KIDS_APP_CHILD } from '@shared/data/family'
 import { Icon } from '../icons'
-import { useAuth } from '../state/AuthProvider'
+import { useAuth } from '../state/authContext'
 import { BottomSheet, Button, StatusLabel } from '../ui'
 import { Icon3D } from '../ui/Icon3D'
 import type { FamilyQuest, FamilySnapshot } from './api'
-import { useKidsLink } from './KidsLinkProvider'
+import { useKidsLink } from './kidsLinkContext'
 import './KidsLinkSection.css'
 
 export const KIDS_QUESTS_ANCHOR = 'kids-quests'

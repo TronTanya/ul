@@ -1,6 +1,6 @@
 import { CITIES } from '@shared/data/catalog'
 import { Icon } from '../icons'
-import { useAppNav } from '../state/AppNavContext'
+import { useAppNav } from '../state/appNav'
 import { BottomSheet, StatusLabel } from '../ui'
 import './CitySelector.css'
 

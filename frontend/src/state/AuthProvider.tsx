@@ -1,7 +1,5 @@
 import {
-  createContext,
   useCallback,
-  useContext,
   useMemo,
   useState,
   type ReactNode,
@@ -12,15 +10,14 @@ import {
   SBER_PROFILE,
   type SberProfile,
 } from './authStorage'
+import { AuthContext } from './authContext'
 
-type AuthContextValue = {
+export type AuthContextValue = {
   isAuthenticated: boolean
   profile: SberProfile | null
   loginWithSberId: () => Promise<void>
   logout: () => void
 }
-
-const AuthContext = createContext<AuthContextValue | null>(null)
 
 const LOGIN_DELAY_MS = 1400
 
@@ -55,10 +52,3 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }
 
-export function useAuth(): AuthContextValue {
-  const ctx = useContext(AuthContext)
-  if (!ctx) {
-    throw new Error('useAuth должен вызываться внутри AuthProvider')
-  }
-  return ctx
-}

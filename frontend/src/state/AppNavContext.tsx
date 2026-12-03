@@ -1,7 +1,5 @@
 import {
-  createContext,
   useCallback,
-  useContext,
   useMemo,
   useState,
   type ReactNode,
@@ -10,6 +8,7 @@ import { DEFAULT_CITY_ID } from '@shared/data/catalog'
 import { NELLI_ID } from '@shared/data/family'
 import { requestMapFocus } from '../map/session'
 import { DEFAULT_TAB, type TabId } from '../navigation/tabs'
+import { AppNavContext } from './appNav'
 
 /** Экраны поверх вкладки — не отдельные пункты нижней навигации. */
 export type OverlayId = 'coffee' | 'family' | null
@@ -39,7 +38,7 @@ type CoffeeOrigin = {
   placeId: string | null
 }
 
-type AppNavContextValue = {
+export type AppNavContextValue = {
   activeTab: TabId
   setActiveTab: (tab: TabId) => void
   overlay: OverlayId
@@ -64,8 +63,6 @@ type AppNavContextValue = {
   closeFamilyPanel: () => void
   mapFocusNonce: number
 }
-
-const AppNavContext = createContext<AppNavContextValue | null>(null)
 
 export function AppNavProvider({ children }: { children: ReactNode }) {
   const [activeTab, setActiveTabState] = useState<TabId>(DEFAULT_TAB)
@@ -274,10 +271,3 @@ export function AppNavProvider({ children }: { children: ReactNode }) {
   )
 }
 
-export function useAppNav(): AppNavContextValue {
-  const ctx = useContext(AppNavContext)
-  if (!ctx) {
-    throw new Error('useAppNav должен вызываться внутри AppNavProvider')
-  }
-  return ctx
-}

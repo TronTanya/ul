@@ -21,7 +21,7 @@ import {
 import { getMapSession, patchMapSession } from '../map/session'
 import { isMapglKnownUnreachable } from '../map/loadMapGl'
 import { useMapGl } from '../map/useMapGl'
-import { useAppNav } from '../state/AppNavContext'
+import { useAppNav } from '../state/appNav'
 import { Button, CategoryFilter, SearchField } from '../ui'
 import './MapScreen.css'
 
@@ -31,22 +31,45 @@ const DEMO_ORIGIN = {
   latitude: CAMERA_YAKUTSK.center[1] + 0.002,
 }
 
+function getPendingFocusPlace() {
+  const id = getMapSession().pendingFocusPlaceId
+  return id ? getPlaceById(id) ?? null : null
+}
+
+function filterFromSession(saved: MapFilterId): MapFilterId {
+  return MAP_FILTERS.some((item) => item.id === saved) ? saved : 'all'
+}
+
 export function MapScreen() {
   const { openCoffee, goToFamily, mapFocusNonce } = useAppNav()
   const initial = getMapSession()
   const geoAbortRef = useRef<AbortController | null>(null)
 
-  const [filter, setFilter] = useState<MapFilterId>(
-    MAP_FILTERS.some((item) => item.id === initial.filter)
-      ? initial.filter
-      : 'all',
-  )
-  const [selectedPlaceId, setSelectedPlaceId] = useState<string | null>(
-    initial.selectedPlaceId,
-  )
+  const [filter, setFilter] = useState<MapFilterId>(() => {
+    const saved = filterFromSession(initial.filter)
+    const focus = getPendingFocusPlace()
+    return !focus || placeMatchesFilter(focus, saved) ? saved : 'all'
+  })
+  const [selectedPlaceId, setSelectedPlaceId] = useState<string | null>(() => {
+    const focus = getPendingFocusPlace()
+    if (focus) return focus.id
+    const saved = initial.selectedPlaceId ? getPlaceById(initial.selectedPlaceId) : undefined
+    return saved && placeMatchesFilter(saved, filterFromSession(initial.filter)) ? saved.id : null
+  })
+  // Запрос «показать место на карте» с других экранов: выделяем место сразу
+  // при рендере, а центрирование карты делает эффект ниже.
+  const [focusNonce, setFocusNonce] = useState(mapFocusNonce)
+  if (focusNonce !== mapFocusNonce) {
+    setFocusNonce(mapFocusNonce)
+    const focus = getPendingFocusPlace()
+    if (focus) {
+      setSelectedPlaceId(focus.id)
+      setFilter((current) => (placeMatchesFilter(focus, current) ? current : 'all'))
+    }
+  }
   const [retryToken, setRetryToken] = useState(0)
   // Если MapGL из этой сети уже не грузился — сразу показываем Maps API 2.0.
-  const [mapEngine, setMapEngine] = useState<'mapgl' | 'dg'>(() =>
+  const [preferredEngine, setPreferredEngine] = useState<'mapgl' | 'dg'>(() =>
     isMapglKnownUnreachable() ? 'dg' : 'mapgl',
   )
   const [dgFailed, setDgFailed] = useState(false)
@@ -96,14 +119,6 @@ export function MapScreen() {
   }, [filter, selectedPlaceId, camera])
 
   useEffect(() => {
-    if (!selectedPlaceId) return
-    const place = getPlaceById(selectedPlaceId)
-    if (!place || !placeMatchesFilter(place, filter)) {
-      setSelectedPlaceId(null)
-    }
-  }, [filter, selectedPlaceId])
-
-  useEffect(() => {
     return () => {
       geoAbortRef.current?.abort()
       geoAbortRef.current = null
@@ -144,14 +159,10 @@ export function MapScreen() {
     retryToken,
   })
 
+  // MapGL не загрузился — переключаемся на Maps API 2.0.
+  const mapEngine =
+    preferredEngine === 'mapgl' && status.kind === 'error' ? 'dg' : preferredEngine
   const mapReady = status.kind === 'ready' || (mapEngine === 'dg' && !dgFailed)
-
-  useEffect(() => {
-    if (status.kind === 'error' && mapEngine === 'mapgl') {
-      setMapEngine('dg')
-      setDgFailed(false)
-    }
-  }, [status.kind, mapEngine])
 
   useEffect(() => {
     if (status.kind !== 'ready') return
@@ -160,7 +171,7 @@ export function MapScreen() {
 
   const retryMap = useCallback(() => {
     setDgFailed(false)
-    setMapEngine('mapgl')
+    setPreferredEngine('mapgl')
     setRetryToken((token) => token + 1)
   }, [])
 
@@ -173,10 +184,6 @@ export function MapScreen() {
       return
     }
 
-    setSelectedPlaceId(place.id)
-    setFilter((current) =>
-      placeMatchesFilter(place, current) ? current : 'all',
-    )
 
     if (mapReady) {
       patchMapSession({ pendingFocusPlaceId: null })
@@ -215,6 +222,9 @@ export function MapScreen() {
 
   const handleFilter = (next: MapFilterId) => {
     setFilter(next)
+    if (selectedPlace && !placeMatchesFilter(selectedPlace, next)) {
+      setSelectedPlaceId(null)
+    }
   }
 
   const handleLocate = async () => {

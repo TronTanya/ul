@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useState } from 'react'
 import {
   COFFEE_PROGRAM,
   getPlaceById,
@@ -6,10 +6,10 @@ import {
   PLACE_MUSEUM_ID,
   PLACE_SHOP_ID,
 } from '@shared/data/catalog'
-import { useAppNav } from '../state/AppNavContext'
+import { useAppNav } from '../state/appNav'
 import { WeeklyChallengesTeaser } from '../challenges/WeeklyChallenges'
-import { useAppState } from '../state/AppStateProvider'
-import { useAuth } from '../state/AuthProvider'
+import { useAppState } from '../state/appStateContext'
+import { useAuth } from '../state/authContext'
 import { Icon3D, PartnerCard, ProgressIndicator, type Icon3DName } from '../ui'
 import { SberIdLoginScreen } from './SberIdLoginScreen'
 import { SmileLevelCard } from '../components/SmileLevelCard'
@@ -58,10 +58,8 @@ export function HomeScreen() {
   const shortName = profile?.shortName ?? 'Анна'
   const photoUrl = profile?.photoUrl ?? '/images/anna-profile.jpg'
 
-  const greeting = useMemo(
-    () => `${timeGreeting(new Date().getHours())}, ${shortName}`,
-    [shortName],
-  )
+  const [hour] = useState(() => new Date().getHours())
+  const greeting = `${timeGreeting(hour)}, ${shortName}`
 
   const remaining = readyCoupon
     ? 0

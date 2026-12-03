@@ -1,7 +1,7 @@
 import { getPlaceById } from '@shared/data/catalog'
 import { getParticipantById } from '@shared/data/family'
-import { useAppNav } from '../../state/AppNavContext'
-import { useFamilyLocation } from '../../state/FamilyLocationProvider'
+import { useAppNav } from '../../state/appNav'
+import { useFamilyLocation } from '../../state/familyLocationContext'
 import { FamilyDetailShell } from './FamilyDetailShell'
 import { PhoneMiniMap } from './PhoneMiniMap'
 

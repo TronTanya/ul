@@ -15,15 +15,15 @@ import {
   BADGE_CHALLENGER_ID,
   BADGE_FAMILY_WEEK_ID,
 } from '@shared/data/catalog'
-import { useKidsLink } from '../kidsLink/KidsLinkProvider'
+import { useKidsLink } from '../kidsLink/kidsLinkContext'
 import { WeeklyChallenges } from '../challenges/WeeklyChallenges'
 import { useWeeklyChallenges } from '../challenges/useWeeklyChallenges'
 import type { ChallengeView } from '@shared/state/challengeLogic'
 import type { Badge } from '@shared/data/types'
 import { Icon } from '../icons'
 import { Icon3D, type Icon3DName } from '../ui'
-import { useAppNav } from '../state/AppNavContext'
-import { useAppState } from '../state/AppStateProvider'
+import { useAppNav } from '../state/appNav'
+import { useAppState } from '../state/appStateContext'
 import { Button, StatusLabel } from '../ui'
 import { SmileLevelCard } from '../components/SmileLevelCard'
 import { STREAK_BADGE_DAYS } from '@shared/state/activityLogic'

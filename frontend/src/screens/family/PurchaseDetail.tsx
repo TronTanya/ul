@@ -5,8 +5,8 @@ import {
   formatRubFromKopecks,
   getParticipantById,
 } from '@shared/data/family'
-import { useAppNav } from '../../state/AppNavContext'
-import { useFamilyPurchases } from '../../state/FamilyPurchaseProvider'
+import { useAppNav } from '../../state/appNav'
+import { useFamilyPurchases } from '../../state/familyPurchaseContext'
 import { Icon } from '../../icons'
 import { Icon3D, type Icon3DName } from '../../ui'
 import { FamilyDetailShell } from './FamilyDetailShell'

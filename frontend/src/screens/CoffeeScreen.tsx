@@ -8,8 +8,8 @@ import {
 } from '@shared/data/catalog'
 import { Icon } from '../icons'
 import { goBackInApp } from '../navigation/goBack'
-import { useAppNav } from '../state/AppNavContext'
-import { useAppState } from '../state/AppStateProvider'
+import { useAppNav } from '../state/appNav'
+import { useAppState } from '../state/appStateContext'
 import { SIMULATOR_PLACES } from '@shared/state/coffeeLogic'
 import {
   getFavoritePlaceIds,
@@ -83,7 +83,9 @@ export function CoffeeScreen() {
   const [eligibleItem, setEligibleItem] = useState(true)
   const [fixedEventId, setFixedEventId] = useState('')
   const [fixedRedeemEventId, setFixedRedeemEventId] = useState('')
-  const [showCashierCode, setShowCashierCode] = useState(false)
+  // Код показан для конкретного купона: новый купон снова скрыт.
+  const [cashierCodeFor, setCashierCodeFor] = useState<string | null>(null)
+  const showCashierCode = readyCoupon !== null && cashierCodeFor === readyCoupon.id
 
   const redeemedHistory = useMemo(
     () => couponHistory.filter((coupon) => coupon.status === 'redeemed'),
@@ -101,10 +103,6 @@ export function CoffeeScreen() {
     return () => window.removeEventListener('popstate', onPop)
   }, [closeOverlay])
 
-  useEffect(() => {
-    if (!readyCoupon) setShowCashierCode(false)
-  }, [readyCoupon])
-
   const runPayment = (outcome: PaymentOutcome) => {
     simulatePurchase({
       placeId: simPlaceId,
@@ -119,7 +117,7 @@ export function CoffeeScreen() {
       outcome,
       eventId: fixedRedeemEventId.trim() || undefined,
     })
-    if (outcome === 'approved') setShowCashierCode(false)
+    if (outcome === 'approved') setCashierCodeFor(null)
   }
 
   const openFirstSip = () => {
@@ -232,7 +230,7 @@ export function CoffeeScreen() {
               <button
                 type="button"
                 className="coffee-screen__btn"
-                onClick={() => setShowCashierCode(true)}
+                onClick={() => setCashierCodeFor(readyCoupon.id)}
                 aria-pressed={showCashierCode}
               >
                 {showCashierCode ? 'Код показан' : 'Показать на кассе'}
@@ -464,7 +462,7 @@ export function CoffeeScreen() {
               className="coffee-screen__btn coffee-screen__btn--ghost"
               onClick={() => {
                 resetProgress()
-                setShowCashierCode(false)
+                setCashierCodeFor(null)
               }}
             >
               Сбросить прогресс

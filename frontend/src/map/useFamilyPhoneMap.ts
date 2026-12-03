@@ -10,6 +10,9 @@ import {
   USER_MARKER_ICON,
 } from './markers'
 import type { MapStatus } from './useMapGl'
+import { useLatestRef } from '../hooks/useLatestRef'
+
+const LOADING: MapStatus = { kind: 'loading' }
 
 type MapglApi = Awaited<ReturnType<typeof loadMapGl>>
 type MapInstance = InstanceType<MapglApi['Map']>
@@ -39,6 +42,10 @@ export function useFamilyPhoneMap({
   const phoneRef = useRef<MarkerInstance | null>(null)
   const accuracyRef = useRef<CircleInstance | null>(null)
   const [status, setStatus] = useState<MapStatus>({ kind: 'loading' })
+  // Карта создаётся заново только при смене места рядом, а не при каждом
+  // обновлении координат: свежие координаты берём из ref.
+  const snapshotRef = useLatestRef(snapshot)
+  const nearbyPlaceId = snapshot?.nearbyPlaceId
 
   const containerRef = useCallback((node: HTMLDivElement | null) => {
     containerNodeRef.current = node
@@ -46,15 +53,13 @@ export function useFamilyPhoneMap({
   }, [])
 
   useEffect(() => {
-    if (!visible) {
-      setStatus({ kind: 'loading' })
-      return
-    }
+    if (!visible) return
 
     let cancelled = false
     let map: MapInstance | null = null
 
     const boot = async () => {
+      const snapshot = snapshotRef.current
       if (!containerNodeRef.current || !snapshot) return
 
       setStatus({ kind: 'loading' })
@@ -122,7 +127,7 @@ export function useFamilyPhoneMap({
       mapRef.current = null
       mapglRef.current = null
     }
-  }, [visible, retryToken, containerEpoch, snapshot?.nearbyPlaceId])
+  }, [visible, retryToken, containerEpoch, nearbyPlaceId, snapshotRef])
 
   useEffect(() => {
     const map = mapRef.current
@@ -168,5 +173,6 @@ export function useFamilyPhoneMap({
     map.setCenter(coords)
   }, [snapshot, status.kind, visible])
 
-  return { containerRef, status }
+  // Пока карта скрыта, показываем «загрузку»: при показе она создаётся заново.
+  return { containerRef, status: visible ? status : LOADING }
 }

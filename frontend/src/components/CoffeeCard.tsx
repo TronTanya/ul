@@ -1,5 +1,5 @@
 import { COFFEE_PROGRAM, getPlaceById } from '@shared/data/catalog'
-import { useAppState } from '../state/AppStateProvider'
+import { useAppState } from '../state/appStateContext'
 import { Button, ProgressIndicator } from '../ui'
 import { StampTrack } from './StampTrack'
 import './CoffeeCard.css'

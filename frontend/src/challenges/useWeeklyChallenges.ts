@@ -7,8 +7,8 @@ import {
   type ChallengeRewards,
   type WeekChallenges,
 } from '@shared/state/challengeLogic'
-import { useKidsLink } from '../kidsLink/KidsLinkProvider'
-import { useAppState } from '../state/AppStateProvider'
+import { useKidsLink } from '../kidsLink/kidsLinkContext'
+import { useAppState } from '../state/appStateContext'
 
 export type WeeklyChallengesValue = WeekChallenges & {
   timeLeft: string
