@@ -1,5 +1,7 @@
 # Улыбка (семейный MVP)
 
+[![CI](https://github.com/TronTanya/ul/actions/workflows/ci.yml/badge.svg)](https://github.com/TronTanya/ul/actions/workflows/ci.yml)
+
 Мобильный прототип для взрослых и семей в Якутске: оплата улыбкой на карте, отметки за кофе и семейный квест в музей. Отдельное приложение от pet- и adult-прототипов.
 
 Стек: React + TypeScript + Vite. Бриф трека «Оплата улыбкой» — в [`docs/track-brief.pdf`](docs/track-brief.pdf).
@@ -92,6 +94,8 @@ npm run build
 ```
 
 `npm run verify` гоняет все сценарии одной командой (кофе, музей, коллекция, семья, карта, сервер). Падение любого обязательного сценария даёт ненулевой код и имя сценария.
+
+То же самое при каждом пуше в `main` запускает GitHub Actions (`.github/workflows/ci.yml`): линтер, `npm run verify`, сборка фронтенда и Docker-образа.
 
 ## Сервер (API)
 
