@@ -1,6 +1,6 @@
 import type { CapacitorConfig } from '@capacitor/cli'
 
-/** Отдельный ID от pet (com.example.ulybka) и adult-прототипов. */
+/** Отдельный ID от детского приложения (ru.ulybka.kids). */
 const config: CapacitorConfig = {
   appId: 'ru.ulybka.family',
   appName: 'Улыбка',

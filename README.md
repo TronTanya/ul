@@ -2,14 +2,14 @@
 
 Мобильный прототип для взрослых и семей в Якутске: оплата улыбкой на карте, отметки за кофе и семейный квест в музей. Отдельное приложение от pet- и adult-прототипов.
 
-Стек: React + TypeScript + Vite. ТЗ — в `Ulybka-Family-MVP-Spec.md`.
+Стек: React + TypeScript + Vite. Бриф трека «Оплата улыбкой» — в [`docs/track-brief.pdf`](docs/track-brief.pdf).
 
 Вкладки: **Главная**, **Карта**, **Награды**, **Профиль**.
 
 ## Структура проекта
 
 ```
-ulybka-family/
+ul/
 ├── frontend/   приложение: React + TypeScript + Vite, Capacitor (android/, ios/)
 ├── backend/    API: Node + SQLite (node:sqlite), без npm-зависимостей
 ├── shared/     общие правила начисления и каталог — их используют обе части
@@ -25,7 +25,8 @@ ulybka-family/
 ## Запуск
 
 ```bash
-cd "ulybka-family"
+git clone https://github.com/TronTanya/ul.git
+cd ul
 npm run install:frontend   # зависимости только у фронтенда
 npm run dev                # http://localhost:5173
 ```
