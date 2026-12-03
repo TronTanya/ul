@@ -7,6 +7,7 @@ import {
   useState,
   type ReactNode,
 } from 'react'
+import { trackAdultSmilePay } from '../kidsLink/analytics'
 import {
   BADGE_DISTRICT_EXPERT_ID,
   BADGE_FIRST_SIP_ID,
@@ -179,6 +180,9 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
         eligibleItem: input.eligibleItem,
       },
     })
+    if (input.outcome === 'approved') {
+      trackAdultSmilePay({ paymentId: eventId, placeId: input.placeId })
+    }
     setLastMessage(result.message)
     return result.message
   }, [send])

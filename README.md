@@ -51,6 +51,8 @@ npm run dev                                              # http://localhost:5173
 
 В режиме разработки взрослое приложение само ищет сервер семьи на `http://localhost:8080/api`. Для сборки укажите адрес явно: `VITE_KIDS_API_URL=https://ваш-домен/api`, а на сервере ulkids добавьте адрес взрослого приложения в `CORS_ORIGINS`.
 
+Туда же уходят метрики для общей админ-панели (входы и оплаты улыбкой). Панель живёт в репозитории Kids: [`ulkids/admin`](https://github.com/TronTanya/ulkids/tree/main/admin) — `npm run dev` на порту 5175, токен `ADMIN_TOKEN` / `dev-admin-token`.
+
 ### Демо
 
 Развёрнутого демо пока нет: ссылка появится здесь после деплоя.
@@ -113,7 +115,7 @@ npm run server     # http://localhost:8787  (или: cd backend && npm start)
 | Метод | Путь | Что делает |
 |---|---|---|
 | GET | `/api/catalog` | Города, места, программа кофе, квест, значки |
-| GET | `/api/metrics` | Пользователи, MAU, Retention D7/D30, оплаты улыбкой, доля с достижениями |
+| GET | `/api/metrics` | Пользователи, MAU, Retention D7/D30, оплаты улыбкой (нужен `X-Admin-Token`) |
 | GET | `/api/progress` | Прогресс пользователя |
 | POST | `/api/coffee/payments` | `{eventId, outcome, placeId, eligibleItem}` — оплата улыбкой |
 | POST | `/api/coffee/redemptions` | `{eventId, outcome}` — погашение купона |

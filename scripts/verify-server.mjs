@@ -9,7 +9,7 @@ import { openDatabase } from '../backend/db.mjs'
 
 export async function run() {
   const store = openDatabase(':memory:')
-  const server = createServer(createHandler({ store }))
+  const server = createServer(createHandler({ store, adminToken: 'dev-admin-token' }))
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve))
   const base = `http://127.0.0.1:${server.address().port}`
   const user = 'user-verify-0001'
@@ -101,8 +101,11 @@ export async function run() {
       400,
     )
 
-    // Метрики из брифа.
-    const metrics = (await call('GET', '/api/metrics', undefined, {})).json
+    // Метрики из брифа — только с admin-токеном.
+    assert.equal((await call('GET', '/api/metrics', undefined, {})).status, 401)
+    const metrics = (
+      await call('GET', '/api/metrics', undefined, { 'X-Admin-Token': 'dev-admin-token' })
+    ).json
     assert.equal(metrics.users, 2)
     assert.equal(metrics.mau, 1)
     assert.equal(metrics.smilePayments.approved, 6)

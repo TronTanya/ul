@@ -3,6 +3,7 @@
  * Правила начисления не дублируются: используются те же чистые функции,
  * что и в приложении (shared/state/*Logic.ts), поэтому результат совпадает.
  */
+import { timingSafeEqual } from 'node:crypto'
 import { createReadStream, statSync } from 'node:fs'
 import { extname, join, normalize, sep } from 'node:path'
 import {
@@ -118,12 +119,35 @@ async function readJson(req) {
   }
 }
 
+function safeEqual(a, b) {
+  const left = Buffer.from(String(a))
+  const right = Buffer.from(String(b))
+  if (left.length !== right.length) {
+    timingSafeEqual(left, left)
+    return false
+  }
+  return timingSafeEqual(left, right)
+}
+
+function singleHeader(value) {
+  return typeof value === 'string' ? value.trim() : ''
+}
+
+const SECURITY_HEADERS = {
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'DENY',
+  'Referrer-Policy': 'no-referrer',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+  'Cross-Origin-Resource-Policy': 'same-site',
+}
+
 function sendJson(res, status, payload, cors) {
   const body = JSON.stringify(payload)
   res.writeHead(status, {
     'Content-Type': 'application/json; charset=utf-8',
     'Content-Length': Buffer.byteLength(body),
     'Cache-Control': 'no-store',
+    ...SECURITY_HEADERS,
     ...cors,
   })
   res.end(body)
@@ -444,9 +468,14 @@ function buildRoutes(store) {
   }
 }
 
-const PUBLIC_ROUTES = new Set(['GET /api/health', 'GET /api/catalog', 'GET /api/metrics'])
+const PUBLIC_ROUTES = new Set(['GET /api/health', 'GET /api/catalog'])
 
-export function createHandler({ store, staticDir = null, corsOrigin = '*' }) {
+export function createHandler({
+  store,
+  staticDir = null,
+  corsOrigin = '*',
+  adminToken = process.env.ADMIN_TOKEN?.trim() || 'dev-admin-token',
+}) {
   const routes = buildRoutes(store)
 
   return async function handle(req, res) {
@@ -461,7 +490,7 @@ export function createHandler({ store, staticDir = null, corsOrigin = '*' }) {
       ? {
           'Access-Control-Allow-Origin': allowOrigin,
           'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-          'Access-Control-Allow-Headers': 'Content-Type, X-Ulybka-User',
+          'Access-Control-Allow-Headers': 'Content-Type, X-Ulybka-User, X-Admin-Token',
           'Access-Control-Max-Age': '600',
           Vary: 'Origin',
         }
@@ -473,14 +502,23 @@ export function createHandler({ store, staticDir = null, corsOrigin = '*' }) {
     try {
       if (pathname.startsWith('/api/') || pathname === '/api') {
         if (req.method === 'OPTIONS') {
-          res.writeHead(204, cors)
+          res.writeHead(204, { ...SECURITY_HEADERS, ...cors })
           res.end()
           return
         }
         const key = `${req.method} ${pathname}`
         const route = routes[key]
         if (!route) throw new HttpError(404, 'Маршрут не найден.')
-        const userId = PUBLIC_ROUTES.has(key) ? null : requireUserId(req)
+        if (key === 'GET /api/metrics') {
+          const token = singleHeader(req.headers['x-admin-token'])
+          if (!token || !safeEqual(token, adminToken)) {
+            throw new HttpError(401, 'Нужен заголовок X-Admin-Token.')
+          }
+        }
+        const userId =
+          PUBLIC_ROUTES.has(key) || key === 'GET /api/metrics'
+            ? null
+            : requireUserId(req)
         const body = req.method === 'POST' ? await readJson(req) : {}
         const payload = await route({ userId, body })
         sendJson(res, 200, payload, cors)

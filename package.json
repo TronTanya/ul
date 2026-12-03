@@ -8,7 +8,7 @@
     "install:frontend": "npm --prefix frontend install",
     "dev": "npm --prefix frontend run dev",
     "build": "npm --prefix frontend run build",
-    "lint": "frontend/node_modules/.bin/oxlint -c frontend/.oxlintrc.json frontend/src shared backend",
+    "lint": "node frontend/node_modules/oxlint/bin/oxlint -c frontend/.oxlintrc.json frontend/src shared backend",
     "server": "npm --prefix backend start",
     "verify": "node --import ./backend/loader/register.mjs --experimental-strip-types scripts/verify.mjs",
     "verify:coffee": "node --import ./backend/loader/register.mjs --experimental-strip-types scripts/verify-coffee.mjs",

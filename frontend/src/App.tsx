@@ -9,6 +9,7 @@ import { FamilyLocationProvider } from './state/FamilyLocationProvider'
 import { FamilyPurchaseProvider } from './state/FamilyPurchaseProvider'
 import { AppStateProvider } from './state/AppStateProvider'
 import { NotificationsBridge } from './notifications/NotificationsBridge'
+import { trackAdultAppOpen, flushAdultAnalytics } from './kidsLink/analytics'
 import { KidsLinkProvider } from './kidsLink/KidsLinkProvider'
 import { ChallengeNotifier } from './challenges/ChallengeNotifier'
 import { CoffeeScreen } from './screens/CoffeeScreen'
@@ -40,6 +41,20 @@ function AppContent() {
     familyPanel,
     closeFamilyPanel,
   } = useAppNav()
+
+  useEffect(() => {
+    void trackAdultAppOpen()
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') void flushAdultAnalytics()
+    }
+    const onOnline = () => void flushAdultAnalytics()
+    document.addEventListener('visibilitychange', onVisible)
+    window.addEventListener('online', onOnline)
+    return () => {
+      document.removeEventListener('visibilitychange', onVisible)
+      window.removeEventListener('online', onOnline)
+    }
+  }, [])
 
   useEffect(() => {
     let removed = false
